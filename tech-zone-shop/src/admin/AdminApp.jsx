@@ -1,21 +1,27 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
+import OverviewPage from './overview/OverviewPage';
 import ProductsPage from './products/ProductsPage';
 import OrdersPage from './orders/OrdersPage';
 import AdminChat from '../chatui/AdminChat';
 import CommentsPage from './comments/comment';
 import { adminSession } from '../data/session';
+import { useAdminNotifications, playChime } from '../data/adminHub';
+import { NotificationBell, NewOrderToasts } from './components/Notifications';
 export { ORDER_STATUS } from './constants';
 
 const PAGE_TITLES = {
+  overview: 'Tổng quan',
   products: 'Sản phẩm',
   orders: 'Đơn hàng',
   comments: 'Đánh giá sản phẩm',
 };
 
 const COLLAPSE_KEY = 'admin_sidebar_collapsed';
+const MUTE_KEY = 'admin_notify_muted';
+const MAX_NOTIFICATIONS = 30;
 
 const readCollapsed = () => {
   try {
@@ -28,8 +34,46 @@ const readCollapsed = () => {
 export default function AdminDashboard({ onLogout }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(readCollapsed);
-  const [activeTab, setActiveTab] = useState('products');
+  const [activeTab, setActiveTab] = useState('overview');
   const navigate = useNavigate();
+
+  // ===== Thông báo realtime: đơn hàng mới =====
+  const [notifications, setNotifications] = useState([]); // mới nhất ở đầu, { ...thông báo, read }
+  const [toasts, setToasts] = useState([]);
+  const [refreshSignal, setRefreshSignal] = useState(0);   // tăng mỗi khi có đơn mới -> các trang tự tải lại
+  const [openOrderId, setOpenOrderId] = useState(null);     // bấm thông báo -> mở chi tiết đơn đó
+  const [muted, setMuted] = useState(() => {
+    try { return localStorage.getItem(MUTE_KEY) === '1'; } catch { return false; }
+  });
+
+  const hubStatus = useAdminNotifications((n) => {
+    setNotifications((prev) => [{ ...n, read: false }, ...prev.filter((x) => x.orderId !== n.orderId)].slice(0, MAX_NOTIFICATIONS));
+    setToasts((prev) => [n, ...prev].slice(0, 3));
+    setRefreshSignal((k) => k + 1);
+    if (!muted) playChime();
+  });
+
+  const unread = notifications.filter((n) => !n.read).length;
+  // Số thông báo chưa đọc hiện trên tab trình duyệt: "(2) Quản trị shop"
+  useEffect(() => {
+    const base = 'Quản trị shop';
+    document.title = unread > 0 ? `(${unread}) ${base}` : base;
+  }, [unread]);
+
+  const openNotification = (n) => {
+    setNotifications((prev) => prev.map((x) => (x.orderId === n.orderId ? { ...x, read: true } : x)));
+    setToasts((prev) => prev.filter((x) => x.orderId !== n.orderId));
+    setOpenOrderId(n.orderId);
+    setActiveTab('orders');
+  };
+  const dismissToast = useCallback((orderId) => setToasts((prev) => prev.filter((x) => x.orderId !== orderId)), []);
+  const toggleMute = () => {
+    setMuted((m) => {
+      try { localStorage.setItem(MUTE_KEY, m ? '0' : '1'); } catch { /* bỏ qua */ }
+      return !m;
+    });
+  };
+  const newOrderIds = new Set(notifications.filter((n) => !n.read).map((n) => n.orderId));
 
   const toggleCollapsed = () => {
     setCollapsed((prev) => {
@@ -86,17 +130,36 @@ export default function AdminDashboard({ onLogout }) {
           title={PAGE_TITLES[activeTab]}
           user={adminSession.user()}
           onOpenMenu={() => setMobileOpen(true)}
-        />
+        >
+          <NotificationBell
+            items={notifications}
+            status={hubStatus}
+            muted={muted}
+            onToggleMute={toggleMute}
+            onOpen={openNotification}
+            onMarkAllRead={() => setNotifications((prev) => prev.map((x) => ({ ...x, read: true })))}
+            onShowList={() => setToasts([])}
+          />
+        </Header>
 
         {/* pb-24: chừa chỗ cho nút chat nổi ở góc phải dưới */}
         <main className="flex-1 w-full p-3 md:p-5 pb-24 md:pb-24 space-y-4">
+          {activeTab === 'overview' && <OverviewPage onNavigate={setActiveTab} onLogout={handleSessionExpired} refreshSignal={refreshSignal} />}
           {activeTab === 'products' && <ProductsPage onLogout={handleSessionExpired} />}
-          {activeTab === 'orders' && <OrdersPage />}
+          {activeTab === 'orders' && (
+            <OrdersPage
+              refreshSignal={refreshSignal}
+              newOrderIds={newOrderIds}
+              openOrderId={openOrderId}
+              onOrderOpened={() => setOpenOrderId(null)}
+            />
+          )}
           {activeTab === 'comments' && <CommentsPage />}
         </main>
       </div>
 
       <AdminChat />
+      <NewOrderToasts toasts={toasts} onOpen={openNotification} onDismiss={dismissToast} />
     </div>
   );
 }

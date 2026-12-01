@@ -110,6 +110,16 @@ export function RowButton({ icon: Icon, label, onClick, danger = false, classNam
   );
 }
 
+export const LOW_STOCK = 5; // cùng ngưỡng "sắp hết" với API thống kê
+
+// Nhãn tồn kho: hết hàng (đỏ) / sắp hết (vàng) / số lượng
+export function StockBadge({ stock }) {
+  const n = stock ?? 0;
+  if (n <= 0) return <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200 whitespace-nowrap">Hết hàng</span>;
+  if (n <= LOW_STOCK) return <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">Còn {n}</span>;
+  return <span className="text-slate-700">{n.toLocaleString('vi-VN')}</span>;
+}
+
 export const cardCls = 'bg-white rounded-xl border border-slate-200 shadow-sm';
 export const thCls = 'px-3 sm:px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 whitespace-nowrap';
 export const tdCls = 'px-3 sm:px-4 py-2.5';

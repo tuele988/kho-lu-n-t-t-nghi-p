@@ -64,8 +64,8 @@ function ItemsSummary({ items = [] }) {
   );
 }
 
-export default function OrdersPage() {
-  const { orders, loading, error, updateOrder, deleteOrder } = useOrders();
+export default function OrdersPage({ refreshSignal = 0, newOrderIds, openOrderId, onOrderOpened }) {
+  const { orders, loading, error, updateOrder, deleteOrder, refetch } = useOrders();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentOrder, setCurrentOrder] = useState(null);
   const [status, setStatus] = useState('PENDING');
@@ -147,6 +147,23 @@ export default function OrdersPage() {
   }, [orders, filter, keyword]);
 
   useEffect(() => { setPage(1); }, [filter, keyword]);
+
+  // Có đơn mới (thông báo realtime) -> tải lại danh sách
+  useEffect(() => {
+    if (refreshSignal > 0) refetch({ silent: true });
+  }, [refreshSignal, refetch]);
+
+  // Bấm vào thông báo -> mở chi tiết đúng đơn đó khi danh sách đã có
+  useEffect(() => {
+    if (!openOrderId) return;
+    const target = orders.find((o) => o.id === openOrderId);
+    if (target) {
+      openEditModal(target);
+      onOrderOpened?.();
+    }
+    // openEditModal chỉ set state, không cần nằm trong deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openOrderId, orders]);
   const totalPages = Math.max(1, Math.ceil(visibleOrders.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const pageItems = visibleOrders.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
@@ -194,11 +211,14 @@ export default function OrdersPage() {
                 pageItems.map((order) => {
                   const current = normalize(order.status);
                   return (
-                    <tr key={order.id} className="hover:bg-slate-50/70">
+                    <tr key={order.id} className={newOrderIds?.has(order.id) ? 'bg-indigo-50/60 hover:bg-indigo-50' : 'hover:bg-slate-50/70'}>
                       <td className={`${tdCls} sm:whitespace-nowrap`}>
                         <button onClick={() => openEditModal(order)} className="font-semibold text-slate-900 hover:text-indigo-600">
                           #{shortId(order.id)}
                         </button>
+                        {newOrderIds?.has(order.id) && (
+                          <span className="ml-1.5 px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold align-middle">MỚI</span>
+                        )}
                         <div className="text-xs text-slate-400">{formatDate(order.createdAt)}</div>
                         {/* Màn hình hẹp: gộp khách + tổng tiền vào cột này */}
                         <div className="sm:hidden text-xs text-slate-600 mt-0.5">

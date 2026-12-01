@@ -60,8 +60,9 @@ export const useOrders = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const fetchOrders = useCallback(async () => {
-    setLoading(true);
+  // silent: tải lại ngầm (khi có đơn mới), bảng giữ nguyên dữ liệu cũ thay vì hiện "Đang tải..."
+  const fetchOrders = useCallback(async ({ silent = false } = {}) => {
+    if (!silent) setLoading(true);
     setError(null);
     try {
       const res = await fetch(API_URL, { headers: adminHeaders() });

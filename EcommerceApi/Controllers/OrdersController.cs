@@ -1,6 +1,8 @@
 ﻿using System.Security.Claims;
+using EcommerceApi.SignalR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using WebApi.Data;
 using WebApi.DTOs;
@@ -17,10 +19,14 @@ namespace WebApi.Controllers
         private const int MaxQuantity = 99;
 
         private readonly AppDbContext _context;
+        private readonly IHubContext<AdminHub> _adminHub;
+        private readonly ILogger<OrdersController> _logger;
 
-        public OrdersController(AppDbContext context)
+        public OrdersController(AppDbContext context, IHubContext<AdminHub> adminHub, ILogger<OrdersController> logger)
         {
             _context = context;
+            _adminHub = adminHub;
+            _logger = logger;
         }
 
         private Guid? CurrentUserId =>
@@ -109,6 +115,9 @@ namespace WebApi.Controllers
             _context.Orders.Add(order);
             await _context.SaveChangesAsync();
             await tx.CommitAsync();
+
+            // Đơn đã lưu xong mới báo cho admin (báo trước khi commit thì đơn có thể bị rollback)
+            await NotifyAdminsAsync(order, needed);
 
             return await GetOrder(order.Id);
         }
@@ -246,6 +255,41 @@ namespace WebApi.Controllers
             await tx.CommitAsync();
 
             return Ok(new { message = "Đã xoá đơn hàng thành công", deletedOrderId = id });
+        }
+
+        // ===== Thông báo realtime =====
+
+        // Gửi sự kiện "OrderCreated" tới mọi admin đang mở trang quản trị.
+        // Lỗi gửi thông báo chỉ ghi log: không được làm hỏng đơn hàng đã đặt thành công
+        private async Task NotifyAdminsAsync(Order order, List<StockLine> lines)
+        {
+            try
+            {
+                var ids = lines.Select(l => l.ProductId).ToList();
+                var lowStock = await _context.Products.AsNoTracking()
+                    .Where(p => ids.Contains(p.Id) && p.Stock <= StatsController.LowStockThreshold)
+                    .OrderBy(p => p.Stock)
+                    .Select(p => new LowStockAlert(p.Id, p.Name, p.Stock))
+                    .ToListAsync();
+                var userName = await _context.Users.Where(u => u.Id == order.UserId).Select(u => u.Name).FirstOrDefaultAsync();
+                var first = order.Items.First();
+
+                await _adminHub.Clients.Group(AdminHub.Group).SendAsync("OrderCreated", new NewOrderNotification(
+                    order.Id,
+                    order.Id.ToString()[..8].ToUpperInvariant(),
+                    order.ReceiverName,
+                    userName,
+                    order.TotalAmount,
+                    order.Items.Sum(i => i.Quantity),
+                    first.ProductName,
+                    first.ProductImg,
+                    order.CreatedAt,
+                    lowStock));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Không gửi được thông báo đơn mới {OrderId}", order.Id);
+            }
         }
 
         // ===== Tồn kho =====

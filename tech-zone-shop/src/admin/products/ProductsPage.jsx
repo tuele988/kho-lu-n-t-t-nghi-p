@@ -3,7 +3,7 @@ import { Plus, Pencil, Trash2, Flame } from 'lucide-react';
 import dataProvider from '../../data/dataProvider';
 import ProductModal from './ProductModal';
 import { initialProductFormState, formatVND, PRODUCT_CATEGORIES } from '../constants';
-import { SearchBox, FilterChips, Pager, RowButton, TableMessage, cardCls, thCls, tdCls } from '../components/ui';
+import { SearchBox, FilterChips, Pager, RowButton, TableMessage, StockBadge, cardCls, thCls, tdCls } from '../components/ui';
 
 const PAGE_SIZE = 15;
 
@@ -28,16 +28,6 @@ const sizesOf = (specs) => {
     return '';
   }
 };
-
-const LOW_STOCK = 5;
-
-// Nhãn tồn kho: hết hàng (đỏ) / sắp hết (vàng) / số lượng
-function StockBadge({ stock }) {
-  const n = stock ?? 0;
-  if (n <= 0) return <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200 whitespace-nowrap">Hết hàng</span>;
-  if (n <= LOW_STOCK) return <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">Còn {n}</span>;
-  return <span className="text-slate-700">{n.toLocaleString('vi-VN')}</span>;
-}
 
 const discountOf = (p) => (p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0);
 

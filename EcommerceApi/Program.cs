@@ -30,7 +30,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             OnMessageReceived = context =>
             {
                 var token = context.Request.Query["access_token"];
-                if (!string.IsNullOrEmpty(token) && context.HttpContext.Request.Path.StartsWithSegments("/chatHub"))
+                var path = context.HttpContext.Request.Path;
+                if (!string.IsNullOrEmpty(token) && (path.StartsWithSegments("/chatHub") || path.StartsWithSegments("/adminHub")))
                     context.Token = token;
                 return Task.CompletedTask;
             }
@@ -66,5 +67,6 @@ app.UseAuthorization();
 
 app.MapControllers();
 app.MapHub<ChatHub>("/chatHub");
+app.MapHub<AdminHub>("/adminHub"); // thông báo realtime cho admin (đơn hàng mới)
 
 app.Run();
