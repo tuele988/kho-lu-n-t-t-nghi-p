@@ -11,7 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-var jwtSecret = builder.Configuration["Jwt:Secret"] ?? "Super_Secret_JWT_Key_1234567890!";
+// Cùng một khoá với AuthController (không dùng khoá dự phòng viết cứng: thiếu cấu hình thì báo lỗi ngay khi chạy)
+var jwtSecret = WebApi.Controllers.AuthController.JwtSecret(builder.Configuration);
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {

@@ -1,17 +1,13 @@
 import React, { useState } from 'react';
 import { fmt, useProducts } from '../data/products';
 import { placeOrder } from '../data/order';
+import { userSession } from '../data/session';
 import { INK, RUST, NAVY, IVORY, SAND } from '../theme';
 
 const getKey = (item) => item.cartKey ?? `${item.id}-${item.size ?? ''}-${item.color ?? ''}`;
 
-const getUser = () => {
-  try {
-    return JSON.parse(localStorage.getItem('user'));
-  } catch {
-    return null;
-  }
-};
+// Khách đang đăng nhập (token hết hạn -> null). Người đặt hàng do server lấy từ token, không lấy từ đây.
+const getUser = () => userSession.user();
 
 // specs từ API có thể là chuỗi JSON hoặc object
 const parseSpecs = (specs) => {

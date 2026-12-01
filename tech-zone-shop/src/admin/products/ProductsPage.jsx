@@ -18,8 +18,7 @@ export default function ProductsPage({ onLogout }) {
   const handleApiError = (err, defaultMsg) => {
     console.error(err);
     if (err.status === 401 || err.status === 403) {
-      localStorage.removeItem('token');
-      if (typeof onLogout === 'function') onLogout();
+      if (typeof onLogout === 'function') onLogout(); // AdminApp xoá phiên admin và chuyển về trang đăng nhập
     } else {
       setError(defaultMsg);
     }
@@ -59,7 +58,7 @@ export default function ProductsPage({ onLogout }) {
   const handleDelete = (id) => {
     if (!window.confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')) return;
     dataProvider.delete('products', { id })
-      .then(() => setProducts((prev) => prev.filter((item) => item.id !== id && item.id !== id)))
+      .then(() => setProducts((prev) => prev.filter((item) => item.id !== id)))
       .catch((err) => alert('Xóa thất bại: ' + err.message));
   };
 
@@ -88,8 +87,7 @@ export default function ProductsPage({ onLogout }) {
     } catch (err) {
       console.error(err);
       if (err.status === 401 || err.status === 403) {
-        localStorage.removeItem('token');
-        if (typeof onLogout === 'function') onLogout();
+        if (typeof onLogout === 'function') onLogout(); // AdminApp xoá phiên admin và chuyển về trang đăng nhập
       }
       return {
         success: false,

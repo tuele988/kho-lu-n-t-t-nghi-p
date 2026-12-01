@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom'; // 1. Import useNavigate
 import { TrendingUp, Mail, Lock } from 'lucide-react';
+import { adminSession, isAdminToken } from '../data/session';
 
 export default function Login({ onLoginSuccess }) {
   const [email, setEmail] = useState('');
@@ -29,7 +30,11 @@ export default function Login({ onLoginSuccess }) {
       }
 
       if (data.token) {
-        localStorage.setItem('token', data.token);
+        // Tài khoản khách hàng đúng mật khẩu nhưng không có quyền quản trị -> không cho vào
+        if (!isAdminToken(data.token)) {
+          throw new Error('Tài khoản này không có quyền quản trị.');
+        }
+        adminSession.save(data.token, data.user);
 
         // 3. Gọi callback an toàn bằng ?. nếu có truyền từ prop
         if (typeof onLoginSuccess === 'function') {

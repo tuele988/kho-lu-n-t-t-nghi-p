@@ -1,12 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
+import { adminSession } from './session';
 
 const API_URL = 'https://localhost:44361/api'; // đổi cho đúng port backend
 
-
-const authHeaders = () => {
-  const token = localStorage.getItem('token');
-  return token ? { Authorization: `Bearer ${token}` } : {};
-};
+// Trang quản lý bình luận (admin) -> dùng token admin
+const authHeaders = () => adminSession.authHeader();
 
 const request = async (url, options = {}) => {
   const res = await fetch(url, { ...options, headers: { ...authHeaders(), ...options.headers } });

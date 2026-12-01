@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as signalR from '@microsoft/signalr';
 import { OrderCards, ProductCards } from './ChatCards';
+import { userSession } from '../data/session';
 
 const HUB_URL = 'https://localhost:44361/chatHub'; // đổi cho đúng port backend
 const GUEST_KEY = 'chat_guest_id';
@@ -11,12 +12,9 @@ const QUICK_QUESTIONS = ['Áo hoodie giá bao nhiêu?', 'Mình 1m70 65kg mặc s
 // Danh tính chat: ưu tiên user đã đăng nhập, nếu chưa thì dùng mã khách vãng lai lưu trong localStorage
 // (trước đây mọi khách đều là USER_001 nên chung một phòng và đọc được tin nhắn của nhau)
 const getChatIdentity = () => {
-  try {
-    const user = JSON.parse(localStorage.getItem('user'));
-    if (user?.id) return { userId: String(user.id), userName: user.name || 'Khách hàng' };
-  } catch {
-    // dữ liệu user hỏng -> coi như khách vãng lai
-  }
+  // Token hết hạn thì userSession trả null -> chat như khách vãng lai thay vì bị server từ chối
+  const user = userSession.user();
+  if (user?.id) return { userId: String(user.id), userName: user.name || 'Khách hàng' };
   let guestId = localStorage.getItem(GUEST_KEY);
   if (!guestId) {
     guestId = `guest_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
@@ -50,7 +48,7 @@ export default function UserChat({ userId: propUserId, userName: propUserName, o
   useEffect(() => {
     const connection = new signalR.HubConnectionBuilder()
       // Gửi kèm JWT (nếu đã đăng nhập) để server biết chính xác khách là ai
-      .withUrl(HUB_URL, { accessTokenFactory: () => localStorage.getItem('token') || '' })
+      .withUrl(HUB_URL, { accessTokenFactory: () => userSession.token() || '' })
       .withAutomaticReconnect()
       .build();
     connectionRef.current = connection;

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as signalR from '@microsoft/signalr';
 import { OrderCards, ProductCards } from './ChatCards';
+import { adminSession } from '../data/session';
 
 const HUB_URL = 'https://localhost:44361/chatHub'; // đổi cho đúng port backend
 const BLUE = '#0084ff';
@@ -71,7 +72,7 @@ export default function AdminChat() {
   useEffect(() => {
     const connection = new signalR.HubConnectionBuilder()
       // Gửi kèm JWT của admin: server kiểm tra role admin trước khi cho vào kênh hỗ trợ
-      .withUrl(HUB_URL, { accessTokenFactory: () => localStorage.getItem('token') || '' })
+      .withUrl(HUB_URL, { accessTokenFactory: () => adminSession.token() || '' })
       .withAutomaticReconnect()
       .build();
     connectionRef.current = connection;

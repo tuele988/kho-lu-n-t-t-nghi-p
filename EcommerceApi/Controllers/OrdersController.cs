@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApi.Data;
 using WebApi.DTOs;
@@ -8,8 +10,12 @@ namespace WebApi.Controllers
 {
     [ApiController]
     [Route("api/orders")]
+    [Authorize] // mọi thao tác với đơn hàng đều phải đăng nhập
     public class OrdersController : ControllerBase
     {
+        private const string AdminRoles = "Admin,admin";
+        private const int MaxQuantity = 99;
+
         private readonly AppDbContext _context;
 
         public OrdersController(AppDbContext context)
@@ -17,55 +23,61 @@ namespace WebApi.Controllers
             _context = context;
         }
 
-        // POST: api/orders (Tạo đơn hàng mới cùng với OrderItems)
+        private Guid? CurrentUserId =>
+            Guid.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : null;
+
+        private bool IsAdmin => User.IsInRole("admin") || User.IsInRole("Admin");
+
+        // POST: api/orders (Khách đặt hàng)
+        // Người đặt lấy từ token; giá từng sản phẩm và tổng tiền tính lại từ bảng Products,
+        // không tin giá / userId client gửi lên (tránh sửa giá thành 0đ hoặc đặt hàng dưới tên người khác)
         [HttpPost]
         public async Task<IActionResult> CreateOrder(CreateOrderDto dto)
         {
-            using var transaction = await _context.Database.BeginTransactionAsync();
-            try
+            if (CurrentUserId is not Guid userId)
+                return Unauthorized(new { message = "Vui lòng đăng nhập để đặt hàng" });
+            if (string.IsNullOrWhiteSpace(dto.Address) || string.IsNullOrWhiteSpace(dto.Phone))
+                return BadRequest(new { message = "Vui lòng nhập địa chỉ và số điện thoại" });
+
+            var items = dto.Items ?? new List<CreateOrderItemDto>();
+            if (items.Count == 0)
+                return BadRequest(new { message = "Giỏ hàng trống" });
+            if (items.Any(i => i.Quantity < 1 || i.Quantity > MaxQuantity))
+                return BadRequest(new { message = $"Số lượng mỗi sản phẩm phải từ 1 đến {MaxQuantity}" });
+
+            var productIds = items.Select(i => i.ProductId).Distinct().ToList();
+            var products = await _context.Products
+                .Where(p => productIds.Contains(p.Id))
+                .ToDictionaryAsync(p => p.Id);
+            if (products.Count != productIds.Count)
+                return BadRequest(new { message = "Có sản phẩm trong giỏ không còn tồn tại, vui lòng tải lại giỏ hàng" });
+
+            var order = new Order
             {
-                var order = new Order
+                UserId = userId,
+                Address = dto.Address.Trim(),
+                Phone = dto.Phone.Trim(),
+                Status = OrderStatus.Pending,
+                CreatedAt = DateTime.UtcNow,
+                Items = items.Select(i => new OrderItem
                 {
-                    UserId = dto.UserId,
-                    TotalAmount = dto.TotalAmount,
-                    Address = dto.Address,
-                    Phone = dto.Phone,
-                    Status = "Pending",
-                    CreatedAt = DateTime.UtcNow
-                };
+                    ProductId = i.ProductId,
+                    Quantity = i.Quantity,
+                    Price = products[i.ProductId].Price,
+                    Size = string.IsNullOrWhiteSpace(i.Size) ? null : i.Size.Trim(),
+                    Color = string.IsNullOrWhiteSpace(i.Color) ? null : i.Color.Trim(),
+                }).ToList(),
+            };
+            order.TotalAmount = order.Items.Sum(i => i.Price * i.Quantity);
 
-                _context.Orders.Add(order);
-                await _context.SaveChangesAsync();
+            // Đơn + chi tiết đơn lưu trong một lần SaveChanges (một transaction)
+            _context.Orders.Add(order);
+            await _context.SaveChangesAsync();
 
-                // Lưu danh sách sản phẩm trong đơn hàng
-                if (dto.Items != null && dto.Items.Any())
-                {
-                    var orderItems = dto.Items.Select(item => new OrderItem
-                    {
-                        OrderId = order.Id,
-                        ProductId = item.ProductId,
-                        Quantity = item.Quantity,
-                        Price = item.Price,
-                        Size = item.Size,
-                        Color = item.Color
-                    }).ToList();
-
-                    _context.OrderItems.AddRange(orderItems);
-                    await _context.SaveChangesAsync();
-                }
-
-                await transaction.CommitAsync();
-
-                return await GetOrder(order.Id);
-            }
-            catch (Exception ex)
-            {
-                await transaction.RollbackAsync();
-                return StatusCode(500, new { message = "Lỗi khi tạo đơn hàng", error = ex.Message });
-            }
+            return await GetOrder(order.Id);
         }
 
-        // GET: api/orders/{id} (Lấy thông tin 1 đơn hàng + Chi tiết Items)
+        // GET: api/orders/{id} – admin xem mọi đơn, khách chỉ xem đơn của mình
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetOrder(Guid id)
         {
@@ -104,11 +116,14 @@ namespace WebApi.Controllers
                 }
             ).FirstOrDefaultAsync();
 
-            if (order == null) return NotFound(new { message = "Không tìm thấy đơn hàng" });
+            // Đơn của người khác: báo "không tìm thấy" (không tiết lộ là đơn có tồn tại)
+            if (order == null || (!IsAdmin && order.UserId != CurrentUserId))
+                return NotFound(new { message = "Không tìm thấy đơn hàng" });
             return Ok(order);
         }
 
-        // GET: api/orders (Lấy tất cả đơn hàng + Chi tiết Items)
+        // GET: api/orders (Admin: tất cả đơn hàng + chi tiết)
+        [Authorize(Roles = AdminRoles)]
         [HttpGet]
         public async Task<IActionResult> GetAllOrders()
         {
@@ -150,23 +165,33 @@ namespace WebApi.Controllers
             return Ok(orders);
         }
 
-        // PUT: api/orders/{id} (Cập nhật đơn hàng)
+        // PUT: api/orders/{id} (Admin cập nhật đơn hàng)
+        [Authorize(Roles = AdminRoles)]
         [HttpPut("{id:guid}")]
         public async Task<IActionResult> UpdateOrder(Guid id, UpdateOrderDto dto)
         {
+            var status = OrderStatus.Normalize(dto.Status);
+            if (status == null)
+                return BadRequest(new { message = $"Trạng thái không hợp lệ, chỉ nhận: {string.Join(", ", OrderStatus.All)}" });
+            if (string.IsNullOrWhiteSpace(dto.Address) || string.IsNullOrWhiteSpace(dto.Phone))
+                return BadRequest(new { message = "Địa chỉ và số điện thoại không được để trống" });
+            if (dto.TotalAmount < 0)
+                return BadRequest(new { message = "Tổng tiền không hợp lệ" });
+
             var order = await _context.Orders.FindAsync(id);
             if (order == null) return NotFound(new { message = "Không tìm thấy đơn hàng" });
 
-            order.Address = dto.Address;
-            order.Phone = dto.Phone;
-            order.Status = dto.Status;
+            order.Address = dto.Address.Trim();
+            order.Phone = dto.Phone.Trim();
+            order.Status = status;
             order.TotalAmount = dto.TotalAmount;
 
             await _context.SaveChangesAsync();
             return await GetOrder(id);
         }
 
-        // DELETE: api/orders/{id} (Xóa đơn hàng & chi tiết đơn hàng)
+        // DELETE: api/orders/{id} (Admin xóa đơn hàng & chi tiết đơn hàng)
+        [Authorize(Roles = AdminRoles)]
         [HttpDelete("{id:guid}")]
         public async Task<IActionResult> DeleteOrder(Guid id)
         {

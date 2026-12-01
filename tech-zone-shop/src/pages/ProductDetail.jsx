@@ -1,5 +1,6 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { useProducts, useComments, CATEGORIES, fmt } from '../data/products';
+import { userSession } from '../data/session';
 import { INK, RUST, NAVY } from '../theme';
 
 // Phòng thử đồ ảo dùng Three.js + MediaPipe (nặng) nên chỉ tải khi khách bấm "Thử đồ ảo"
@@ -77,8 +78,8 @@ export default function ProductDetail({ product, onBack, onAddToCart, onSelect, 
 
   // Kiểm tra đăng nhập chung (giỏ hàng & bình luận)
   const checkAuthAndRedirect = () => {
-    const token = localStorage.getItem('token');
-    if (!token) {
+    // Token hết hạn cũng tính là chưa đăng nhập (userSession tự xoá phiên hết hạn)
+    if (!userSession.token()) {
       alert('Vui lòng đăng nhập để thực hiện thao tác này!');
       if (onNavigate) onNavigate('login');
       else window.location.href = '/login';
@@ -112,7 +113,7 @@ export default function ProductDetail({ product, onBack, onAddToCart, onSelect, 
     if (!checkAuthAndRedirect()) return;
     if (!newComment.trim()) return;
 
-    const savedUser = JSON.parse(localStorage.getItem('user') || '{}');
+    const savedUser = userSession.user() || {};
     const res = await createComment({
       content: newComment,
       rating,

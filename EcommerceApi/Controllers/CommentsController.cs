@@ -50,10 +50,18 @@ namespace WebApi.Controllers
             var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (!Guid.TryParse(userIdStr, out var userId)) return Unauthorized();
 
+            var content = dto.Content?.Trim() ?? string.Empty;
+            if (content.Length == 0 || content.Length > 1000)
+                return BadRequest(new { message = "Nội dung bình luận phải từ 1 đến 1000 ký tự" });
+            if (dto.Rating < 1 || dto.Rating > 5)
+                return BadRequest(new { message = "Số sao phải từ 1 đến 5" });
+            if (!await _context.Products.AnyAsync(p => p.Id == dto.ProductId))
+                return NotFound(new { message = "Không tìm thấy sản phẩm" });
+
             var comment = new Comment
             {
                 ProductId = dto.ProductId,
-                Content = dto.Content,
+                Content = content,
                 Rating = dto.Rating,
                 UserId = userId
             };

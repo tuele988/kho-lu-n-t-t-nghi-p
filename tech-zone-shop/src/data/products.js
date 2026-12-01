@@ -1,11 +1,13 @@
 // src/data/products.js
 import { useState, useEffect, useMemo } from 'react';
+import { adminSession, userSession } from './session';
 
 const API = 'https://localhost:44361';
 
-const authHeaders = () => ({
+// Khách (bình luận) dùng token khách; thêm / sửa sản phẩm dùng token admin
+const authHeaders = (session = userSession) => ({
   'Content-Type': 'application/json',
-  Authorization: `Bearer ${localStorage.getItem('token')}`,
+  ...session.authHeader(),
 });
 
 // Đọc body an toàn (PUT/POST có thể trả rỗng, ví dụ 204 NoContent)
@@ -43,9 +45,10 @@ export const useProducts = () => {
 
   const updateProduct = async (id, updatedData) => {
     try {
-      const res = await fetch(`${API}/api/products/${id}`, {
+      // API sửa sản phẩm nằm ở /api/admin/products (trước đây gọi nhầm /api/products -> 404)
+      const res = await fetch(`${API}/api/admin/products/${id}`, {
         method: 'PUT',
-        headers: authHeaders(),
+        headers: authHeaders(adminSession),
         body: JSON.stringify(updatedData),
       });
       if (!res.ok) throw new Error(`Cập nhật thất bại (${res.status}): ${await res.text()}`);
@@ -61,9 +64,9 @@ export const useProducts = () => {
 
   const createProduct = async (newData) => {
     try {
-      const res = await fetch(`${API}/api/products`, {
+      const res = await fetch(`${API}/api/admin/products`, {
         method: 'POST',
-        headers: authHeaders(),
+        headers: authHeaders(adminSession),
         body: JSON.stringify(newData),
       });
       if (!res.ok) throw new Error(`Thêm mới thất bại (${res.status}): ${await res.text()}`);
@@ -135,8 +138,7 @@ export const useComments = (productId) => {
     if (!productId) return { success: false, error: 'Không tìm thấy ID sản phẩm' };
 
     try {
-      const token = localStorage.getItem('token');
-      if (!token) {
+      if (!userSession.token()) {
         return { success: false, error: 'Bạn cần đăng nhập để thực hiện chức năng này' };
       }
 

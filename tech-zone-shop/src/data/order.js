@@ -1,6 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
+import { adminSession, userSession } from './session';
 
 const API_URL = 'https://localhost:44361/api/orders';
+
+// Khách đặt hàng bằng token khách; trang quản lý đơn (admin) dùng token admin
+const userHeaders = () => ({ 'Content-Type': 'application/json', ...userSession.authHeader() });
+const adminHeaders = () => ({ 'Content-Type': 'application/json', ...adminSession.authHeader() });
 
 const parseError = async (res, fallback) => {
   try {
@@ -32,9 +37,10 @@ export const placeOrder = async (orderData) => {
   try {
     const res = await fetch(API_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: userHeaders(),
       body: JSON.stringify(buildOrderPayload(orderData)),
     });
+    if (res.status === 401) throw new Error('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại!');
     if (!res.ok) throw new Error(await parseError(res, 'Không thể đặt hàng'));
     return { success: true, data: await res.json() };
   } catch (err) {
@@ -52,7 +58,8 @@ export const useOrders = () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(API_URL);
+      const res = await fetch(API_URL, { headers: adminHeaders() });
+      if (res.status === 401 || res.status === 403) throw new Error('Phiên quản trị đã hết hạn, vui lòng đăng nhập lại');
       if (!res.ok) throw new Error(await parseError(res, 'Không thể tải dữ liệu đơn hàng'));
       setOrders(await res.json());
     } catch (err) {
@@ -78,7 +85,7 @@ export const useOrders = () => {
       const { address, phone, status, totalAmount } = updatedData;
       const res = await fetch(`${API_URL}/${id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: adminHeaders(),
         body: JSON.stringify({ address, phone, status, totalAmount }),
       });
       if (!res.ok) throw new Error(await parseError(res, 'Không thể cập nhật đơn hàng'));
@@ -93,7 +100,7 @@ export const useOrders = () => {
 
   const deleteOrder = async (id) => {
     try {
-      const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE', headers: adminHeaders() });
       if (!res.ok) throw new Error(await parseError(res, 'Không thể xóa đơn hàng'));
       setOrders(prev => prev.filter(o => o.id !== id));
       return { success: true };
@@ -123,7 +130,7 @@ export const useOrderDetail = (orderId) => {
     setLoading(true);
     setError(null);
 
-    fetch(`${API_URL}/${orderId}`)
+    fetch(`${API_URL}/${orderId}`, { headers: adminHeaders() })
       .then(async res => {
         if (!res.ok) throw new Error(await parseError(res, 'Không tìm thấy chi tiết đơn hàng'));
         return res.json();
@@ -141,16 +148,16 @@ export const useOrderDetail = (orderId) => {
   return { order, loading, error };
 };
 
+// Cùng chuẩn với backend (WebApi.Models.OrderStatus) và trang admin (admin/constants.js)
 export const ORDER_STATUS = [
-  { id: 'pending', name: 'Chờ duyệt', color: '#ffa500' },
-  { id: 'processing', name: 'Đang xử lý', color: '#007bff' },
-  { id: 'shipped', name: 'Đang giao', color: '#17a2b8' },
-  { id: 'delivered', name: 'Đã giao thành công', color: '#28a745' },
-  { id: 'cancelled', name: 'Đã hủy', color: '#dc3545' },
+  { id: 'PENDING', name: 'Chờ xử lý', color: '#ffa500' },
+  { id: 'SHIPPING', name: 'Đang giao hàng', color: '#17a2b8' },
+  { id: 'DELIVERED', name: 'Đã giao thành công', color: '#28a745' },
+  { id: 'CANCELLED', name: 'Đã hủy', color: '#dc3545' },
 ];
 
 const findStatus = (statusId) =>
-  ORDER_STATUS.find(s => s.id === String(statusId ?? '').toLowerCase());
+  ORDER_STATUS.find(s => s.id === String(statusId ?? '').toUpperCase());
 
 export const getStatusLabel = (statusId) => findStatus(statusId)?.name || 'Không xác định';
 export const getStatusColor = (statusId) => findStatus(statusId)?.color || '#6c757d';

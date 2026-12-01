@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { INK, RUST, NAVY, IVORY } from '../theme';
+import { userSession } from '../data/session';
 
 export default function Login({ onLoginSuccess, onBackToStore }) {
   // Trạng thái chuyển đổi giữa Login và Register
@@ -62,8 +63,7 @@ export default function Login({ onLoginSuccess, onBackToStore }) {
       } else {
         // --- TRƯỜNG HỢP ĐĂNG NHẬP THÀNH CÔNG ---
         // Lưu thông tin thật được gửi về từ Backend (JWT Token & thông tin User)
-        localStorage.setItem('token', resData.token);
-        localStorage.setItem('user', JSON.stringify(resData.user));
+        userSession.save(resData.token, resData.user);
 
         // CHỈNH SỬA TẠI ĐÂY: Load lại trang chủ sau khi đăng nhập thành công
         window.location.href = '/'; 

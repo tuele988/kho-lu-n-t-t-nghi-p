@@ -1,5 +1,6 @@
 import { fetchUtils } from 'react-admin';
 import { stringify } from 'query-string';
+import { adminSession } from './session';
 
 const apiUrl = 'https://localhost:44361/api/admin';
 
@@ -7,7 +8,7 @@ const httpClient = (url, options = {}) => {
   if (!options.headers) {
     options.headers = new Headers({ Accept: 'application/json' });
   }
-  const token = localStorage.getItem('token');
+  const token = adminSession.token();
   if (token) {
     options.headers.set('Authorization', `Bearer ${token}`);
   }

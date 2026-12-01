@@ -1,25 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { INK, NAVY, IVORY } from '../theme';
+import { userSession } from '../data/session';
 
 export default function Header({ cartCount, onLogoClick, onCartClick, onLoginClick }) {
   const [user, setUser] = useState(null);
 
-  // Kiểm tra trạng thái đăng nhập mỗi khi Header component mount hoặc khi chuyển trang
+  // Kiểm tra trạng thái đăng nhập khi Header mount; token hết hạn thì phiên tự xoá -> hiện nút Đăng nhập
   useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch (e) {
-        console.error('Lỗi phân tích thông tin user:', e);
-      }
-    }
+    setUser(userSession.user());
   }, []);
 
   // Hàm xử lý đăng xuất nhanh
   const handleLogout = () => {
-    localStorage.removeItem('user');
-    localStorage.removeItem('token');
+    userSession.clear();
     setUser(null);
     window.location.reload(); // Tải lại trang để cập nhật mọi trạng thái ẩn/hiện
   };

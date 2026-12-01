@@ -6,6 +6,7 @@ import ProductsPage from './products/ProductsPage';
 import OrdersPage from './orders/OrdersPage';
 import AdminChat from '../chatui/AdminChat';
 import CommentsPage from './comments/comment';
+import { adminSession } from '../data/session';
 export { ORDER_STATUS } from './constants';
 
 const PAGE_TITLES = {
@@ -21,9 +22,8 @@ export default function AdminDashboard({ onLogout }) {
 
   const handleLogoutClick = () => {
     if (window.confirm('Bạn có chắc chắn muốn đăng xuất khỏi hệ thống quản trị?')) {
-      // 1. Xóa thông tin xác thực khỏi bộ nhớ
-      localStorage.removeItem('token');
-      localStorage.removeItem('admin_user');
+      // 1. Xóa phiên admin (phiên khách hàng ở trang shop giữ nguyên)
+      adminSession.clear();
       sessionStorage.clear();
 
       // 2. Gọi prop onLogout nếu có
@@ -34,6 +34,13 @@ export default function AdminDashboard({ onLogout }) {
       // 3. Điều hướng chính xác về đường dẫn /admin/login theo AppRoutes
       navigate('/admin/login', { replace: true });
     }
+  };
+
+  // Token admin hết hạn / không còn quyền khi đang thao tác -> về trang đăng nhập admin
+  const handleSessionExpired = () => {
+    adminSession.clear();
+    if (typeof onLogout === 'function') onLogout();
+    navigate('/admin/login', { replace: true });
   };
 
   return (
@@ -76,7 +83,7 @@ export default function AdminDashboard({ onLogout }) {
             <p className="text-sm text-slate-500">Hệ thống API kết hợp Custom Hooks quản lý</p>
           </div>
 
-          {activeTab === 'products' && <ProductsPage onLogout={onLogout} />}
+          {activeTab === 'products' && <ProductsPage onLogout={handleSessionExpired} />}
           {activeTab === 'orders' && <OrdersPage />}
           {activeTab === 'comments' && <CommentsPage />}
           
