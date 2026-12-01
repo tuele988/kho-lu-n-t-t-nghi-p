@@ -9,7 +9,7 @@ export const ORDER_STATUS = [
 
 export const initialProductFormState = {
   idProduct: '', name: '', category: '', price: '', oldPrice: '',
-  sold: 0, totalSold: 0, views: 0, isBestSeller: false, img: '', desc: '',
+  sold: 0, totalSold: 0, views: 0, stock: '', isBestSeller: false, img: '', desc: '',
 };
 
 // Danh mục quần áo (sửa danh sách này nếu muốn thêm/bớt)

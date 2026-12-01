@@ -24,6 +24,10 @@ namespace WebApi.Data
             modelBuilder.Entity<Product>()
                 .HasIndex(p => p.Id)
                 .IsUnique();
+
+            // Chốt chặn cuối cùng ở tầng DB: không bao giờ để tồn kho âm, kể cả khi code có lỗi
+            modelBuilder.Entity<Product>()
+                .ToTable(t => t.HasCheckConstraint("CK_Products_Stock_NonNegative", "\"Stock\" >= 0"));
         }
     }
 }

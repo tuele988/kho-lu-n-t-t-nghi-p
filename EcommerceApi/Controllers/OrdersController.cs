@@ -46,11 +46,23 @@ namespace WebApi.Controllers
                 return BadRequest(new { message = $"Số lượng mỗi sản phẩm phải từ 1 đến {MaxQuantity}" });
 
             var productIds = items.Select(i => i.ProductId).Distinct().ToList();
-            var products = await _context.Products
+            var products = await _context.Products.AsNoTracking()
                 .Where(p => productIds.Contains(p.Id))
                 .ToDictionaryAsync(p => p.Id);
             if (products.Count != productIds.Count)
                 return BadRequest(new { message = "Có sản phẩm trong giỏ không còn tồn tại, vui lòng tải lại giỏ hàng" });
+
+            // Gộp số lượng theo sản phẩm: cùng một áo nhưng khác size vẫn trừ chung một kho
+            var needed = ToStockLines(items.Select(i => (i.ProductId, i.Quantity)));
+
+            // Kiểm tra sớm theo dữ liệu vừa đọc để báo cho khách mọi dòng thiếu hàng trong một lần.
+            // Bước này CHƯA chống được tranh chấp; việc đó do câu UPDATE có điều kiện bên dưới đảm nhận
+            var shortages = needed
+                .Where(n => products[n.ProductId].Stock < n.Quantity)
+                .Select(n => new StockShortage(n.ProductId, products[n.ProductId].Name, products[n.ProductId].Stock))
+                .ToList();
+            if (shortages.Count > 0)
+                return OutOfStock(shortages);
 
             var order = new Order
             {
@@ -70,9 +82,22 @@ namespace WebApi.Controllers
             };
             order.TotalAmount = order.Items.Sum(i => i.Price * i.Quantity);
 
-            // Đơn + chi tiết đơn lưu trong một lần SaveChanges (một transaction)
+            // Trừ kho + tạo đơn trong CÙNG một transaction: thiếu hàng ở bất kỳ dòng nào thì huỷ toàn bộ
+            await using var tx = await _context.Database.BeginTransactionAsync();
+
+            var failed = await TryTakeStockAsync(needed);
+            if (failed != null)
+            {
+                await tx.RollbackAsync();
+                // Có người khác vừa mua mất phần hàng cuối cùng giữa lúc kiểm tra và lúc trừ kho
+                var available = await _context.Products.Where(p => p.Id == failed.Value)
+                    .Select(p => p.Stock).FirstAsync();
+                return OutOfStock(new[] { new StockShortage(failed.Value, products[failed.Value].Name, available) });
+            }
+
             _context.Orders.Add(order);
             await _context.SaveChangesAsync();
+            await tx.CommitAsync();
 
             return await GetOrder(order.Id);
         }
@@ -166,6 +191,7 @@ namespace WebApi.Controllers
         }
 
         // PUT: api/orders/{id} (Admin cập nhật đơn hàng)
+        // Chuyển sang "Đã hủy" -> trả hàng về kho; mở lại đơn đã hủy -> trừ kho lại (không đủ hàng thì 409)
         [Authorize(Roles = AdminRoles)]
         [HttpPut("{id:guid}")]
         public async Task<IActionResult> UpdateOrder(Guid id, UpdateOrderDto dto)
@@ -178,8 +204,34 @@ namespace WebApi.Controllers
             if (dto.TotalAmount < 0)
                 return BadRequest(new { message = "Tổng tiền không hợp lệ" });
 
-            var order = await _context.Orders.FindAsync(id);
+            await using var tx = await _context.Database.BeginTransactionAsync();
+
+            // Khoá dòng đơn hàng: 2 admin bấm "Hủy" cùng lúc thì người sau phải chờ người trước xong
+            // rồi mới đọc trạng thái -> hàng không bị cộng lại kho 2 lần
+            var order = await LockOrderAsync(id);
             if (order == null) return NotFound(new { message = "Không tìm thấy đơn hàng" });
+
+            var wasCancelled = OrderStatus.Normalize(order.Status) == OrderStatus.Cancelled;
+            var nowCancelled = status == OrderStatus.Cancelled;
+
+            if (!wasCancelled && nowCancelled)
+            {
+                await ReturnStockAsync(id);
+            }
+            else if (wasCancelled && !nowCancelled)
+            {
+                var failed = await TryTakeStockAsync(await OrderStockLinesAsync(id));
+                if (failed != null)
+                {
+                    await tx.RollbackAsync();
+                    var product = await _context.Products.AsNoTracking().FirstAsync(p => p.Id == failed.Value);
+                    return Conflict(new
+                    {
+                        message = $"Không mở lại được đơn: \"{product.Name}\" chỉ còn {product.Stock} sản phẩm trong kho",
+                        items = new[] { new StockShortage(product.Id, product.Name, product.Stock) },
+                    });
+                }
+            }
 
             order.Address = dto.Address.Trim();
             order.Phone = dto.Phone.Trim();
@@ -187,16 +239,24 @@ namespace WebApi.Controllers
             order.TotalAmount = dto.TotalAmount;
 
             await _context.SaveChangesAsync();
+            await tx.CommitAsync();
             return await GetOrder(id);
         }
 
         // DELETE: api/orders/{id} (Admin xóa đơn hàng & chi tiết đơn hàng)
+        // Đơn đang chờ xử lý / đang giao bị xóa thì trả hàng về kho (đơn đã hủy đã trả rồi, đơn đã giao thì hàng đã đi)
         [Authorize(Roles = AdminRoles)]
         [HttpDelete("{id:guid}")]
         public async Task<IActionResult> DeleteOrder(Guid id)
         {
-            var order = await _context.Orders.FindAsync(id);
+            await using var tx = await _context.Database.BeginTransactionAsync();
+
+            var order = await LockOrderAsync(id);
             if (order == null) return NotFound(new { message = "Không tìm thấy đơn hàng" });
+
+            var status = OrderStatus.Normalize(order.Status);
+            if (status == OrderStatus.Pending || status == OrderStatus.Shipping)
+                await ReturnStockAsync(id);
 
             // Xóa toàn bộ OrderItems liên quan trước
             var relatedItems = await _context.OrderItems.Where(oi => oi.OrderId == id).ToListAsync();
@@ -204,8 +264,84 @@ namespace WebApi.Controllers
 
             _context.Orders.Remove(order);
             await _context.SaveChangesAsync();
+            await tx.CommitAsync();
 
             return Ok(new { message = "Đã xoá đơn hàng thành công", deletedOrderId = id });
+        }
+
+        // ===== Tồn kho =====
+
+        private record StockLine(Guid ProductId, int Quantity);
+
+        // Trả về cho client để giỏ hàng biết dòng nào thiếu và còn bao nhiêu
+        private record StockShortage(Guid ProductId, string Name, int Available);
+
+        // Gộp theo sản phẩm và sắp theo Id: mọi request khoá các dòng Products theo cùng một thứ tự
+        // -> hai đơn cùng chứa áo A và quần B không thể chờ khoá lẫn nhau (deadlock)
+        private static List<StockLine> ToStockLines(IEnumerable<(Guid ProductId, int Quantity)> items) =>
+            items.GroupBy(i => i.ProductId)
+                .Select(g => new StockLine(g.Key, g.Sum(i => i.Quantity)))
+                .OrderBy(l => l.ProductId)
+                .ToList();
+
+        private async Task<List<StockLine>> OrderStockLinesAsync(Guid orderId)
+        {
+            var rows = await _context.OrderItems.AsNoTracking()
+                .Where(oi => oi.OrderId == orderId)
+                .Select(oi => new { oi.ProductId, oi.Quantity })
+                .ToListAsync();
+            return ToStockLines(rows.Select(r => (r.ProductId, r.Quantity)));
+        }
+
+        // Trừ kho từng sản phẩm bằng MỘT câu lệnh có điều kiện:
+        //   UPDATE "Products" SET "Stock" = "Stock" - @q ... WHERE "Id" = @id AND "Stock" >= @q
+        // PostgreSQL khoá dòng khi UPDATE; request thứ hai phải chờ, rồi kiểm tra lại điều kiện trên dữ liệu
+        // MỚI NHẤT (Stock đã về 0) -> 0 dòng bị sửa -> biết là hết hàng. Không có khoảng hở "đọc rồi mới ghi".
+        // Trả về Id sản phẩm không đủ hàng (gọi trong transaction, caller tự rollback), null nếu trừ được hết
+        private async Task<Guid?> TryTakeStockAsync(IEnumerable<StockLine> lines)
+        {
+            foreach (var line in lines)
+            {
+                var qty = line.Quantity;
+                var updated = await _context.Products
+                    .Where(p => p.Id == line.ProductId && p.Stock >= qty)
+                    .ExecuteUpdateAsync(s => s
+                        .SetProperty(p => p.Stock, p => p.Stock - qty)
+                        .SetProperty(p => p.Sold, p => p.Sold + qty)
+                        .SetProperty(p => p.TotalSold, p => p.TotalSold + qty));
+                if (updated == 0) return line.ProductId;
+            }
+            return null;
+        }
+
+        // Trả hàng của đơn về kho (hủy / xóa đơn); số đã bán giảm tương ứng, không xuống dưới 0
+        private async Task ReturnStockAsync(Guid orderId)
+        {
+            foreach (var line in await OrderStockLinesAsync(orderId))
+            {
+                var qty = line.Quantity;
+                await _context.Products
+                    .Where(p => p.Id == line.ProductId)
+                    .ExecuteUpdateAsync(s => s
+                        .SetProperty(p => p.Stock, p => p.Stock + qty)
+                        .SetProperty(p => p.Sold, p => p.Sold > qty ? p.Sold - qty : 0)
+                        .SetProperty(p => p.TotalSold, p => p.TotalSold > qty ? p.TotalSold - qty : 0));
+            }
+        }
+
+        // SELECT ... FOR UPDATE: giữ khoá dòng đơn hàng tới khi transaction kết thúc.
+        // Dùng ToListAsync (không FirstOrDefault) để EF gửi nguyên câu SQL, không bọc thành subquery
+        private async Task<Order?> LockOrderAsync(Guid id) =>
+            (await _context.Orders
+                .FromSqlInterpolated($@"SELECT * FROM ""Orders"" WHERE ""Id"" = {id} FOR UPDATE")
+                .ToListAsync())
+            .FirstOrDefault();
+
+        private ConflictObjectResult OutOfStock(IReadOnlyCollection<StockShortage> shortages)
+        {
+            var detail = string.Join(", ", shortages.Select(s =>
+                s.Available > 0 ? $"\"{s.Name}\" chỉ còn {s.Available}" : $"\"{s.Name}\" đã hết hàng"));
+            return Conflict(new { message = $"Không đủ hàng: {detail}. Vui lòng cập nhật giỏ hàng.", items = shortages });
         }
     }
 }

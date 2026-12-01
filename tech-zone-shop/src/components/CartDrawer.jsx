@@ -5,7 +5,8 @@ import { INK, RUST, NAVY, IVORY } from '../theme';
 // Khoá duy nhất cho mỗi dòng giỏ hàng: cùng sản phẩm nhưng khác size/màu là dòng khác nhau
 const getKey = (item) => item.cartKey ?? `${item.id}-${item.size ?? ''}-${item.color ?? ''}`;
 
-export default function CartPage({ cart, onClear, onUpdateQty, onRemove, total, onCheckout, onBack }) {
+export default function CartPage({ cart, onClear, onUpdateQty, onRemove, total, onCheckout, onBack, maxQtyFor }) {
+  const overStock = maxQtyFor ? cart.some((item) => item.qty > maxQtyFor(item)) : false;
   return (
     <div className="font-body min-h-screen py-14 px-6" style={{ backgroundColor: '#FAF8F3' }}>
       <div className="max-w-6xl mx-auto">
@@ -46,6 +47,8 @@ export default function CartPage({ cart, onClear, onUpdateQty, onRemove, total, 
             <div className="lg:col-span-2 space-y-5">
               {cart.map((item) => {
                 const key = getKey(item);
+                // Số tối đa dòng này được đặt (tồn kho trừ các dòng khác cùng sản phẩm)
+                const max = maxQtyFor ? maxQtyFor(item) : 99;
                 return (
                   <div
                     key={key}
@@ -90,7 +93,9 @@ export default function CartPage({ cart, onClear, onUpdateQty, onRemove, total, 
                         <span className="w-8 text-center text-sm" style={{ color: INK }}>{item.qty}</span>
                         <button
                           onClick={() => onUpdateQty?.(key, item.qty + 1)}
-                          className="w-8 h-8 flex items-center justify-center rounded-sm text-sm"
+                          disabled={item.qty >= max}
+                          title={item.qty >= max ? 'Đã đạt số lượng còn trong kho' : undefined}
+                          className="w-8 h-8 flex items-center justify-center rounded-sm text-sm disabled:opacity-30 disabled:cursor-not-allowed"
                           style={{ border: '1px solid #E4DFD3', color: INK }}
                         >
                           +
@@ -104,6 +109,13 @@ export default function CartPage({ cart, onClear, onUpdateQty, onRemove, total, 
                           Xóa
                         </button>
                       </div>
+
+                      {/* Kho đã giảm sau khi khách bỏ vào giỏ (người khác mua mất) */}
+                      {item.qty > max && (
+                        <p className="text-xs mt-2" style={{ color: RUST }} role="alert">
+                          {max <= 0 ? 'Sản phẩm đã hết hàng, vui lòng xóa khỏi giỏ' : `Chỉ còn ${max} sản phẩm, vui lòng giảm số lượng`}
+                        </p>
+                      )}
                     </div>
 
                     <span className="font-semibold text-lg flex-shrink-0" style={{ color: INK }}>
@@ -143,11 +155,17 @@ export default function CartPage({ cart, onClear, onUpdateQty, onRemove, total, 
 
                 <button
                   onClick={onCheckout}
-                  className="w-full text-white text-sm font-semibold uppercase tracking-widest py-4 rounded-sm"
+                  disabled={overStock}
+                  className="w-full text-white text-sm font-semibold uppercase tracking-widest py-4 rounded-sm disabled:opacity-50 disabled:cursor-not-allowed"
                   style={{ backgroundColor: NAVY }}
                 >
                   Tiến Hành Thanh Toán
                 </button>
+                {overStock && (
+                  <p className="text-xs mt-3 text-center" style={{ color: RUST }}>
+                    Có sản phẩm vượt quá số lượng còn trong kho, vui lòng điều chỉnh giỏ hàng.
+                  </p>
+                )}
               </div>
             </div>
           </div>

@@ -41,11 +41,12 @@ const OptionChip = ({ label, selected, onClick }) => (
   </button>
 );
 
-export default function ProductDetail({ product, onBack, onAddToCart, onSelect, onNavigate }) {
+export default function ProductDetail({ product, onBack, onAddToCart, cartQtyOf, onSelect, onNavigate }) {
   const [qty, setQty] = useState(1);
   const [selectedSize, setSelectedSize] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
   const [optionError, setOptionError] = useState('');
+  const [addNotice, setAddNotice] = useState('');
   const [newComment, setNewComment] = useState('');
   const [rating, setRating] = useState(5);
   const [tryOnOpen, setTryOnOpen] = useState(false);
@@ -59,6 +60,7 @@ export default function ProductDetail({ product, onBack, onAddToCart, onSelect, 
     setSelectedSize('');
     setSelectedColor('');
     setOptionError('');
+    setAddNotice('');
     setTryOnOpen(false);
   }, [product?.id]);
 
@@ -73,6 +75,12 @@ export default function ProductDetail({ product, onBack, onAddToCart, onSelect, 
   const specs = parseSpecs(product?.specs);
   const sizes = toOptions(specs.size);
   const colors = toOptions(specs.color);
+
+  // Tồn kho: ưu tiên bản vừa tải ở trang này (mới hơn danh sách tải lúc mở web)
+  const stock = allProducts?.find((p) => p.id === product.id)?.stock ?? product.stock ?? 0;
+  const inCart = cartQtyOf ? cartQtyOf(product.id) : 0;
+  const canAdd = Math.max(0, stock - inCart); // còn thêm được bao nhiêu vào giỏ
+  const soldOut = stock <= 0;
 
   const related = allProducts?.filter((p) => p.category === product.category && p.id !== product.id) || [];
 
@@ -102,10 +110,12 @@ export default function ProductDetail({ product, onBack, onAddToCart, onSelect, 
     }
     setOptionError('');
 
-    onAddToCart(product, qty, {
+    const result = onAddToCart(product, qty, {
       size: selectedSize || null,
       color: selectedColor || null,
     });
+    setAddNotice(result?.message || (result?.added ? `Đã thêm ${result.added} sản phẩm vào giỏ` : ''));
+    setQty(1);
   };
 
   const handleSendComment = async (e) => {
@@ -151,6 +161,12 @@ export default function ProductDetail({ product, onBack, onAddToCart, onSelect, 
             <p className="text-2xl font-semibold" style={{ color: RUST }}>{fmt(product.price)}</p>
             {product.oldPrice && <p className="text-base line-through" style={{ color: '#B3AC9C' }}>{fmt(product.oldPrice)}</p>}
           </div>
+
+          {/* Tình trạng kho */}
+          <p className="text-sm font-semibold -mt-5 mb-6" style={{ color: soldOut ? RUST : stock <= 5 ? '#B7791F' : '#4A7C59' }}>
+            {soldOut ? 'Hết hàng' : stock <= 5 ? `Chỉ còn ${stock} sản phẩm` : `Còn hàng (${stock} sản phẩm)`}
+            {!soldOut && inCart > 0 && <span className="font-normal" style={{ color: '#8A8477' }}> · đã có {inCart} trong giỏ</span>}
+          </p>
 
           {/* Thông số */}
           <div className="border-t border-b py-6 mb-6" style={{ borderColor: '#E4DFD3' }}>
@@ -219,17 +235,27 @@ export default function ProductDetail({ product, onBack, onAddToCart, onSelect, 
             <div className="flex items-center border rounded-sm" style={{ borderColor: '#D8D0BF' }}>
               <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="px-4 py-3 font-bold">−</button>
               <span className="px-4 font-semibold">{qty}</span>
-              <button onClick={() => setQty((q) => q + 1)} className="px-4 py-3 font-bold">+</button>
+              <button
+                onClick={() => setQty((q) => Math.min(Math.max(1, canAdd), q + 1))}
+                disabled={qty >= canAdd}
+                className="px-4 py-3 font-bold disabled:opacity-30"
+              >
+                +
+              </button>
             </div>
 
             <button
               onClick={handleAddToCartClick}
-              className="flex-1 text-white text-sm font-semibold uppercase tracking-widest py-4 rounded-sm"
-              style={{ backgroundColor: NAVY }}
+              disabled={canAdd <= 0}
+              className="flex-1 text-white text-sm font-semibold uppercase tracking-widest py-4 rounded-sm disabled:opacity-50 disabled:cursor-not-allowed"
+              style={{ backgroundColor: canAdd <= 0 ? '#8A8477' : NAVY }}
             >
-              Thêm Vào Giỏ Hàng
+              {soldOut ? 'Hết Hàng' : canAdd <= 0 ? 'Đã Có Đủ Trong Giỏ' : 'Thêm Vào Giỏ Hàng'}
             </button>
           </div>
+          {addNotice && (
+            <p className="text-sm mt-3" style={{ color: '#5B564C' }} role="status">{addNotice}</p>
+          )}
         </div>
       </div>
 

@@ -10,15 +10,33 @@ import { adminSession } from '../data/session';
 export { ORDER_STATUS } from './constants';
 
 const PAGE_TITLES = {
-  products: 'Quản Lý Kho Sản Phẩm',
-  orders: 'Quản Lý Đơn Hàng',
-  comments: 'Quản Lý Đánh Giá Sản Phẩm'
+  products: 'Sản phẩm',
+  orders: 'Đơn hàng',
+  comments: 'Đánh giá sản phẩm',
+};
+
+const COLLAPSE_KEY = 'admin_sidebar_collapsed';
+
+const readCollapsed = () => {
+  try {
+    return localStorage.getItem(COLLAPSE_KEY) === '1';
+  } catch {
+    return false;
+  }
 };
 
 export default function AdminDashboard({ onLogout }) {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(readCollapsed);
   const [activeTab, setActiveTab] = useState('products');
   const navigate = useNavigate();
+
+  const toggleCollapsed = () => {
+    setCollapsed((prev) => {
+      try { localStorage.setItem(COLLAPSE_KEY, prev ? '0' : '1'); } catch { /* bỏ qua */ }
+      return !prev;
+    });
+  };
 
   const handleLogoutClick = () => {
     if (window.confirm('Bạn có chắc chắn muốn đăng xuất khỏi hệ thống quản trị?')) {
@@ -44,52 +62,41 @@ export default function AdminDashboard({ onLogout }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 flex font-sans overflow-x-hidden relative">
-      {/* Backdrop mờ cho Mobile khi Sidebar mở */}
-      {isSidebarOpen && (
-        <div 
-          className="fixed inset-0 bg-slate-900/40 z-40 md:hidden backdrop-blur-sm transition-opacity"
-          onClick={() => setIsSidebarOpen(false)}
-        />
+    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans overflow-x-hidden">
+      {/* Nền mờ khi mở menu trên điện thoại */}
+      {mobileOpen && (
+        <div className="fixed inset-0 bg-slate-900/40 z-40 md:hidden" onClick={() => setMobileOpen(false)} />
       )}
 
-      {/* Sidebar */}
       <Sidebar
-        isOpen={isSidebarOpen}
+        mobileOpen={mobileOpen}
+        collapsed={collapsed}
         activeTab={activeTab}
         onChangeTab={(tab) => {
           setActiveTab(tab);
-          if (window.innerWidth < 768) setIsSidebarOpen(false);
+          setMobileOpen(false);
         }}
+        onToggleCollapse={toggleCollapsed}
+        onCloseMobile={() => setMobileOpen(false)}
         onLogout={handleLogoutClick}
       />
 
-      {/* Main Content Area */}
-      <div 
-        className={`flex-1 flex flex-col min-w-0 transition-all duration-300 ease-in-out ml-0 ${
-          isSidebarOpen ? 'md:ml-64' : 'md:ml-0'
-        }`}
-      >
-        <Header 
-          onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} 
-          onLogout={handleLogoutClick} 
+      <div className={`flex flex-col min-w-0 min-h-screen transition-all duration-200 ${collapsed ? 'md:ml-[72px]' : 'md:ml-60'}`}>
+        <Header
+          title={PAGE_TITLES[activeTab]}
+          user={adminSession.user()}
+          onOpenMenu={() => setMobileOpen(true)}
         />
 
-        <main className="p-4 md:p-6 space-y-6 flex-1 max-w-[1600px] w-full mx-auto">
-          <div>
-            <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
-              {PAGE_TITLES[activeTab]}
-            </h1>
-            <p className="text-sm text-slate-500">Hệ thống API kết hợp Custom Hooks quản lý</p>
-          </div>
-
+        {/* pb-24: chừa chỗ cho nút chat nổi ở góc phải dưới */}
+        <main className="flex-1 w-full p-3 md:p-5 pb-24 md:pb-24 space-y-4">
           {activeTab === 'products' && <ProductsPage onLogout={handleSessionExpired} />}
           {activeTab === 'orders' && <OrdersPage />}
           {activeTab === 'comments' && <CommentsPage />}
-          
-          <AdminChat />
         </main>
       </div>
+
+      <AdminChat />
     </div>
   );
 }

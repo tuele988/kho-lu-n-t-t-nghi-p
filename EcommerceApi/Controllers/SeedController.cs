@@ -133,6 +133,7 @@ namespace WebApi.Controllers
                 TotalSold = totalSold,
                 Views = views,
                 IsBestSeller = bestSeller,
+                Stock = 15 + totalSold % 36, // 15–50 cái, mỗi sản phẩm một số khác nhau
                 Specs = $"{{\"material\":\"{material}\",\"size\":\"{sizes}\",\"origin\":\"Việt Nam\"}}",
                 Desc = desc,
             };
@@ -211,6 +212,10 @@ namespace WebApi.Controllers
                 P("Quần Tây Ống Đứng Đen", "QuanTay", "Quan/Quan_9", 359000, null, 260, 900, true, "Vải tây co giãn", "29,30,31,32,34",
                     "Quần tây đen ống đứng, ít nhăn, mặc đi làm hoặc đi tiệc."),
             };
+
+            // Hai sản phẩm để demo tồn kho: một cái chỉ còn đúng 1 (thử 2 người cùng mua), một cái đã hết hàng
+            products.Single(p => p.Name == "Áo Khoác Lông Cừu Xanh Navy").Stock = 1;
+            products.Single(p => p.Name == "Áo Polo Phối Màu Trắng Xám").Stock = 0;
 
             _context.Products.AddRange(products);
             await _context.SaveChangesAsync();

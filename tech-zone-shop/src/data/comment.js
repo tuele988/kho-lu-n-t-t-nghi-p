@@ -59,7 +59,8 @@ export function useComments({ page, pageSize, rating, search }) {
     }
   };
 
-  return { comments: data.items, total: data.total, loading, error, refetch, deleteComment };
+  // API trả kèm stats (tổng, điểm TB, số lượng theo sao) trong cùng response danh sách
+  return { comments: data.items, total: data.total, stats: data.stats ?? null, loading, error, refetch, deleteComment };
 }
 
 // Thống kê: tổng số, điểm trung bình, số lượng theo sao

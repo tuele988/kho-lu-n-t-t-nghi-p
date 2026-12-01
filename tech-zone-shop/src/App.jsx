@@ -20,6 +20,8 @@ const getCartKey = (i) => i.cartKey ?? `${i.id}-${i.size ?? ''}-${i.color ?? ''}
 // Khớp theo cartKey, hoặc theo id nếu CartPage vẫn gửi id (bản cũ)
 const isSameLine = (item, key) => getCartKey(item) === key || item.id === key;
 
+const productIdOf = (item) => item.productId ?? item.id;
+
 export default function App() {
   const {
     products,
@@ -29,6 +31,7 @@ export default function App() {
     setSelectedCategory,
     filteredProducts,
     currentCategoryLabel,
+    reloadProducts,
   } = useStoreData();
 
   const [view, setView] = useState('home'); // 'home', 'detail', 'login', 'cart', 'checkout'
@@ -62,15 +65,43 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [view, selectedId]);
 
-  // Thêm sản phẩm vào giỏ (size/màu có thể không có, ví dụ thêm nhanh từ danh sách)
+  // ===== Tồn kho phía giỏ hàng =====
+  // Kho tính theo sản phẩm, nên các dòng khác size/màu của cùng sản phẩm dùng chung số lượng còn lại.
+  // Đây chỉ là chặn sớm cho dễ dùng; server mới là nơi quyết định khi đặt hàng (trả 409 nếu hết)
+  const stockOf = (productId) => products.find((p) => p.id === productId)?.stock;
+
+  const qtyInCart = (productId, exceptKey = null) =>
+    cart
+      .filter((i) => productIdOf(i) === productId && getCartKey(i) !== exceptKey)
+      .reduce((sum, i) => sum + i.qty, 0);
+
+  // Số lượng tối đa của một dòng giỏ hàng = tồn kho - các dòng khác cùng sản phẩm
+  const maxQtyFor = (item) => {
+    const stock = stockOf(productIdOf(item));
+    return stock == null ? 99 : Math.max(0, stock - qtyInCart(productIdOf(item), getCartKey(item)));
+  };
+
+  // Thêm sản phẩm vào giỏ (size/màu có thể không có, ví dụ thêm nhanh từ danh sách).
+  // Trả về { added, message } để nơi gọi báo cho khách khi hết hàng / chỉ thêm được một phần
   const addToCart = (product, qty = 1, { size = null, color = null } = {}) => {
+    const stock = stockOf(product.id) ?? product.stock;
+    const room = stock == null ? qty : stock - qtyInCart(product.id);
+    if (room <= 0) {
+      return {
+        added: 0,
+        message: stock > 0
+          ? `Giỏ hàng đã có đủ ${stock} sản phẩm (toàn bộ số còn lại trong kho)`
+          : 'Sản phẩm đã hết hàng',
+      };
+    }
+    const addQty = Math.min(qty, room);
     const cartKey = `${product.id}-${size ?? ''}-${color ?? ''}`;
 
     setCart((prev) => {
       const exists = prev.find((item) => getCartKey(item) === cartKey);
       if (exists) {
         return prev.map((item) =>
-          getCartKey(item) === cartKey ? { ...item, qty: item.qty + qty } : item
+          getCartKey(item) === cartKey ? { ...item, qty: item.qty + addQty } : item
         );
       }
       return [
@@ -84,10 +115,14 @@ export default function App() {
           image: product.img,
           size,
           color,
-          qty,
+          qty: addQty,
         },
       ];
     });
+    return {
+      added: addQty,
+      message: addQty < qty ? `Chỉ còn ${stock} sản phẩm trong kho, đã thêm ${addQty} vào giỏ` : '',
+    };
   };
 
   // Xóa một dòng khỏi giỏ
@@ -102,7 +137,7 @@ export default function App() {
       return;
     }
     setCart((prev) =>
-      prev.map((item) => (isSameLine(item, key) ? { ...item, qty: newQty } : item))
+      prev.map((item) => (isSameLine(item, key) ? { ...item, qty: Math.min(newQty, Math.max(1, maxQtyFor(item))) } : item))
     );
   };
 
@@ -184,6 +219,7 @@ export default function App() {
                   product={products.find((p) => p.id === selectedId)}
                   onBack={goHome}
                   onAddToCart={addToCart}
+                  cartQtyOf={qtyInCart}
                   onSelect={goToDetail}
                   onNavigate={setView}
                 />
@@ -205,6 +241,7 @@ export default function App() {
                   onClear={() => setCart([])}
                   onUpdateQty={updateQty}
                   onRemove={removeItem}
+                  maxQtyFor={maxQtyFor}
                   onCheckout={() => setView('checkout')}
                   onBack={goHome}
                 />
@@ -216,8 +253,10 @@ export default function App() {
                   cart={cart}
                   total={total}
                   onBack={() => setView('cart')}
+                  onStockChanged={reloadProducts}
                   onDone={() => {
                     setCart([]);
+                    reloadProducts();
                     goHome();
                   }}
                 />

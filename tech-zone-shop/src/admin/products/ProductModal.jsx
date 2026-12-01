@@ -84,6 +84,9 @@ export default function ProductModal({ isEdit, formData, setFormData, onSave, on
     totalSold: toInt(formData.totalSold),
     views: toInt(formData.views),
     isBestSeller: !!formData.isBestSeller,
+    stock: toInt(formData.stock),
+    // Phiên bản (xmin) lúc mở form: backend từ chối lưu (409) nếu sản phẩm đã đổi kể từ lúc này
+    ...(isEdit ? { version: formData.version ?? 0 } : {}),
     img: formData.img,
     specs: stringifySpecs(specRows), // string JSON, mặc định "{}"
     desc: formData.desc.trim(),
@@ -151,19 +154,30 @@ export default function ProductModal({ isEdit, formData, setFormData, onSave, on
             </div>
           </div>
 
+          {/* Tồn kho: đặt hàng tự trừ, hủy / xóa đơn chưa giao tự cộng lại */}
+          <div className="grid grid-cols-3 gap-4 items-end">
+            <div>
+              <label className={labelCls}>Tồn kho*</label>
+              <input type="text" inputMode="numeric" required placeholder="VD: 20" value={formData.stock ?? ''} onChange={setInt('stock')} className={inputCls} />
+            </div>
+            <p className="col-span-2 text-xs text-slate-400 pb-2">
+              Khách đặt hàng sẽ tự trừ kho; đơn bị hủy được cộng lại. Về 0 thì sản phẩm hiện "Hết hàng" và không bán được.
+            </p>
+          </div>
+
           {/* Sold / TotalSold / Views: chỉ hiện khi sửa (PUT ghi đè các trường này) */}
           {isEdit && (
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <label className={labelCls}>Đã bán (Sold)</label>
+                <label className={labelCls}>Đã bán (hiện trên shop)</label>
                 <input type="text" inputMode="numeric" value={formData.sold ?? 0} onChange={setInt('sold')} className={inputCls} />
               </div>
               <div>
-                <label className={labelCls}>Tổng đã bán (TotalSold)</label>
+                <label className={labelCls}>Tổng đã bán</label>
                 <input type="text" inputMode="numeric" value={formData.totalSold ?? 0} onChange={setInt('totalSold')} className={inputCls} />
               </div>
               <div>
-                <label className={labelCls}>Lượt xem (Views)</label>
+                <label className={labelCls}>Lượt xem</label>
                 <input type="text" inputMode="numeric" value={formData.views ?? 0} onChange={setInt('views')} className={inputCls} />
               </div>
             </div>
@@ -190,18 +204,18 @@ export default function ProductModal({ isEdit, formData, setFormData, onSave, on
 
           <div className="flex items-center gap-2 py-1">
             <input type="checkbox" id="isBestSeller" checked={!!formData.isBestSeller} onChange={(e) => setFormData({ ...formData, isBestSeller: e.target.checked })} className="w-4 h-4 text-indigo-600" />
-            <label htmlFor="isBestSeller" className="font-bold text-slate-700 cursor-pointer">Sản phẩm bán chạy (Best Seller)</label>
+            <label htmlFor="isBestSeller" className="font-bold text-slate-700 cursor-pointer">Gắn nhãn "Bán chạy" (HOT)</label>
           </div>
 
           <div>
-            <label className={labelCls}>Mô tả ngắn (Desc)*</label>
+            <label className={labelCls}>Mô tả ngắn*</label>
             <textarea rows="2" required value={formData.desc} onChange={set('desc')} className={`${inputCls} resize-none`}></textarea>
           </div>
 
           {/* Specs: cặp key/value -> chuỗi JSON */}
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className={`${labelCls} mb-0`}>Thông số kỹ thuật (Specs)</label>
+              <label className={`${labelCls} mb-0`}>Thông số (chất liệu, size, xuất xứ...)</label>
               <button type="button" onClick={addSpec} className="inline-flex items-center gap-1 px-2 py-1 font-semibold text-indigo-600 hover:bg-indigo-50 rounded-lg">
                 <Plus className="w-3.5 h-3.5" /> Thêm dòng
               </button>

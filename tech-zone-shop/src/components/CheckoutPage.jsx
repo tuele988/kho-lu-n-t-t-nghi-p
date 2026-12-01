@@ -93,7 +93,7 @@ const EditableItemLine = ({ item, sizes, colors, error, onChange }) => (
   </div>
 );
 
-export default function CheckoutPage({ cart, total, onBack, onDone }) {
+export default function CheckoutPage({ cart, total, onBack, onDone, onStockChanged }) {
   const [form, setForm] = useState({ name: '', phone: '', address: '', note: '' });
   const [errors, setErrors] = useState({});
   const [itemErrors, setItemErrors] = useState({});
@@ -102,7 +102,7 @@ export default function CheckoutPage({ cart, total, onBack, onDone }) {
   const [serverError, setServerError] = useState('');
   const [orderCode, setOrderCode] = useState('');
 
-  const { products } = useProducts();
+  const { products, reload: reloadProducts } = useProducts();
 
   // Gộp lựa chọn size/màu ở trang này vào từng sản phẩm trong giỏ
   const items = cart.map((i) => {
@@ -150,6 +150,18 @@ export default function CheckoutPage({ cart, total, onBack, onDone }) {
       if (sizeRequired && !item.size) itemErr[item._key] = 'Vui lòng chọn size';
       else if (colorRequired && !item.color) itemErr[item._key] = 'Vui lòng chọn màu sắc';
     });
+    // Kiểm tra tồn kho theo dữ liệu vừa tải (cộng mọi dòng cùng sản phẩm). Server vẫn kiểm tra lại khi đặt
+    const needed = {};
+    items.forEach((item) => {
+      const pid = item.productId ?? item.id;
+      needed[pid] = (needed[pid] || 0) + item.qty;
+    });
+    items.forEach((item) => {
+      const stock = products?.find((p) => p.id === (item.productId ?? item.id))?.stock;
+      if (!itemErr[item._key] && stock != null && needed[item.productId ?? item.id] > stock) {
+        itemErr[item._key] = stock <= 0 ? 'Sản phẩm đã hết hàng' : `Chỉ còn ${stock} sản phẩm trong kho`;
+      }
+    });
     setItemErrors(itemErr);
 
     return Object.keys(err).length === 0 && Object.keys(itemErr).length === 0;
@@ -184,6 +196,17 @@ export default function CheckoutPage({ cart, total, onBack, onDone }) {
 
     if (result.success) {
       setOrderCode(result.data.id.substring(0, 8).toUpperCase());
+    } else if (result.outOfStock) {
+      // Người khác vừa mua mất hàng: đánh dấu đúng dòng thiếu, tải lại tồn kho cho trang này và cả shop
+      const itemErr = {};
+      items.forEach((item) => {
+        const short = result.items.find((s) => s.productId === (item.productId ?? item.id));
+        if (short) itemErr[item._key] = short.available > 0 ? `Chỉ còn ${short.available} sản phẩm trong kho` : 'Sản phẩm vừa hết hàng';
+      });
+      setItemErrors(itemErr);
+      setServerError(result.error);
+      reloadProducts();
+      onStockChanged?.();
     } else {
       setServerError(result.error || 'Đã có lỗi xảy ra khi đặt hàng. Vui lòng thử lại!');
     }

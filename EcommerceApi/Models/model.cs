@@ -44,6 +44,14 @@ namespace WebApi.Models
         public int Views { get; set; } = 0;
         public bool IsBestSeller { get; set; } = false;
 
+        // Số lượng còn trong kho. Đặt hàng trừ kho, huỷ đơn cộng lại; DB có ràng buộc Stock >= 0
+        public int Stock { get; set; } = 0;
+
+        // Phiên bản dòng = cột hệ thống xmin của PostgreSQL (tự đổi mỗi lần dòng bị UPDATE).
+        // Admin lưu sản phẩm với Version cũ (đã có người mua trong lúc đang sửa) -> 409, không ghi đè số liệu mới
+        [Timestamp]
+        public uint Version { get; set; }
+
         [Required]
         public string Img { get; set; } = string.Empty;
 

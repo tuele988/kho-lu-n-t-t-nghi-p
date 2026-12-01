@@ -41,6 +41,11 @@ export const placeOrder = async (orderData) => {
       body: JSON.stringify(buildOrderPayload(orderData)),
     });
     if (res.status === 401) throw new Error('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại!');
+    // 409: không đủ hàng (có thể do người khác vừa mua mất). Trả kèm danh sách { productId, name, available }
+    if (res.status === 409) {
+      const body = await res.json().catch(() => ({}));
+      return { success: false, outOfStock: true, error: body.message || 'Không đủ hàng', items: body.items || [] };
+    }
     if (!res.ok) throw new Error(await parseError(res, 'Không thể đặt hàng'));
     return { success: true, data: await res.json() };
   } catch (err) {

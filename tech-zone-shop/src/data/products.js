@@ -1,5 +1,5 @@
 // src/data/products.js
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { adminSession, userSession } from './session';
 
 const API = 'https://localhost:44361';
@@ -26,7 +26,8 @@ export const useProducts = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
+  // reload(): tải lại để có tồn kho mới nhất (sau khi đặt hàng, hoặc khi server báo hết hàng)
+  const reload = useCallback(() =>
     fetch(`${API}/api/products`)
       .then((res) => {
         if (!res.ok) throw new Error('Không thể tải dữ liệu sản phẩm');
@@ -40,8 +41,9 @@ export const useProducts = () => {
         console.error(err);
         setError(err.message || 'Không thể tải dữ liệu');
         setLoading(false);
-      });
-  }, []);
+      }), []);
+
+  useEffect(() => { reload(); }, [reload]);
 
   const updateProduct = async (id, updatedData) => {
     try {
@@ -80,7 +82,7 @@ export const useProducts = () => {
     }
   };
 
-  return { products, loading, error, updateProduct, createProduct };
+  return { products, loading, error, updateProduct, createProduct, reload };
 };
 
 // 2. Hook lấy sản phẩm bán chạy
@@ -163,7 +165,7 @@ export const useComments = (productId) => {
 
 // 4. Hook tổng hợp
 export const useStoreData = () => {
-  const { products, loading: productsLoading, error, updateProduct, createProduct } = useProducts();
+  const { products, loading: productsLoading, error, updateProduct, createProduct, reload: reloadProducts } = useProducts();
   const { bestsellers } = useBestSellers();
 
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -192,6 +194,7 @@ export const useStoreData = () => {
     error,
     updateProduct,
     createProduct,
+    reloadProducts,
 
     selectedCategory,
     setSelectedCategory,
