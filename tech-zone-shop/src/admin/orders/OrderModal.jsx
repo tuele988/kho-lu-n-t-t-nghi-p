@@ -102,9 +102,13 @@ export default function OrderModal({ order, status, setStatus, saving = false, o
           <div className="p-6 space-y-5 overflow-y-auto">
             {/* Thông tin đơn hàng (chỉ xem) */}
             <dl className="bg-slate-50 border border-slate-100 rounded-xl px-4 py-2 divide-y divide-slate-100">
-              <InfoRow label="Khách hàng">{order.userName || 'Khách ẩn danh'}</InfoRow>
+              <InfoRow label="Người nhận">{order.receiverName || order.userName || '—'}</InfoRow>
+              {order.userName && order.userName !== order.receiverName && (
+                <InfoRow label="Tài khoản đặt">{order.userName}</InfoRow>
+              )}
               <InfoRow label="Số điện thoại">{order.phone || '—'}</InfoRow>
               <InfoRow label="Địa chỉ">{order.address || '—'}</InfoRow>
+              {order.note && <InfoRow label="Ghi chú">{order.note}</InfoRow>}
               <InfoRow label="Ngày đặt">{formatDate(order.createdAt)}</InfoRow>
               <InfoRow label="Tổng tiền">
                 <span className="text-indigo-600">{formatVND(order.totalAmount ?? order.totalPrice)}</span>

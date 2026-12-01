@@ -47,8 +47,8 @@ namespace WebApi.Controllers
         [HttpPost("admin/products")]
         public async Task<IActionResult> CreateProduct([FromBody] Product product)
         {
-            if (product.Stock < 0)
-                return BadRequest(new { message = "Tồn kho không được âm" });
+            if (Validate(product) is string error)
+                return BadRequest(new { message = error });
 
             if (product.Id == Guid.Empty)
             {
@@ -64,8 +64,8 @@ namespace WebApi.Controllers
         [HttpPut("admin/products/{id:guid}")]
         public async Task<IActionResult> UpdateProduct(Guid id, [FromBody] Product input)
         {
-            if (input.Stock < 0)
-                return BadRequest(new { message = "Tồn kho không được âm" });
+            if (Validate(input) is string error)
+                return BadRequest(new { message = error });
 
             var product = await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
             if (product == null) return NotFound();
@@ -78,7 +78,6 @@ namespace WebApi.Controllers
             product.Category = input.Category;
             product.Price = input.Price;
             product.OldPrice = input.OldPrice;
-            product.Sold = input.Sold;
             product.TotalSold = input.TotalSold;
             product.Views = input.Views;
             product.IsBestSeller = input.IsBestSeller;
@@ -106,6 +105,8 @@ namespace WebApi.Controllers
             return Ok(product);
         }
 
+        // Xóa sản phẩm: bình luận của sản phẩm bị xóa theo; các dòng trong đơn hàng cũ được GIỮ LẠI
+        // (ProductId = null, tên / ảnh / giá đã lưu sẵn trong dòng đơn)
         [Authorize(Roles = "admin")]
         [HttpDelete("admin/products/{id:guid}")]
         public async Task<IActionResult> DeleteProduct(Guid id)
@@ -116,6 +117,18 @@ namespace WebApi.Controllers
             _context.Products.Remove(product);
             await _context.SaveChangesAsync();
             return Ok(new { message = "Đã xóa" });
+        }
+
+        // Cùng điều kiện với các ràng buộc CHECK trong AppDbContext, nhưng trả lỗi 400 dễ hiểu thay vì lỗi DB
+        private static string? Validate(Product p)
+        {
+            if (string.IsNullOrWhiteSpace(p.Name)) return "Tên sản phẩm không được để trống";
+            if (string.IsNullOrWhiteSpace(p.Category)) return "Vui lòng chọn danh mục";
+            if (p.Price < 0) return "Giá bán không được âm";
+            if (p.OldPrice != null && p.OldPrice <= p.Price) return "Giá cũ phải lớn hơn giá bán (hoặc để trống nếu không giảm giá)";
+            if (p.Stock < 0) return "Tồn kho không được âm";
+            if (p.TotalSold < 0 || p.Views < 0) return "Số đã bán / lượt xem không được âm";
+            return null;
         }
     }
 }

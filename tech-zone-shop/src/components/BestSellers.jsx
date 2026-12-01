@@ -40,7 +40,7 @@ export default function BestSellers({ onSelect }) {
               </div>
             </div>
             <p className="text-[10px] uppercase tracking-widest mb-2" style={{ color: '#6E838A' }}>
-              {p.sold || p.totalSold} đã bán
+              {p.totalSold} đã bán
             </p>
             <h3 className="font-display text-lg mb-1" style={{ color: INK }}>{p.name}</h3>
             <div className="flex items-center gap-3">

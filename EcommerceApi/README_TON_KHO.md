@@ -31,7 +31,6 @@ var updated = await _context.Products
     .Where(p => p.Id == line.ProductId && p.Stock >= qty)
     .ExecuteUpdateAsync(s => s
         .SetProperty(p => p.Stock, p => p.Stock - qty)
-        .SetProperty(p => p.Sold, p => p.Sold + qty)
         .SetProperty(p => p.TotalSold, p => p.TotalSold + qty));
 if (updated == 0) // không đủ hàng -> rollback cả đơn, trả 409
 ```
@@ -101,7 +100,7 @@ Dữ liệu mẫu (`GET /api/seed?reset=true`): mỗi sản phẩm có từ 15 �
 
 ## 5. Kết quả kiểm thử
 
-Chạy trên **PostgreSQL 18 thật**. EF InMemory không hỗ trợ `ExecuteUpdate`, transaction, `FOR UPDATE` hay `xmin`, nên không dùng được cho các test này. API được dựng đầy đủ (JWT, controller thật) và gọi qua HTTP: **49/49 test đạt**. Trong đó có 17 test về tồn kho:
+Chạy trên **PostgreSQL 18 thật**. EF InMemory không hỗ trợ `ExecuteUpdate`, transaction, `FOR UPDATE` hay `xmin`, nên không dùng được cho các test này. API được dựng đầy đủ (JWT, controller thật) và gọi qua HTTP: **60/60 test đạt** (sau khi thêm migration CleanUpSchema, xem README_CSDL.md). Trong đó có 17 test về tồn kho:
 
 | Kiểm tra | Kết quả |
 |---|---|

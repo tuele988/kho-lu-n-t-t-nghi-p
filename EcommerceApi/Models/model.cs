@@ -37,9 +37,11 @@ namespace WebApi.Models
         [Required]
         public string Category { get; set; } = string.Empty;
 
+        // Tiền VND (số nguyên). OldPrice = giá gốc trước giảm, phải lớn hơn Price hoặc để trống
         public int Price { get; set; }
         public int? OldPrice { get; set; }
-        public int Sold { get; set; } = 0;
+
+        // Tổng số đã bán: đặt hàng tự cộng, hủy đơn tự trừ
         public int TotalSold { get; set; } = 0;
         public int Views { get; set; } = 0;
         public bool IsBestSeller { get; set; } = false;
@@ -76,14 +78,23 @@ namespace WebApi.Models
         public Guid UserId { get; set; }
         public User User { get; set; } = null!;
 
+        // Tổng tiền = tổng (Price * Quantity) của các dòng, server tự tính khi đặt hàng
         public int TotalAmount { get; set; }
-        public string Status { get; set; } = "pending";
+
+        // Một trong OrderStatus.All (PENDING / SHIPPING / DELIVERED / CANCELLED), DB có ràng buộc CHECK
+        public string Status { get; set; } = OrderStatus.Pending;
+
+        // Thông tin giao hàng: người nhận có thể khác chủ tài khoản (mua tặng, giao hộ)
+        [Required]
+        public string ReceiverName { get; set; } = string.Empty;
 
         [Required]
         public string Address { get; set; } = string.Empty;
 
         [Required]
         public string Phone { get; set; } = string.Empty;
+
+        public string? Note { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
@@ -98,11 +109,17 @@ namespace WebApi.Models
         public Guid OrderId { get; set; }
         public Order Order { get; set; } = null!;
 
-        public Guid ProductId { get; set; }
-        public Product Product { get; set; } = null!;
+        // Sản phẩm bị xóa thì ProductId = null nhưng dòng đơn vẫn còn (lịch sử mua hàng không bị mất)
+        public Guid? ProductId { get; set; }
+        public Product? Product { get; set; }
+
+        // Ảnh chụp thông tin lúc mua: đổi tên / ảnh / giá sản phẩm sau này không làm sai đơn cũ
+        [Required]
+        public string ProductName { get; set; } = string.Empty;
+        public string? ProductImg { get; set; }
 
         public int Quantity { get; set; }
-        public int Price { get; set; }
+        public int Price { get; set; } // đơn giá tại thời điểm mua
         public string? Size { get; set; }
         public string? Color { get; set; }
     }

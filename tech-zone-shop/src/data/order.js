@@ -17,9 +17,10 @@ const parseError = async (res, fallback) => {
 };
 
 // Chuẩn hoá payload đúng với CreateOrderDto
-export const buildOrderPayload = ({ userId, totalAmount, address, phone, note, items = [] }) => ({
+export const buildOrderPayload = ({ userId, totalAmount, receiverName, address, phone, note, items = [] }) => ({
   userId,
   totalAmount,
+  receiverName: receiverName || null,
   address,
   phone,
   note: note || null,
@@ -87,11 +88,12 @@ export const useOrders = () => {
 
   const updateOrder = async (id, updatedData) => {
     try {
-      const { address, phone, status, totalAmount } = updatedData;
+      // Tổng tiền không gửi: server luôn giữ đúng tổng của các dòng trong đơn
+      const { address, phone, status } = updatedData;
       const res = await fetch(`${API_URL}/${id}`, {
         method: 'PUT',
         headers: adminHeaders(),
-        body: JSON.stringify({ address, phone, status, totalAmount }),
+        body: JSON.stringify({ address, phone, status }),
       });
       if (!res.ok) throw new Error(await parseError(res, 'Không thể cập nhật đơn hàng'));
       const updatedOrder = await res.json();

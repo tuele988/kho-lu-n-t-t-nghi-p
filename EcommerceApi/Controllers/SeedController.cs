@@ -129,7 +129,6 @@ namespace WebApi.Controllers
                 Img = $"/img/{img}.jpg",
                 Price = price,
                 OldPrice = oldPrice,
-                Sold = totalSold * 2 / 3, // đã bán trong tháng
                 TotalSold = totalSold,
                 Views = views,
                 IsBestSeller = bestSeller,
@@ -241,6 +240,7 @@ namespace WebApi.Controllers
                 var order = new Order
                 {
                     UserId = user.Id,
+                    ReceiverName = user.Name,
                     Address = user.Address ?? "123 Lê Lợi, Quận 1, TP.HCM",
                     Phone = user.Phone ?? "0900000000",
                     Status = s.Status,
@@ -248,6 +248,8 @@ namespace WebApi.Controllers
                     Items = s.Items.Select(i => new OrderItem
                     {
                         ProductId = products[i.Item1].Id,
+                        ProductName = products[i.Item1].Name,
+                        ProductImg = products[i.Item1].Img,
                         Quantity = i.Item2,
                         Price = products[i.Item1].Price,
                         Size = i.Item3,

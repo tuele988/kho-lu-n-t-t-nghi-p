@@ -45,6 +45,12 @@ namespace WebApi.Controllers
             if (items.Any(i => i.Quantity < 1 || i.Quantity > MaxQuantity))
                 return BadRequest(new { message = $"Số lượng mỗi sản phẩm phải từ 1 đến {MaxQuantity}" });
 
+            var receiverName = dto.ReceiverName?.Trim();
+            if (string.IsNullOrEmpty(receiverName))
+                receiverName = await _context.Users.Where(u => u.Id == userId).Select(u => u.Name).FirstOrDefaultAsync();
+            if (string.IsNullOrEmpty(receiverName))
+                return BadRequest(new { message = "Vui lòng nhập họ tên người nhận" });
+
             var productIds = items.Select(i => i.ProductId).Distinct().ToList();
             var products = await _context.Products.AsNoTracking()
                 .Where(p => productIds.Contains(p.Id))
@@ -67,13 +73,18 @@ namespace WebApi.Controllers
             var order = new Order
             {
                 UserId = userId,
+                ReceiverName = receiverName,
                 Address = dto.Address.Trim(),
                 Phone = dto.Phone.Trim(),
+                Note = string.IsNullOrWhiteSpace(dto.Note) ? null : dto.Note.Trim(),
                 Status = OrderStatus.Pending,
                 CreatedAt = DateTime.UtcNow,
                 Items = items.Select(i => new OrderItem
                 {
                     ProductId = i.ProductId,
+                    // Lưu lại tên, ảnh, giá lúc mua (sau này sửa / xóa sản phẩm không làm sai đơn cũ)
+                    ProductName = products[i.ProductId].Name,
+                    ProductImg = products[i.ProductId].Img,
                     Quantity = i.Quantity,
                     Price = products[i.ProductId].Price,
                     Size = string.IsNullOrWhiteSpace(i.Size) ? null : i.Size.Trim(),
@@ -102,48 +113,52 @@ namespace WebApi.Controllers
             return await GetOrder(order.Id);
         }
 
+        // Đơn hàng trả về cho client (dùng chung cho xem 1 đơn và danh sách đơn).
+        // Tên / ảnh / giá sản phẩm lấy từ chính dòng đơn (đã lưu lúc mua), không join bảng Products
+        private IQueryable<object> OrderView(IQueryable<Order> orders) =>
+            from o in orders
+            join user in _context.Users on o.UserId equals user.Id into userGroup
+            from user in userGroup.DefaultIfEmpty()
+            orderby o.CreatedAt descending
+            select new
+            {
+                o.Id,
+                o.UserId,
+                UserName = user != null ? user.Name : null,
+                o.ReceiverName,
+                o.TotalAmount,
+                o.Status,
+                o.Address,
+                o.Phone,
+                o.Note,
+                o.CreatedAt,
+                Items = _context.OrderItems
+                    .Where(oi => oi.OrderId == o.Id)
+                    .Select(oi => new
+                    {
+                        oi.Id,
+                        oi.ProductId,
+                        oi.ProductName,
+                        oi.ProductImg,
+                        ProductDeleted = oi.ProductId == null,
+                        oi.Quantity,
+                        oi.Price,
+                        oi.Size,
+                        oi.Color
+                    })
+                    .ToList()
+            };
+
         // GET: api/orders/{id} – admin xem mọi đơn, khách chỉ xem đơn của mình
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetOrder(Guid id)
         {
-            var order = await (
-                from o in _context.Orders
-                where o.Id == id
-                join user in _context.Users on o.UserId equals user.Id into userGroup
-                from user in userGroup.DefaultIfEmpty()
-                select new
-                {
-                    o.Id,
-                    o.UserId,
-                    UserName = user != null ? user.Name : null,
-                    o.TotalAmount,
-                    o.Status,
-                    o.Address,
-                    o.Phone,
-                    o.CreatedAt,
-                    Items = (
-                        from oi in _context.OrderItems
-                        where oi.OrderId == o.Id
-                        join p in _context.Products on oi.ProductId equals p.Id into prodGroup
-                        from p in prodGroup.DefaultIfEmpty()
-                        select new
-                        {
-                            oi.Id,
-                            oi.ProductId,
-                            ProductName = p != null ? p.Name : "Sản phẩm đã xóa",
-                            ProductImg = p != null ? p.Img : null,
-                            oi.Quantity,
-                            oi.Price,
-                            oi.Size,
-                            oi.Color
-                        }
-                    ).ToList()
-                }
-            ).FirstOrDefaultAsync();
-
             // Đơn của người khác: báo "không tìm thấy" (không tiết lộ là đơn có tồn tại)
-            if (order == null || (!IsAdmin && order.UserId != CurrentUserId))
-                return NotFound(new { message = "Không tìm thấy đơn hàng" });
+            var query = _context.Orders.Where(o => o.Id == id);
+            if (!IsAdmin) query = query.Where(o => o.UserId == CurrentUserId);
+
+            var order = await OrderView(query).FirstOrDefaultAsync();
+            if (order == null) return NotFound(new { message = "Không tìm thấy đơn hàng" });
             return Ok(order);
         }
 
@@ -152,41 +167,7 @@ namespace WebApi.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAllOrders()
         {
-            var orders = await (
-                from o in _context.Orders
-                join user in _context.Users on o.UserId equals user.Id into userGroup
-                from user in userGroup.DefaultIfEmpty()
-                orderby o.CreatedAt descending
-                select new
-                {
-                    o.Id,
-                    o.UserId,
-                    UserName = user != null ? user.Name : null,
-                    o.TotalAmount,
-                    o.Status,
-                    o.Address,
-                    o.Phone,
-                    o.CreatedAt,
-                    Items = (
-                        from oi in _context.OrderItems
-                        where oi.OrderId == o.Id
-                        join p in _context.Products on oi.ProductId equals p.Id into prodGroup
-                        from p in prodGroup.DefaultIfEmpty()
-                        select new
-                        {
-                            oi.Id,
-                            oi.ProductId,
-                            ProductName = p != null ? p.Name : "Sản phẩm đã xóa",
-                            ProductImg = p != null ? p.Img : null,
-                            oi.Quantity,
-                            oi.Price,
-                            oi.Size,
-                            oi.Color
-                        }
-                    ).ToList()
-                }
-            ).ToListAsync();
-
+            var orders = await OrderView(_context.Orders).ToListAsync();
             return Ok(orders);
         }
 
@@ -201,8 +182,6 @@ namespace WebApi.Controllers
                 return BadRequest(new { message = $"Trạng thái không hợp lệ, chỉ nhận: {string.Join(", ", OrderStatus.All)}" });
             if (string.IsNullOrWhiteSpace(dto.Address) || string.IsNullOrWhiteSpace(dto.Phone))
                 return BadRequest(new { message = "Địa chỉ và số điện thoại không được để trống" });
-            if (dto.TotalAmount < 0)
-                return BadRequest(new { message = "Tổng tiền không hợp lệ" });
 
             await using var tx = await _context.Database.BeginTransactionAsync();
 
@@ -236,7 +215,7 @@ namespace WebApi.Controllers
             order.Address = dto.Address.Trim();
             order.Phone = dto.Phone.Trim();
             order.Status = status;
-            order.TotalAmount = dto.TotalAmount;
+            // Không cho sửa tay TotalAmount: tổng tiền phải luôn khớp với các dòng của đơn
 
             await _context.SaveChangesAsync();
             await tx.CommitAsync();
@@ -286,9 +265,10 @@ namespace WebApi.Controllers
 
         private async Task<List<StockLine>> OrderStockLinesAsync(Guid orderId)
         {
+            // Dòng của sản phẩm đã bị xóa (ProductId = null) không còn kho để trả / trừ
             var rows = await _context.OrderItems.AsNoTracking()
-                .Where(oi => oi.OrderId == orderId)
-                .Select(oi => new { oi.ProductId, oi.Quantity })
+                .Where(oi => oi.OrderId == orderId && oi.ProductId != null)
+                .Select(oi => new { ProductId = oi.ProductId!.Value, oi.Quantity })
                 .ToListAsync();
             return ToStockLines(rows.Select(r => (r.ProductId, r.Quantity)));
         }
@@ -307,7 +287,6 @@ namespace WebApi.Controllers
                     .Where(p => p.Id == line.ProductId && p.Stock >= qty)
                     .ExecuteUpdateAsync(s => s
                         .SetProperty(p => p.Stock, p => p.Stock - qty)
-                        .SetProperty(p => p.Sold, p => p.Sold + qty)
                         .SetProperty(p => p.TotalSold, p => p.TotalSold + qty));
                 if (updated == 0) return line.ProductId;
             }
@@ -324,7 +303,6 @@ namespace WebApi.Controllers
                     .Where(p => p.Id == line.ProductId)
                     .ExecuteUpdateAsync(s => s
                         .SetProperty(p => p.Stock, p => p.Stock + qty)
-                        .SetProperty(p => p.Sold, p => p.Sold > qty ? p.Sold - qty : 0)
                         .SetProperty(p => p.TotalSold, p => p.TotalSold > qty ? p.TotalSold - qty : 0));
             }
         }

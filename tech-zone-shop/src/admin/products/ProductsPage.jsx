@@ -139,7 +139,6 @@ export default function ProductsPage({ onLogout }) {
         setFormData((prev) => ({
           ...prev,
           stock: latest.stock,
-          sold: latest.sold,
           totalSold: latest.totalSold,
           version: latest.version,
         }));

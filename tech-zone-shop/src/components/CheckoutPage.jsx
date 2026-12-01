@@ -181,6 +181,7 @@ export default function CheckoutPage({ cart, total, onBack, onDone, onStockChang
     const result = await placeOrder({
       userId: user.id,
       totalAmount: total,
+      receiverName: form.name.trim(),
       address: form.address.trim(),
       phone: form.phone.trim(),
       note: form.note.trim(),

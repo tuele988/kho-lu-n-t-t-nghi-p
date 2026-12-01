@@ -80,7 +80,6 @@ export default function ProductModal({ isEdit, formData, setFormData, onSave, on
     category: formData.category,
     price: toInt(formData.price),
     oldPrice: formData.oldPrice === '' || formData.oldPrice == null ? null : toInt(formData.oldPrice),
-    sold: toInt(formData.sold),
     totalSold: toInt(formData.totalSold),
     views: toInt(formData.views),
     isBestSeller: !!formData.isBestSeller,
@@ -165,15 +164,11 @@ export default function ProductModal({ isEdit, formData, setFormData, onSave, on
             </p>
           </div>
 
-          {/* Sold / TotalSold / Views: chỉ hiện khi sửa (PUT ghi đè các trường này) */}
+          {/* TotalSold / Views: chỉ hiện khi sửa (PUT ghi đè các trường này). Đặt hàng / hủy đơn tự cộng trừ "Đã bán" */}
           {isEdit && (
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className={labelCls}>Đã bán (hiện trên shop)</label>
-                <input type="text" inputMode="numeric" value={formData.sold ?? 0} onChange={setInt('sold')} className={inputCls} />
-              </div>
-              <div>
-                <label className={labelCls}>Tổng đã bán</label>
+                <label className={labelCls}>Đã bán</label>
                 <input type="text" inputMode="numeric" value={formData.totalSold ?? 0} onChange={setInt('totalSold')} className={inputCls} />
               </div>
               <div>

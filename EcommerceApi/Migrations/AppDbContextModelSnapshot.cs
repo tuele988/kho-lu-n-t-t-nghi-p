@@ -50,7 +50,10 @@ namespace EcommerceApi.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Comments");
+                    b.ToTable("Comments", t =>
+                        {
+                            t.HasCheckConstraint("CK_Comments_Rating", "\"Rating\" BETWEEN 1 AND 5");
+                        });
                 });
 
             modelBuilder.Entity("WebApi.Models.Order", b =>
@@ -66,7 +69,14 @@ namespace EcommerceApi.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("Note")
+                        .HasColumnType("text");
+
                     b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ReceiverName")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -82,9 +92,16 @@ namespace EcommerceApi.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CreatedAt");
+
                     b.HasIndex("UserId");
 
-                    b.ToTable("Orders");
+                    b.ToTable("Orders", t =>
+                        {
+                            t.HasCheckConstraint("CK_Orders_Status", "\"Status\" IN ('PENDING', 'SHIPPING', 'DELIVERED', 'CANCELLED')");
+
+                            t.HasCheckConstraint("CK_Orders_TotalAmount_NonNegative", "\"TotalAmount\" >= 0");
+                        });
                 });
 
             modelBuilder.Entity("WebApi.Models.OrderItem", b =>
@@ -102,8 +119,15 @@ namespace EcommerceApi.Migrations
                     b.Property<int>("Price")
                         .HasColumnType("integer");
 
-                    b.Property<Guid>("ProductId")
+                    b.Property<Guid?>("ProductId")
                         .HasColumnType("uuid");
+
+                    b.Property<string>("ProductImg")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProductName")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<int>("Quantity")
                         .HasColumnType("integer");
@@ -117,7 +141,12 @@ namespace EcommerceApi.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("OrderItems");
+                    b.ToTable("OrderItems", t =>
+                        {
+                            t.HasCheckConstraint("CK_OrderItems_Price_NonNegative", "\"Price\" >= 0");
+
+                            t.HasCheckConstraint("CK_OrderItems_Quantity_Positive", "\"Quantity\" > 0");
+                        });
                 });
 
             modelBuilder.Entity("WebApi.Models.Product", b =>
@@ -154,9 +183,6 @@ namespace EcommerceApi.Migrations
                     b.Property<int>("Price")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Sold")
-                        .HasColumnType("integer");
-
                     b.Property<string>("Specs")
                         .IsRequired()
                         .HasColumnType("jsonb");
@@ -181,11 +207,16 @@ namespace EcommerceApi.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Id")
-                        .IsUnique();
+                    b.HasIndex("Category");
 
                     b.ToTable("Products", t =>
                         {
+                            t.HasCheckConstraint("CK_Products_Counters_NonNegative", "\"TotalSold\" >= 0 AND \"Views\" >= 0");
+
+                            t.HasCheckConstraint("CK_Products_OldPrice_GreaterThanPrice", "\"OldPrice\" IS NULL OR \"OldPrice\" > \"Price\"");
+
+                            t.HasCheckConstraint("CK_Products_Price_NonNegative", "\"Price\" >= 0");
+
                             t.HasCheckConstraint("CK_Products_Stock_NonNegative", "\"Stock\" >= 0");
                         });
                 });
@@ -226,7 +257,10 @@ namespace EcommerceApi.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", t =>
+                        {
+                            t.HasCheckConstraint("CK_Users_Role", "\"Role\" IN ('user', 'admin')");
+                        });
                 });
 
             modelBuilder.Entity("WebApi.Models.Comment", b =>
@@ -253,7 +287,7 @@ namespace EcommerceApi.Migrations
                     b.HasOne("WebApi.Models.User", "User")
                         .WithMany("Orders")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("User");
@@ -270,8 +304,7 @@ namespace EcommerceApi.Migrations
                     b.HasOne("WebApi.Models.Product", "Product")
                         .WithMany("OrderItems")
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Order");
 

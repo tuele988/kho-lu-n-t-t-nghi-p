@@ -141,7 +141,7 @@ export default function OrdersPage() {
       if (!q) return true;
 
       const itemText = (o.items || []).flatMap((i) => [i.productName, i.size, i.color]);
-      return [shortId(o.id), o.userName, o.phone, o.address, ...itemText]
+      return [shortId(o.id), o.receiverName, o.userName, o.phone, o.address, o.note, ...itemText]
         .some((v) => (v || '').toString().toLowerCase().includes(q));
     });
   }, [orders, filter, keyword]);
@@ -202,12 +202,12 @@ export default function OrdersPage() {
                         <div className="text-xs text-slate-400">{formatDate(order.createdAt)}</div>
                         {/* Màn hình hẹp: gộp khách + tổng tiền vào cột này */}
                         <div className="sm:hidden text-xs text-slate-600 mt-0.5">
-                          {order.userName || 'Khách ẩn danh'} · <span className="font-semibold">{formatVND(order.totalAmount ?? order.totalPrice)}</span>
+                          {order.receiverName || order.userName || 'Khách ẩn danh'} · <span className="font-semibold">{formatVND(order.totalAmount ?? order.totalPrice)}</span>
                         </div>
                       </td>
                       <td className={`${tdCls} hidden sm:table-cell`}>
-                        <div className={`font-medium truncate max-w-[180px] ${order.userName ? 'text-slate-900' : 'text-slate-400 italic'}`} title={order.address}>
-                          {order.userName || 'Khách ẩn danh'}
+                        <div className="font-medium truncate max-w-[180px] text-slate-900" title={order.address}>
+                          {order.receiverName || order.userName || 'Khách ẩn danh'}
                         </div>
                         <div className="text-xs text-slate-400">{order.phone || 'Không có SĐT'}</div>
                       </td>
