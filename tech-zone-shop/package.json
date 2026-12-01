@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "1.2.3",
     "@microsoft/signalr": "^10.0.11",
     "i": "^0.3.7",
     "lucide-react": "^1.23.0",
@@ -17,7 +18,8 @@
     "react": "^19.2.7",
     "react-admin": "^5.15.1",
     "react-dom": "^19.2.7",
-    "swiper": "^14.0.5"
+    "swiper": "^14.0.5",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@types/react": "^19.2.17",

@@ -226,7 +226,7 @@ export default function App() {
           </main>
         )}
       </div>
-      <UserChat />
+      <UserChat onViewProduct={goToDetail} />
       <Footer />
     </div>
   );

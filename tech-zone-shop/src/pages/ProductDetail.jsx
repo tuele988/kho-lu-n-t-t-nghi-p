@@ -1,6 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { useProducts, useComments, CATEGORIES, fmt } from '../data/products';
 import { INK, RUST, NAVY } from '../theme';
+
+// Phòng thử đồ ảo dùng Three.js + MediaPipe (nặng) nên chỉ tải khi khách bấm "Thử đồ ảo"
+const TryOnModal = lazy(() => import('../tryon/TryOnModal'));
 
 // specs từ API có thể là chuỗi JSON hoặc object
 const parseSpecs = (specs) => {
@@ -44,6 +47,7 @@ export default function ProductDetail({ product, onBack, onAddToCart, onSelect, 
   const [optionError, setOptionError] = useState('');
   const [newComment, setNewComment] = useState('');
   const [rating, setRating] = useState(5);
+  const [tryOnOpen, setTryOnOpen] = useState(false);
 
   const { comments, commentsLoading, createComment } = useComments(product?.id);
   const { products: allProducts, loading: productsLoading } = useProducts();
@@ -54,6 +58,7 @@ export default function ProductDetail({ product, onBack, onAddToCart, onSelect, 
     setSelectedSize('');
     setSelectedColor('');
     setOptionError('');
+    setTryOnOpen(false);
   }, [product?.id]);
 
   if (productsLoading) {
@@ -194,6 +199,16 @@ export default function ProductDetail({ product, onBack, onAddToCart, onSelect, 
             </div>
           )}
 
+          {/* Phòng thử đồ ảo: gợi ý size theo chiều cao / cân nặng, xem mô hình 3D hoặc ảnh của mình */}
+          <button
+            type="button"
+            onClick={() => setTryOnOpen(true)}
+            className="mb-5 w-full flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-widest py-3 rounded-sm"
+            style={{ border: `1px solid ${NAVY}`, color: NAVY }}
+          >
+            <span aria-hidden>🧍</span> Thử đồ ảo & tìm size
+          </button>
+
           {optionError && (
             <p className="text-sm mb-4" style={{ color: RUST }} role="alert">{optionError}</p>
           )}
@@ -216,6 +231,21 @@ export default function ProductDetail({ product, onBack, onAddToCart, onSelect, 
           </div>
         </div>
       </div>
+
+      {tryOnOpen && (
+        <Suspense fallback={<div className="fixed inset-0 z-[10000] bg-black/40 flex items-center justify-center text-white">Đang mở phòng thử đồ...</div>}>
+          <TryOnModal
+            product={product}
+            onClose={() => setTryOnOpen(false)}
+            onPickSize={(s) => {
+              if (sizes.includes(s)) {
+                setSelectedSize(s);
+                setOptionError('');
+              }
+            }}
+          />
+        </Suspense>
+      )}
 
       <hr className="my-16" style={{ borderColor: '#E4DFD3' }} />
 

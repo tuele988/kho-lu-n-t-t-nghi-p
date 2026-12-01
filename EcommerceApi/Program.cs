@@ -1,3 +1,4 @@
+using EcommerceApi.Chatbot;
 using EcommerceApi.SignalR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -21,9 +22,24 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateIssuer = false,
             ValidateAudience = false
         };
+
+        // SignalR (WebSocket) không gửi được header Authorization -> client gửi token qua ?access_token=
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                var token = context.Request.Query["access_token"];
+                if (!string.IsNullOrEmpty(token) && context.HttpContext.Request.Path.StartsWithSegments("/chatHub"))
+                    context.Token = token;
+                return Task.CompletedTask;
+            }
+        };
     });
 
 builder.Services.AddSignalR();
+builder.Services.AddSingleton<ChatHistoryStore>();
+builder.Services.AddSingleton<IntentClassifier>();
+builder.Services.AddScoped<ChatbotService>();
 builder.Services.AddControllers();
 
 builder.Services.AddCors(options =>
@@ -38,6 +54,9 @@ builder.Services.AddCors(options =>
 });
 
 var app = builder.Build();
+
+// Nạp mô hình phân loại ý định (lần đầu chưa có file model thì tự train từ Chatbot/Data/intents.tsv)
+app.Services.GetRequiredService<IntentClassifier>().EnsureModel();
 
 app.UseRouting();
 app.UseCors("FrontendPolicy");  
