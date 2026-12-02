@@ -1,0 +1,5 @@
+# Dữ liệu train chatbot: luôn giữ xuống dòng LF trên mọi máy (git không tự đổi sang CRLF trên Windows),
+# để chạy lại sample_bitext.py / build_intents.py ra đúng từng byte file trong repo
+EcommerceApi/Chatbot/Data/**/*.tsv text eol=lf
+EcommerceApi/Chatbot/Data/*.tsv text eol=lf
+*.gz binary
