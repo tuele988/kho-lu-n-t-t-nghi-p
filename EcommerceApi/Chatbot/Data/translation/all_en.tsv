@@ -1,0 +1,1351 @@
+Id	Label	BitextIntent	English
+1	thanh_toan	pay	I'd likw to make payments how to do it
+2	doi_tra	return_policy	wanna check ru return process how to do it
+3	tim_san_pham	availability_online	I want to see the availability of an item online, can I get some help?
+4	tra_cuu_don	track_order	wanna check where my package is could uhelp me
+5	doi_tra	return_policy	wanna know more about ur return process
+6	thanh_toan	payment_issue	id a problem paying with card i need assistance reporting it
+7	tra_cuu_don	track_delivery	i have to check were my package is could i get some help
+8	gap_nhan_vien	human_agent	i do not understand ya i want hrlp talking to a person
+9	khieu_nai	missing_item	wanna report missing items help me
+10	phi_ship	delivery_time	I got to see the delivery time of my order, where canI do it?
+11	doi_tra	request_refund	id like to get a reimbursement i nee help
+12	gap_nhan_vien	customer_service	I want to talk to customer service, could I get some help?
+13	huy_doi_don	cancel_order	I bought an item but I don't want it, I need to cancel the order
+14	khuyen_mai	sales_period	how can i get information about the next sales
+15	doi_tra	return_product	need to send back an item i need hepl
+16	huy_doi_don	change_order	how to upddate my online order before you send it?
+17	khuyen_mai	sales_period	I'm loiking for information about the next sales, could I get some help?
+18	gap_nhan_vien	customer_service	how could i talk t client service
+19	doi_tra	return_product	is it possible to send an order back?
+20	huy_doi_don	change_order	i bought a product but i chose a wrong model i got to modify my order
+21	doi_tra	request_refund	im trying to find a reimbursement could ya help me
+22	phi_ship	shipping_costs	I have to check the mailing costs, where could I do it?
+23	tra_cuu_don	order_history	I want to review my purchase history, where could I do it?
+24	tim_san_pham	availability	which items are in stock?
+25	khieu_nai	delivery_issue	my delivery was lost, I have to report delivery problems
+26	khieu_nai	missing_item	I did not receive all the products I bought, I need assistance reprting missing products
+27	phi_ship	delivery_time	wanna know about the delivery date off my order where can i find more information
+28	huy_doi_don	change_order	I would like to change my online order before you send it , where to do it?
+29	doi_tra	return_product	i purchased an product but i dont like it is it possible to send it back
+30	huy_doi_don	change_order	I purchased a product but I chose a wrong model, would it be possible to modify my order?
+31	thanh_toan	payment_methods	could uhelp me pay by card
+32	huy_doi_don	change_order	I purchased an item but I chose a wrong size, how can I modify my order ?
+33	tim_san_pham	product_information	I'd like informtaion about a product, how can I find it?
+34	khuyen_mai	sales_period	wanna know more abouyt the winter sales can ya find some information
+35	huy_doi_don	cancel_order	wanna cancel an online order where do i do it
+36	doi_tra	return_product_online	I want to return a product online , I need assistance
+37	tim_san_pham	availability_online	id like to see the availability of a product online how do i do it
+38	phi_ship	shipping_costs	I want to see the delivery costs, where could I do it?
+39	khuyen_mai	sales_period	id like information about the sales how can i get it
+40	phi_ship	delivery_time	I need information about the delivery time, how can I get it?
+41	tra_cuu_don	order_history	need to check the orfer history how can i do it
+42	doi_tra	request_refund	i want a reimbursement where can i get it
+43	gap_nhan_vien	customer_service	i need assistance to talk to customer service
+44	gap_nhan_vien	customer_service	I need to contact customer support,how could I do it?
+45	tim_san_pham	product_information	I want information about a product, where could I find it?
+46	doi_tra	refund_status	I have to see the status of my refund, how do I do it?
+47	tim_san_pham	availability	is thisproduct available
+48	tim_san_pham	product_information	I'd like to know about products, where could I find more informtaion?
+49	gap_nhan_vien	human_agent	I'd like to speak with an agent how to do it
+50	khuyen_mai	sales_period	I need information about the next sales, how can I get ti?
+51	khuyen_mai	sales_period	I'm trying to find information about the next sales
+52	gap_nhan_vien	human_agent	I don't understand you, I got to talk to a human
+53	tim_san_pham	availability	where to check the availability of an item
+54	gap_nhan_vien	human_agent	wanna speak with somebody can i get some help
+55	khieu_nai	product_issue	a product i purchased does not work help me to report a product problem
+56	khieu_nai	wrong_item	some rpoducts I received are wrong, I need help reporting them
+57	phi_ship	shipping_costs	I'd like to know about the mailing costs , where do I find more information?
+58	tra_cuu_don	track_order	how can i see the status of my replacement
+59	doi_tra	refund_policy	wanna see ur money back guarantee i need help
+60	gap_nhan_vien	customer_service	how can i contact customer service
+61	khuyen_mai	sales_period	information about the sales
+62	thanh_toan	payment_methods	would it be possible to pay by credit car?
+63	tim_san_pham	availability	I want to see item availability , will you help me?
+64	tra_cuu_don	track_order	I have to check the status of my reolacement, will you help me?
+65	gap_nhan_vien	human_agent	i do not understand ya how to talk to an operator
+66	khuyen_mai	sales_period	I am looking for information about the spring sales, how can I get it ?
+67	phi_ship	shipping_costs	I would like to see the costsof shipping, will you help me?
+68	gap_nhan_vien	customer_service	I have to contact client service, how can I d it?
+69	phi_ship	delivery_time	i have to check the delivery date of my order where can i do it
+70	huy_doi_don	cancel_order	i bought a product but i do not want it I'd like to cancel the order
+71	doi_tra	return_product_online	I want to return items onlien, could I get some help?
+72	khieu_nai	damaged_delivery	a delivered product is crushed
+73	thanh_toan	payment_issue	the payment did not go through, can you help me to notify of payment problems?
+74	doi_tra	refund_policy	how could I see you refund process?
+75	phi_ship	delivery_time	I'd like to see the delivery time where can i do it
+76	tim_san_pham	availability_online	I'd like to confirm the availability of an item online, I need assistance
+77	phi_ship	shipping_costs	id like to know about the mailing costs how can i find more information
+78	tra_cuu_don	track_order	i got to see the statua of my replacement product can uhelp me
+79	huy_doi_don	cancel_order	I would like to cancel an item, where could I do it?
+80	gap_nhan_vien	human_agent	would it be possible to speak with a operator?
+81	phi_ship	shipping_costs	I'd like to know more about the costs of mailing, give me some information
+82	tim_san_pham	availability	when will this item be available?
+83	doi_tra	refund_policy	I'd like to know more about ur money back policy can ufind someinformation
+84	tim_san_pham	availability	is it possible to see item availability
+85	huy_doi_don	cancel_order	I placed an order , I need assistance canceling it
+86	tra_cuu_don	track_order	i got to check where my package is
+87	tim_san_pham	availability	i have to check the availability of an item how can i do it
+88	khuyen_mai	sales_period	wanna know more about the next sales
+89	doi_tra	exchange_product	id like to exchange the items i bought were do i do it
+90	khuyen_mai	sales_period	im looking for information about the winter sales hwere could i get it
+91	tim_san_pham	availability_online	I ogt to confirm the availability of products online, where to do it?
+92	phi_ship	shipping_costs	i got to see the cost of shipping will uhelp me
+93	khuyen_mai	sales_period	how could I find information about the sales?
+94	khieu_nai	delivery_issue	my delivery was late can uhelp me to report a delivery issue
+95	khieu_nai	damaged_delivery	one of the packages in my delivery is damaged report it
+96	tim_san_pham	product_information	I'd like to know about products how do i get more information
+97	gap_nhan_vien	customer_service	id like to talk to customer service where can i do it
+98	tra_cuu_don	track_order	i want help to find my online order
+99	khieu_nai	damaged_delivery	I ogt to report products, could you help me?
+100	phi_ship	shipping_costs	im looking for information abouty the costs of delivery could i get some help
+101	phi_ship	delivery_time	how to check the delivery date of my purchase ?
+102	tra_cuu_don	track_order	I want to know about the status of my replacement, where do I get more information ?
+103	thanh_toan	pay	can you help me checking out ?
+104	khieu_nai	missing_item	I didn't receive everything I purchased, is it possible to report an incomplete order?
+105	doi_tra	refund_policy	i want information about ur reimbursement policy were could i find it
+106	tra_cuu_don	track_delivery	how to see where my shipemnt is
+107	khuyen_mai	sales_period	id lie to know more about the winter sales find some information
+108	tim_san_pham	product_information	I'd like to know about products can ufind some information
+109	doi_tra	return_product_online	wanna return an order online how can i do it
+110	tra_cuu_don	track_delivery	I'd like to find my shipment , can I get some help?
+111	tra_cuu_don	order_history	need to review my purchase history iwll ya help me
+112	khuyen_mai	sales_period	I want to know more about the winter asles, could you find some information?
+113	tra_cuu_don	track_delivery	I'd like to find my delivery
+114	doi_tra	return_policy	ohw do I return an item in store?
+115	doi_tra	exchange_product	i have to exchange what i bought i need assistance
+116	gap_nhan_vien	customer_service	how cn I send an email to customer service?
+117	khieu_nai	damaged_delivery	one of the products I bought was broken in shipping, help me reporting it
+118	huy_doi_don	change_order	can I update myonline order before you send it?
+119	tra_cuu_don	track_delivery	need to find my package can uhelp me
+120	tim_san_pham	availability	need to check item availability can ya help me
+121	gap_nhan_vien	human_agent	i do not understand ya i want assistance to taqlk to a person
+122	phi_ship	delivery_time	wanna check the delivery time i need help
+123	khieu_nai	missing_item	i didnt receive all the items i ordered where do i report an incomplete shipment
+124	huy_doi_don	cancel_order	I would like to cancel an item , how do I do it?
+125	doi_tra	return_policy	could i return an item outside the reutrn period
+126	khuyen_mai	sales_period	I'm looking for information about the winter ssales, how can I find it?
+127	phi_ship	delivery_time	i have to check the deliver time of my purchase can i get some help
+128	thanh_toan	pay	I would like to check out, could you help me?
+129	huy_doi_don	change_order	I'd like to update my order before usend it i need help
+130	tra_cuu_don	track_delivery	id like to see where my package is where can i do it
+131	tim_san_pham	product_information	I am looking for information about prodducts, how could I find it?
+132	thanh_toan	payment_methods	I have to pay wth a debit card, where do I do it?
+133	tim_san_pham	product_information	where can i find information about products
+134	phi_ship	delivery_time	i need information about the deliverydate how can i get it
+135	huy_doi_don	change_order	I'd like to modfy my order before ya send it can i get some help
+136	phi_ship	shipping_costs	I want to see the shipping costs, how can I do it?
+137	tim_san_pham	availability_online	I would like to see the availability of a product online, will you helo me?
+138	khieu_nai	delivery_issue	my package was sent to the wrong address i have to report a delivery problem
+139	gap_nhan_vien	human_agent	I need to talk to a person, where do I od it?
+140	thanh_toan	pay	i have to pay whbere can i do it
+141	phi_ship	delivery_time	i need assistance seeing the delivery date of my order
+142	doi_tra	refund_status	I'd like tosee the status of my reimbursement where can i do it
+143	khuyen_mai	sales_period	i need information about the winter sales where can i get it
+144	tim_san_pham	availability_online	i got to see the availability of a product online how do i do it
+145	gap_nhan_vien	human_agent	i have to speak with someone help me
+146	tra_cuu_don	order_history	wana check the order history will uhelp me
+147	doi_tra	return_product	need to send back a product what do i have to do
+148	huy_doi_don	cancel_order	I would like to cancel a product, help me
+149	tim_san_pham	product_information	I am looking forinformation about products, I need help
+150	phi_ship	delivery_time	I have to see the delivery tiime of my order, how do I do it?
+151	huy_doi_don	cancel_order	i purchased an itgem but i dont want it how to cancel the order
+152	tim_san_pham	availability_online	I want to check the availabilty of a product online
+153	phi_ship	delivery_time	where do I see ther delivery date?
+154	huy_doi_don	cancel_order	I placed an onlkne order
+155	phi_ship	shipping_costs	I would like to see the costs of delivery, can I get some help?
+156	thanh_toan	payment_issue	the payment didn't go through, I'd like to notify of a paymdnt issue
+157	doi_tra	request_refund	I have to get a refund, help me
+158	phi_ship	shipping_costs	id like to know about the shipping cost how can i get more information
+159	gap_nhan_vien	human_agent	i dont understand ya i got to talk to someone
+160	gap_nhan_vien	customer_service	i want help to speak iwth client service
+161	tra_cuu_don	order_history	need to look for something i bought can uhelp me to see my order history
+162	huy_doi_don	cancel_order	I would like to cancel a product, how do I do it?
+163	thanh_toan	pay	I need to make payments, how can I do it?
+164	khieu_nai	damaged_delivery	some sent products are damaged how can i report them
+165	tim_san_pham	product_information	I'd like to know more about produjcts, could you find some information?
+166	thanh_toan	payment_issue	I had a problem making a transfer with debit card, how can I report it?
+167	khuyen_mai	sales_period	I want to know more about the clearance sales, can you give me some information?
+168	phi_ship	shipping_costs	I want assistance to see the shipping costs
+169	doi_tra	return_product	I'd like to send an item back can i get some help
+170	gap_nhan_vien	customer_service	I need to talk to customer service, can you help me?
+171	phi_ship	shipping_costs	id like to see the cost of shipping where can i do it
+172	thanh_toan	payment_issue	i didnt get a payment validation noitfy of payment problems
+173	gap_nhan_vien	customer_service	I haveto call client service, how can I do it?
+174	huy_doi_don	change_order	I purchased a product but I chose an wrong color, I'd like to change my online order
+175	tra_cuu_don	track_order	i requested an exchange but i havent received it how to track the status of my replacement item
+176	khieu_nai	delivery_issue	i have not received my package i have to report delivery issues
+177	khieu_nai	product_issue	a product I received does not work, I want help to report a product issue
+178	gap_nhan_vien	human_agent	I do not understand you, help me to speak with someone
+179	huy_doi_don	change_order	I bought a product but I chose a wrong model, how could I change my online order?
+180	gap_nhan_vien	human_agent	can ya help me to speak with a person
+181	thanh_toan	payment_issue	i cant make a payment can ya help mew to report payment issues
+182	thanh_toan	payment_methods	how could I pay with a credit card?
+183	tim_san_pham	product_information	I want to know about products, can you find some information ?
+184	gap_nhan_vien	customer_service	could ya help me talk to customer service
+185	khuyen_mai	sales_period	I need information about the sales, where can I find it ?
+186	tim_san_pham	availability_online	need to confirm the availability of a product online where do i do it
+187	thanh_toan	payment_issue	id a problem making a transfer with credit card can ya help me notifying of it
+188	thanh_toan	pay	can you help me paying?
+189	gap_nhan_vien	customer_service	I have to send an email to customer service, can I get some help?
+190	phi_ship	shipping_costs	wanna know more about the delivery costs find some information
+191	tim_san_pham	availability	I got to check item availability, could you help me?
+192	khieu_nai	missing_item	my package is not complete i got to report missinf products
+193	khuyen_mai	sales_period	I'm looking for informationn about the next sales help me
+194	khieu_nai	wrong_item	a product id incorrect, how do I report it?
+195	tra_cuu_don	track_order	i got to check the status of my exchange where can i do itg
+196	huy_doi_don	cancel_order	i bought an item but i do not want it I'd like to cancel the order
+197	phi_ship	shipping_costs	i got to check the cost of deliveryh where could i do it
+198	khuyen_mai	sales_period	i need information about the next sales where could i get it
+199	gap_nhan_vien	human_agent	i do not understand ya can i speak with an operator
+200	doi_tra	exchange_product	id like to exchange the products i need assistance
+201	khieu_nai	delivery_issue	i need assistance to repotr delivery issues
+202	phi_ship	delivery_time	I want ot check the delivery date, I need assistance
+203	doi_tra	return_product_online	I'd lke to return items online
+204	phi_ship	delivery_time	I'd like to check the delivery date of my purchase
+205	tra_cuu_don	track_delivery	can i track my shipment
+206	huy_doi_don	change_order	i have to modify my order before udend it how could i do it
+207	gap_nhan_vien	customer_service	I wold like to talk to client service, where could I do it?
+208	huy_doi_don	cancel_order	I need to cancel an order, were could I do it?
+209	thanh_toan	payment_methods	I want to pay with a credit card, can you help me?
+210	gap_nhan_vien	human_agent	I need to talk to somebody , how do I do it?
+211	thanh_toan	payment_issue	i cant maked payments help me reporting payment problems
+212	gap_nhan_vien	customer_service	can uhelp me talk to customer service
+213	doi_tra	return_product_online	can you help me return an item online?
+214	thanh_toan	payment_methods	I'd like to see ur payment options will ya help me
+215	thanh_toan	payment_issue	i cant make a payment i want help notifying of a payment problem
+216	thanh_toan	payment_issue	i need help to notify of payment problems
+217	tim_san_pham	availability	when will this itembe in stock
+218	thanh_toan	pay	I want to make a apyment, how can I do it?
+219	huy_doi_don	cancel_order	i bought a product but i dont want itcould i cancel the order
+220	thanh_toan	payment_issue	i cant pay helo me report payment issues
+221	phi_ship	delivery_time	wanna check the delivery time of my purchase where could i do it
+222	doi_tra	return_policy	I would like to know baout your return process, where could I get more information?
+223	gap_nhan_vien	human_agent	I would like to speak with someone, how could I do it?
+224	doi_tra	return_product	how can I send an order back?
+225	gap_nhan_vien	human_agent	I don't unerstand you, I got to talk to a human
+226	doi_tra	exchange_product	wanna exchange the items where do i do i
+227	phi_ship	shipping_costs	i got to check the costs of delivery wqhere do i do it
+228	tra_cuu_don	order_history	I need to look for something I bought, I have to see my order history
+229	khuyen_mai	sales_period	could you tell me more about the winter sales?
+230	phi_ship	delivery_time	I'd like to kmow about the delivery time of my purchase could ya find some information
+231	khuyen_mai	sales_period	I'm lookking for information about the spring sales where can i find it
+232	khuyen_mai	sales_period	I want to know more about the winter sales , can you give me some information?
+233	khuyen_mai	sales_period	id like information about the winter sales how could i get it
+234	khuyen_mai	sales_period	I'd like to know more about the clearance sales find some informatiin
+235	huy_doi_don	change_order	I need to modify my online order before you send it, help me
+236	gap_nhan_vien	customer_service	I need help to call client service
+237	huy_doi_don	cancel_order	I'd like to cancel a product where could i do it
+238	khuyen_mai	sales_period	how could i get information about the next sales
+239	tra_cuu_don	track_order	how do i see the status of my replacement item
+240	doi_tra	refund_policy	I want to see your money back policy, I need assistance
+241	tra_cuu_don	track_order	wanna check the status of my replacement iem
+242	khieu_nai	damaged_delivery	one of the products I bought was damaged, can you help me to report it?
+243	thanh_toan	payment_issue	I would like to solve a payment issue, could I get some help?
+244	khieu_nai	wrong_item	one of the products I ordered is wrong, I would like to report it
+245	tim_san_pham	availability	when will this prpduct be in stock
+246	tra_cuu_don	track_delivery	would it be possible to check where my delivery is
+247	tra_cuu_don	track_order	I want to track my replacement item, could I get somehelp?
+248	huy_doi_don	cancel_order	I need to cancle an online order, where to do it?
+249	phi_ship	delivery_time	I'd like to know about the delivery time of my order, gkve me some information
+250	thanh_toan	payment_issue	my credit card was declined would it be possible to report a payment problem
+251	thanh_toan	pay	id like to make payments where can i do it
+252	thanh_toan	pay	id like to make a transfer can i egt some help
+253	doi_tra	request_refund	i got to get a reimbursement where to do it
+254	thanh_toan	pay	I got to check out , where can I do it?
+255	phi_ship	delivery_time	wanna know about the delivery date of my purchase how can i get more information
+256	khieu_nai	wrong_item	i got an item in the wrong size could uhelp me report it
+257	khuyen_mai	sales_period	im looking for information about the spring sales could i get some help
+258	thanh_toan	payment_methods	I got to see your payment methods, how do I do it?
+259	tra_cuu_don	order_history	need to look for something i bought can ya help me to check my order history
+260	khuyen_mai	sales_period	I'm looking for informnation about the sales, how can I get it?
+261	khieu_nai	wrong_item	some items i got are wrong can i report htem
+262	tim_san_pham	availability	I have to see item availability , help me
+263	gap_nhan_vien	customer_service	i have to contact customer service i need assistance
+264	doi_tra	return_product	need to send an orer back help me
+265	doi_tra	request_refund	I am trying to find a reimbursement, could you help me?
+266	tra_cuu_don	track_delivery	i want help to see were my shipment is
+267	tra_cuu_don	track_order	id like to see the status ofmy replacement item can ya help me
+268	huy_doi_don	cancel_order	I got to cancel na online order, where can I do it?
+269	khuyen_mai	sales_period	im looking for information about the winter sales how can i get it
+270	huy_doi_don	change_order	I bought an item but I chose a wrong size, how to update my order ?
+271	tim_san_pham	availability	i have to ssee the availability of an item how can i do it
+272	tim_san_pham	availability	wanna see item availability how can i do it
+273	tim_san_pham	product_information	id like to know about a product where can i get more information
+274	thanh_toan	pay	i got to check out how could i do it
+275	khieu_nai	damaged_delivery	my delivery is brokn would it be possible to report it
+276	tra_cuu_don	track_delivery	would it be possible to see where my shipment is
+277	tra_cuu_don	track_order	I have to track my online order, cn I get some help?
+278	huy_doi_don	change_order	I need help updating my onlineorder before you send it
+279	khieu_nai	product_issue	i want help reporting product poroblems
+280	huy_doi_don	change_order	i bought a product but i chose a wrnog model how do i change my online order
+281	khieu_nai	product_issue	a product I bought doesn't work as specified , could I report a product issue?
+282	khieu_nai	wrong_item	one of the items is incorrect can i report it
+283	doi_tra	return_product_online	I want to return an item online
+284	tra_cuu_don	track_order	i requested areplacement but i havent received it help me tracking the status of my replacement
+285	huy_doi_don	cancel_order	I'd like to cancel an order how to do it
+286	tra_cuu_don	order_history	need to look for something i purchased i want help to see my purchase history
+287	tim_san_pham	availability_online	I'd like to confirm the availability of items online help me
+288	tim_san_pham	availability_online	see the availability of an item online
+289	khieu_nai	missing_item	i did not receive everything i bought i need help to report missing proxucts
+290	huy_doi_don	cancel_order	I'd like to cancel an online order , I need help
+291	tra_cuu_don	track_order	i have to see the statusof my replacement product can i get some help
+292	tra_cuu_don	track_order	I got to track my replacement, could you help me?
+293	phi_ship	delivery_time	id like to see the delivery time of my purchasse where do i do it
+294	thanh_toan	pay	I need assistanceto make a transfer
+295	thanh_toan	pay	I got to make a payment, help me
+296	doi_tra	exchange_product	i got too exchange an item i purchased
+297	khieu_nai	product_issue	wanna report a problem with a product i received will uhelp me
+298	thanh_toan	pay	i have to make payments will ya help me
+299	khieu_nai	damaged_delivery	wanna report a damaged product could uhelp me
+300	tra_cuu_don	track_delivery	can I track my delivery?
+301	gap_nhan_vien	human_agent	how coul I speak with a human agent?
+302	doi_tra	refund_policy	I'd like ot know about your reimbursement policy
+303	gap_nhan_vien	customer_service	I want to speak with client service, help me
+304	thanh_toan	pay	I got to make a payment, where could I do it?
+305	thanh_toan	pay	i got to make transfers i need assistance
+306	huy_doi_don	cancel_order	I got to cancel an online order , how do I do it?
+307	khieu_nai	damaged_delivery	one of the items I purchased was broken in shipping, how can I report it?
+308	phi_ship	shipping_costs	could i check the delivery cost
+309	tra_cuu_don	track_order	i have to track my replacement item will ya help me
+310	tra_cuu_don	track_order	i have to trackj my exchange can i get some help
+311	tra_cuu_don	track_delivery	i want assistance seeing where my delivery is
+312	tra_cuu_don	order_history	need to check the order history could i get some help
+313	khuyen_mai	sales_period	could ya tell me more about the next sales
+314	doi_tra	return_policy	is it possible to return an item if I bought it online ?
+315	thanh_toan	payment_issue	I caj't make a payment, where do I report a payment issue?
+316	phi_ship	delivery_time	I need to check the delivery time of my purchase
+317	tra_cuu_don	order_history	need to look for something ibought I'd like to check my purchase history
+318	doi_tra	exchange_product	id liketo exchange what i bought how could i do it
+319	doi_tra	refund_policy	I'd like to check ur money back guarantee could i get some help
+320	thanh_toan	payment_methods	I have to pay by card
+321	huy_doi_don	change_order	I have to change my online order before you send it, help me
+322	huy_doi_don	cancel_order	I have to cancel a product , how do I do it?
+323	phi_ship	delivery_time	i need assistance to check the deivery time of my order
+324	khuyen_mai	sales_period	I want to know more about the spring sales, can you give me some information?
+325	gap_nhan_vien	human_agent	need to speak with an agent where could i do it
+326	khuyen_mai	sales_period	how colud I find information about the winter sales?
+327	tim_san_pham	availability_online	i have to confirm the availability of products online can uhelp me
+328	gap_nhan_vien	customer_service	I got to speak with client service, can you help me?
+329	khieu_nai	delivery_issue	my shipment was sent to the wrong address where do i report delivery issues
+330	tim_san_pham	availability_online	confirm the availability of products online
+331	tra_cuu_don	order_history	I need to look for something I bouht, I want help checking my purchase history
+332	khuyen_mai	sales_period	I would like to know more about the next sales, will you give me some information?
+333	khieu_nai	missing_item	I did not receive everything I ordered, I want help reporting an incomplete package
+334	tim_san_pham	availability_online	id like to confirm the availability of an item online i need assistance
+335	tim_san_pham	product_information	I'm looking for information about a product where could i find it
+336	thanh_toan	payment_methods	I got to see your payment methods, will you help me?
+337	khuyen_mai	sales_period	id likie to know more about the next sales find some information
+338	thanh_toan	pay	I'd like to make transfers can i get some help
+339	tim_san_pham	product_information	I want to know about a product, how could I fidn more information?
+340	huy_doi_don	cancel_order	I'd like to cancel an item can uhlp me
+341	huy_doi_don	cancel_order	i bought an product but i do not want it would it be possible to cancel the order
+342	tra_cuu_don	order_history	I need to look for something I purchased, where can I check my purchase history?
+343	doi_tra	return_product_online	id like to return a item online i need help
+344	khieu_nai	product_issue	a product I bought doesn't work correctly, can I report a product problem?
+345	thanh_toan	payment_methods	I'd like to see ur payment options help me
+346	gap_nhan_vien	customer_service	I'd like to contact customer service how could i do it
+347	khieu_nai	delivery_issue	need to report delivery issues with my package how can i do it
+348	phi_ship	shipping_costs	i want sasistance to see the costs of shipping
+349	huy_doi_don	change_order	I bought a item but I chose a wrong color, is it possible to modify my online order?
+350	gap_nhan_vien	customer_service	I have to speak with customer support , will you help me?
+351	khieu_nai	delivery_issue	I did not receive my package, could you help me to report delivery issues?
+352	doi_tra	request_refund	where could i request a refund
+353	huy_doi_don	cancel_order	i got to cancel a order i need help
+354	thanh_toan	payment_issue	my debit card didnt work help me repotring payment issues
+355	gap_nhan_vien	customer_service	I'd like to send an email to client service , I need help
+356	phi_ship	shipping_costs	I'd like to know about the cost of mailing where do i find more information
+357	tra_cuu_don	order_history	i need my order histrory can i see it
+358	doi_tra	return_product_online	need to return an order online where do i do it
+359	doi_tra	refund_status	wanna know about the status of my reimbursement where could i get morew information
+360	tra_cuu_don	track_order	I ogt to see where my shipment is, how can I do it?
+361	tra_cuu_don	track_order	i have to track my order i need help
+362	tra_cuu_don	track_order	I'd like to se the status of my replacement product where could i do it
+363	gap_nhan_vien	human_agent	i do not understand ya i want help talking to a human agent
+364	gap_nhan_vien	customer_service	I'd like to contact customer support, where could I do it?
+365	gap_nhan_vien	human_agent	I want to talk to an operator, I need help
+366	phi_ship	shipping_costs	I have to check the delivery costs, how to do it?
+367	phi_ship	shipping_costs	I have to see the delivery costs, where can I do it?
+368	khieu_nai	missing_item	my shipment isn't complete, report missing products
+369	doi_tra	return_product	I need to return a product, could you help me ?
+370	khuyen_mai	sales_period	i need information about the clearance sale
+371	huy_doi_don	change_order	need to modify my online order before ya send it where could i do it
+372	tim_san_pham	product_information	I'm looking for information about products, I nerd assistance
+373	khieu_nai	wrong_item	need to report a wrong product where to do it
+374	phi_ship	delivery_time	id like to know about the delivery time can ya find some information
+375	phi_ship	delivery_time	can ya help me to check the delivery date of my purchase
+376	tra_cuu_don	track_order	I want help to check wheree my package is
+377	khuyen_mai	sales_period	I would like information about the next sales, where can I find it?
+378	phi_ship	shipping_costs	I want help to check the deloivery cost
+379	khuyen_mai	sales_period	I'm looking for information about the sales wherecan i get it
+380	gap_nhan_vien	customer_service	id like to talk to client service i need help
+381	khieu_nai	missing_item	I'd like to report an incomplete shipment can ya help me
+382	gap_nhan_vien	customer_service	wanna speak with client service can uhelp me
+383	thanh_toan	payment_issue	I cqnnot make a payment, can you help me notify of payment issues?
+384	phi_ship	shipping_costs	I have to check the delivery costs, will you hep me?
+385	khuyen_mai	sales_period	where can I find information about the next asles?
+386	tra_cuu_don	order_history	I'm looking for my purchase history can ya help me find it
+387	tim_san_pham	availability	need to check the availability of an item help me
+388	tra_cuu_don	order_history	i got to see thge purchase history how could i do it
+389	phi_ship	delivery_time	I want to see the delivery time, where to do it?
+390	khieu_nai	damaged_delivery	my shioment is damaged can uhelp me to report it
+391	tra_cuu_don	order_history	i have to see the order history help me
+392	doi_tra	refund_status	wanna check the status of my reimbursemet can ya help me
+393	khieu_nai	wrong_item	an item i my delivery is wrong, will you help me to report it?
+394	tra_cuu_don	track_delivery	I would like to check where my package is, I need help
+395	doi_tra	return_policy	I would like to check your return process, I need help
+396	huy_doi_don	cancel_order	wanna cancel an order where can i do it
+397	gap_nhan_vien	customer_service	I would like to contact customer service, I need assistance
+398	thanh_toan	payment_methods	need to pay with a card how could i do it
+399	khieu_nai	delivery_issue	I'd like to report a delivery issue with my shipment, could you help me?
+400	khieu_nai	wrong_item	i have to report an incorrect item will ya help me
+401	tim_san_pham	product_information	im looking for information about products where can i get it
+402	tim_san_pham	availability	id like to check item availability i need help
+403	doi_tra	refund_status	I need to see the status of my reimbursement, where could I do it?
+404	phi_ship	delivery_time	I got to see the delivery time of my order, could you help me?
+405	khieu_nai	missing_item	I didn't receive everything I purchased, where do I report an incomplete package?
+406	gap_nhan_vien	customer_service	I got to speak with customer support, how can I do it?
+407	phi_ship	shipping_costs	I want help to cyeck the costs of shipping
+408	gap_nhan_vien	customer_service	I got to call customer service, could I get somew help?
+409	gap_nhan_vien	human_agent	I don't understand oyu, would it be possible to talk to an agent?
+410	tra_cuu_don	track_delivery	is it popssible to track my delivery
+411	khieu_nai	product_issue	i have to report a problem with an product i purchased how do i do it
+412	huy_doi_don	change_order	I'd like to modify my otder before you send it, can you help me?
+413	phi_ship	shipping_costs	I'd like to know more about the costs of delivery, could you give me some inforrmation?
+414	khuyen_mai	sales_period	I'm looking for informatin about the next sales how can i get it
+415	huy_doi_don	change_order	I purchasedan item but I chose a wrong model, I want to update my online order
+416	phi_ship	delivery_time	I'd like to see the delievry time, how could I do it?
+417	thanh_toan	payment_issue	I'd like to report a payment problem ineed help
+418	khieu_nai	missing_item	an item from my order isnt delivered id like to report it
+419	thanh_toan	payment_issue	my debit card was declined, can you help me to notify of a payment issue?
+420	thanh_toan	payment_methods	ned to pay with a card how do i do it
+421	huy_doi_don	change_order	wanna change my online order before usend it how could i do it
+422	gap_nhan_vien	customer_service	i have to send an email to customer service
+423	gap_nhan_vien	customer_service	i want help sending an email to customerr service
+424	huy_doi_don	cancel_order	I need to cancel an online order, where could I do it?
+425	tim_san_pham	product_information	I'd like to know about an product, where can I find more information?
+426	huy_doi_don	change_order	I bought an item but I chose a wrong color, I have to modify my online order
+427	phi_ship	shipping_costs	im looking for information about the cost of delivery where could i get it
+428	phi_ship	shipping_costs	I need to see the costs of mailing, help me
+429	thanh_toan	pay	i want assistance to make an transfer
+430	gap_nhan_vien	customer_service	i got to contact cusxtomer service could i get some help
+431	thanh_toan	payment_methods	i want assistance paying by cadr
+432	khieu_nai	product_issue	id like to report errors in a product i received where to do it
+433	thanh_toan	payment_methods	id like to see ur payment optionhs where do i do it
+434	tra_cuu_don	track_delivery	I nede to track my package, could I get some help?
+435	huy_doi_don	change_order	I bought an item but I chose a wrong size, I'd like to update my online order
+436	khuyen_mai	sales_period	I need information about the nxt sales
+437	khieu_nai	product_issue	a product i received does not work correctly i need help reporting a product error
+438	huy_doi_don	cancel_order	need to cancel a product where can i do it
+439	khieu_nai	wrong_item	a product is wrong id like to report it
+440	huy_doi_don	change_order	i got to update my order before uaend it i need help
+441	thanh_toan	payment_issue	i had a problem making a payment with credit card help me reporting it
+442	thanh_toan	pay	I'd like to pay how could i do it
+443	huy_doi_don	change_order	I'd like to modify my order before you send it, where could I do it?
+444	phi_ship	delivery_time	I'd like to know about the delivery date of my purchase were can i get more information
+445	tra_cuu_don	order_history	need to look for something i purchased i need help checking my purchase history
+446	tra_cuu_don	track_delivery	I'd like to check where my delivery is where can i do it
+447	doi_tra	refund_policy	id like to know about ur money back policy can ya give me some informatoon
+448	doi_tra	exchange_product	help me exchanging a item i purchased
+449	thanh_toan	payment_methods	i got to pay with a card where could i do it
+450	tra_cuu_don	order_history	I want my purchase history, could you help me review it?
+451	huy_doi_don	change_order	id like to update my order before ya send it i need assistance
+452	khuyen_mai	sales_period	I'm lookingfor information about the spring sales i need assistance
+453	tim_san_pham	availability	I'd like to check item availability how could i do it
+454	tra_cuu_don	track_delivery	can uhelp me to track ym package
+455	gap_nhan_vien	human_agent	I have to talk to an operator, I ned help
+456	khieu_nai	wrong_item	the product i ordered is incorrect i nede assistance to report it
+457	thanh_toan	payment_methods	I wajt to pay with a card
+458	phi_ship	shipping_costs	I'd like to check the shipping cost, were can I do it?
+459	thanh_toan	payment_issue	i didnt get a payment validation would it be possible to notify of a payment problem
+460	tim_san_pham	availability	id like to see the availability of a item i need assistance
+461	tim_san_pham	availability_online	I got to confirm the availability of an item online, helpp me
+462	tim_san_pham	availability_online	where do I confirm the availability of a product online?
+463	tra_cuu_don	order_history	i watn my order history can ya help me reviewing it
+464	khuyen_mai	sales_period	im trying to find information about the clearance salers
+465	khuyen_mai	sales_period	I want information about the spring sales, how can I find it?
+466	doi_tra	request_refund	I have to get an reimbursement, how do I do it?
+467	phi_ship	shipping_costs	I am looking for information about the costs of shipping, can you help me ?
+468	gap_nhan_vien	human_agent	I want help speaking with an operatro
+469	khieu_nai	wrong_item	a delivered product is incorrect could uhelp me to report it
+470	thanh_toan	pay	I'd like to make a transfer how can i do it
+471	phi_ship	delivery_time	I need to check the delivery date of my order, where can I do it?
+472	khieu_nai	damaged_delivery	some products are crushed, help me too report them
+473	gap_nhan_vien	human_agent	i do not understand ya speak with a person
+474	gap_nhan_vien	customer_service	I have to talk to client service, will you help me ?
+475	khuyen_mai	sales_period	id like to know more about the spring sales will ya find some information
+476	thanh_toan	payment_issue	i didnt get a payment confirmation i want help reporting a payment problem
+477	thanh_toan	pay	wann make a transfer how do i do it
+478	tim_san_pham	product_information	I'd like to know about a product how do i get more informaion
+479	tim_san_pham	availability_online	I'd like to see the availability of products online, can I get some help?
+480	khuyen_mai	sales_period	I'd like information about the spring sales how can i find it
+481	thanh_toan	pay	i havd to pay where do i do it
+482	khieu_nai	delivery_issue	my order was sent to the wrong address could i report a delivery problem
+483	tim_san_pham	availability	wanna check item availabilitry how can i do it
+484	tra_cuu_don	order_history	I need to look for something I purchased, were to review my purchase history?
+485	huy_doi_don	change_order	I bought an item but I chose a wrong color , I got to update my order
+486	thanh_toan	payment_methods	I want to see your payment options
+487	phi_ship	shipping_costs	I want to know more about the mailing cost, will you give me some information?
+488	doi_tra	refund_policy	i want ihformation about ur refund policy how could i find it
+489	doi_tra	refund_status	wanna check the status of my refund will uhelp me
+490	tra_cuu_don	order_history	I need my order history, can you help me review it?
+491	huy_doi_don	change_order	I purchased a product but I chose a wrong model, I got to modify my online order
+492	doi_tra	return_policy	i need help checking ur return policy
+493	tra_cuu_don	order_history	i need my purchase history i wanna check it
+494	doi_tra	return_policy	I have to check your return policy, how could I do it?
+495	tim_san_pham	availability	is this product available?
+496	tra_cuu_don	track_delivery	can you help me to track my package ?
+497	huy_doi_don	change_order	I would like to change my order before you send it, help me
+498	tim_san_pham	availability_online	i got to see the availability of a product online where could i do it
+499	gap_nhan_vien	customer_service	i got to call customer service how do i do it
+500	huy_doi_don	change_order	i bought a product but i chose a wrong model I'd like to modify my online order
+501	huy_doi_don	change_order	I bought an item but I chose a wrong color, is it possible to cyange my order?
+502	tim_san_pham	availability_online	i got to check the availabilit of a product online how do i do it
+503	thanh_toan	payment_issue	my credit card did not work where can i report payment issues
+504	tra_cuu_don	track_order	I need information about the status of my replacement item, how could I get it?
+505	khuyen_mai	sales_period	I'm looking for information about the spring sales can ya help me
+506	thanh_toan	payment_methods	I would like to see your payment methods, help me
+507	tim_san_pham	availability	I'd like to see item availability could ya help me
+508	khuyen_mai	sales_period	I'd like information about the wionter sales how can i find it
+509	gap_nhan_vien	human_agent	I have to talk to an operator, could I get some help?
+510	huy_doi_don	cancel_order	I haveto cancel an item, can you help me?
+511	tim_san_pham	availability_online	how do I check the availability of items online?
+512	gap_nhan_vien	human_agent	i dont understand ucould uhelp me talk to somebody
+513	doi_tra	exchange_product	id like to exchange the products will ya help me
+514	tim_san_pham	availability_online	I need to confirm the availability of items online , help me
+515	thanh_toan	pay	wanna make teansfers help me
+516	khuyen_mai	sales_period	I'm looking for information about the clearance sales help me
+517	phi_ship	delivery_time	I have to check the delivery date, were do I do it?
+518	tim_san_pham	availability	is these item still available?
+519	khuyen_mai	sales_period	I'd like information about the clearance sales
+520	tra_cuu_don	track_order	i requested a replacement product but i havent received it where can i track the status of my replacement item
+521	phi_ship	delivery_time	I'm looking for information about the delivery time of my order how could i find it
+522	khieu_nai	damaged_delivery	some sent items are broken, is it posskble to report them?
+523	phi_ship	delivery_time	I'd like to know about the delivery date
+524	gap_nhan_vien	customer_service	I need to speak with client sefvice, how could I do it?
+525	khuyen_mai	sales_period	I'd like information about the spring sales how cold i find it
+526	khuyen_mai	sales_period	I need information about the spring sales, how can I find it?
+527	tra_cuu_don	track_order	i want assistance to track my replacement item
+528	khuyen_mai	sales_period	im loking for information about the next sales how could i get it
+529	tra_cuu_don	order_history	I ened help to see the purchase history
+530	tra_cuu_don	track_order	is my noline order out for delivery
+531	huy_doi_don	cancel_order	id like to cancel an order i need help
+532	gap_nhan_vien	human_agent	could uhelp me to speak with a human
+533	khieu_nai	missing_item	my roder is missing a product could ya help me report it
+534	phi_ship	delivery_time	I need information about the delivery date, how can I find it?
+535	khuyen_mai	sales_period	I'm looking for information about the sales, I need assistance
+536	tim_san_pham	availability	what products are available?
+537	khieu_nai	delivery_issue	I did not rceive my package, help me report delivery issues
+538	phi_ship	delivery_time	im looking for information about the delivery date of my purchase help me
+539	gap_nhan_vien	customer_service	I need to contact client service, where do I do it?
+540	gap_nhan_vien	customer_service	I need to talk to client service, will you help me?
+541	thanh_toan	payment_methods	would iit be possible to check ur payment options
+542	gap_nhan_vien	human_agent	I want assistance speaking with a humnan
+543	khuyen_mai	sales_period	i want information about the spring sales
+544	huy_doi_don	cancel_order	I have to cancel a product, will you help me?
+545	phi_ship	delivery_time	wana check the delivery date of my order where can i do it
+546	thanh_toan	payment_methods	i need information about ur payment options where could i get it
+547	phi_ship	shipping_costs	wanna check the mailing cost where to do it
+548	khieu_nai	damaged_delivery	I'd like to report a damaged package help me
+549	gap_nhan_vien	customer_service	can you help me speaking with client service?
+550	gap_nhan_vien	customer_service	need to speak with client service can ya help me
+551	doi_tra	refund_policy	I'd like to know about ur refund process will ya find soe information
+552	phi_ship	shipping_costs	i have to check the costs of delivery where cam i do it
+553	gap_nhan_vien	customer_service	I want ot send an email to client service, I need assistance
+554	khieu_nai	damaged_delivery	the item i got was dmaged will ya help me to report it
+555	khuyen_mai	sales_period	I'm looking for information about the spring sales, could you help me?
+556	gap_nhan_vien	human_agent	wanna speak with someone could i get some help
+557	tim_san_pham	product_information	I want to know about a product, will you give me sone information?
+558	tra_cuu_don	track_delivery	where could i track my delivery
+559	huy_doi_don	change_order	i have to change my online order before ya send it i need help
+560	thanh_toan	pay	I would like to check out, could I get some help?
+561	thanh_toan	payment_issue	i cant mske a payment i need to report payment problems
+562	gap_nhan_vien	customer_service	I would like to conmtact customer support, where can I do it?
+563	thanh_toan	pay	make tyransfers
+564	doi_tra	return_product	wanna send an item back how do i do it
+565	gap_nhan_vien	human_agent	I don't understand you, speak with an person
+566	tim_san_pham	product_information	where could I get information about a product?
+567	khieu_nai	delivery_issue	my shipment was lost could ya help me reprt a delivery problem
+568	phi_ship	delivery_time	id like to see the delivery time of my order how do i do it
+569	gap_nhan_vien	customer_service	i want help to send an email to customer spport
+570	khieu_nai	missing_item	my delivery is incomplete can ya help me report an inomplete shipment
+571	doi_tra	refund_policy	I'd like information about ur mopney back policy how could i get it
+572	doi_tra	refund_policy	how can I find inofrmation about your money back policy?
+573	phi_ship	shipping_costs	I'd like to see the mailing costs, where can I do it?
+574	khuyen_mai	sales_period	id like to know moreabout the sales
+575	gap_nhan_vien	human_agent	i dont understand ui need help speaking with somebody
+576	huy_doi_don	change_order	I bought an item but I chose a wrong size, could I modify my online order?
+577	huy_doi_don	cancel_order	i got to cancel an item where can i do it
+578	thanh_toan	payment_issue	i need assistance sooving payment problems
+579	khieu_nai	delivery_issue	I'd like to report a delivery issue with my order, could I geet some help?
+580	thanh_toan	payment_methods	I have to see your payment methods, how do I do it?
+581	thanh_toan	payment_issue	my card did not work, can you help me notifying of payment issues?
+582	khuyen_mai	sales_period	I'd like to know more about the clearance sales , could you find some information?
+583	doi_tra	refund_status	could you tell me more about the status of my reimubrsement?
+584	gap_nhan_vien	human_agent	i dont understand ya could ya help em to talk to somebody
+585	khieu_nai	delivery_issue	my package was sent to the wrong address i need assistance to report delivery issues
+586	tim_san_pham	product_information	I'd like to know more about products will ufind some information
+587	doi_tra	request_refund	i need a reimbursement get it
+588	doi_tra	return_policy	id like to know about ur return process where do i get more information
+589	huy_doi_don	cancel_order	I purchased an item but I do not want it, would it be possibleto cancel the order?
+590	phi_ship	shipping_costs	I want to see the cost of mailing
+591	tra_cuu_don	track_order	i go to track my order can i get some help
+592	khieu_nai	missing_item	i didnt receive everything i purchased where ca i report a missing item
+593	doi_tra	return_product_online	id like toreturn an item online where to do it
+594	tra_cuu_don	order_history	I have to check thne order history, help me
+595	tim_san_pham	availability_online	I got to check the availability of a product online, I need assistance
+596	thanh_toan	payment_methods	wanna pay with a debit cadr where could i do it
+597	gap_nhan_vien	human_agent	i do not understasnd uspeak with a human
+598	gap_nhan_vien	customer_service	i have to call customer service hwere to do it
+599	khieu_nai	missing_item	my shipment isnt complete would iit be possible to report an incomplete order
+600	gap_nhan_vien	customer_service	needto speak with customer service where to do it
+601	khieu_nai	delivery_issue	I'd like to report delivery issues with my package where do i do it
+602	tra_cuu_don	track_order	I need to check where my shipment is, how do I do it?
+603	tra_cuu_don	order_history	i want my purchase history can uhelpme to review it
+604	phi_ship	shipping_costs	wanna see the cost of hsipping will ya help me
+605	thanh_toan	payment_issue	the payment failed but i was charged anyway would it be possible to notify of a payment issue
+606	tra_cuu_don	order_history	need to look for something i bought how do i review my purchase history
+607	doi_tra	exchange_product	I'd like to exchange the products I bought, could you help me?
+608	phi_ship	shipping_costs	i have to check the cost of mailing where to do it
+609	khieu_nai	wrong_item	an item in my sjipment is incorrect could ya help me report it
+610	phi_ship	shipping_costs	I'm looking for inforrmation about the costs of delivery will uhelp me
+611	tim_san_pham	availability_online	I would like to check the availability of products online, where do I do it?
+612	tim_san_pham	product_information	I am looking for information about propducts, how could I get it?
+613	doi_tra	exchange_product	wanna exchange some items i purchased where could i doit
+614	khieu_nai	product_issue	I'd like to report errors in a product I bought, could you help me?
+615	gap_nhan_vien	human_agent	id like to speak with a person where could i do it
+616	thanh_toan	payment_methods	id like to pay by credit card can ya help me
+617	phi_ship	delivery_time	where could i find information about the delivery time of my purchase
+618	tra_cuu_don	track_order	I got to check where my order is, could you help me?
+619	gap_nhan_vien	human_agent	I got to talk tol an agent, help me
+620	doi_tra	return_policy	how to return some products if Ibought them through your website?
+621	khuyen_mai	sales_period	I want information about the sales, how can I find it?
+622	gap_nhan_vien	customer_service	id like to contact customer service iu need assistance
+623	thanh_toan	pay	wanna make paments where do i do it
+624	khieu_nai	delivery_issue	I havrn't received my order, help me report a delivery issue
+625	tim_san_pham	availability	I got to see the availability of an item, where to do it?
+626	khuyen_mai	sales_period	when do the ajnuary sales start
+627	tra_cuu_don	track_delivery	i got to find my delivery could i get some help
+628	huy_doi_don	cancel_order	could you help me cancelling an item?
+629	phi_ship	delivery_time	I have to see the delivery timd of my order, will you help me?
+630	doi_tra	request_refund	I am trying to find a refund, I need help
+631	huy_doi_don	change_order	i need help to change my online order before usend it
+632	phi_ship	shipping_costs	wanna see the cost of mailing where can i do it
+633	khieu_nai	delivery_issue	my delivery did not arrive on time report delivery problems
+634	tra_cuu_don	track_order	I would like to check where my shipment is, where do I do it?
+635	gap_nhan_vien	customer_service	wanna speak with customer service will uhelp me
+636	huy_doi_don	change_order	I have to modify my order before you send it, how to do it?
+637	tra_cuu_don	order_history	I'd like to see the purcbase history will uhelp me
+638	huy_doi_don	change_order	I'd like to change my order before usend it can i get some help
+639	thanh_toan	payment_issue	I had a problem making a transfer with debit card , will you help me reporting it?
+640	thanh_toan	pay	acn uhelp me to make a payment
+641	khuyen_mai	sales_period	I'm looking for information about the winter salrs how could i get it
+642	thanh_toan	pay	I'd like to make payments, how do I do it?
+643	khieu_nai	damaged_delivery	need to report a daamged product where can i do it
+644	thanh_toan	pay	i got to make paymnents can uhelp me
+645	gap_nhan_vien	customer_service	i got to send an email to customer support where could i do it
+646	tra_cuu_don	track_delivery	I'd like to find my shipment, can you help me?
+647	thanh_toan	payment_methods	where do i see ur payment methods
+648	doi_tra	return_product	i got to send an order back where can i do it
+649	phi_ship	delivery_time	need to ceck the delivery time of my purchase
+650	doi_tra	refund_status	id like to track my reimbursement how to do it
+651	tra_cuu_don	track_order	where do I check the status of my replacement product ?
+652	tim_san_pham	availability_online	need to confirm the avazilability of an item online help me
+653	gap_nhan_vien	customer_service	wanna talk t client service can i get some help
+654	doi_tra	refund_status	I have to check the status of my refnd, how to do it?
+655	huy_doi_don	change_order	i purchased a product but i chose aa wrong size how do i modify my order
+656	tra_cuu_don	order_history	i want my order history i need help to see it
+657	gap_nhan_vien	human_agent	I'd like to speak with somebody, where to do it?
+658	tim_san_pham	availability	I got to see item availability, how could I do it?
+659	khuyen_mai	sales_period	I'm looking for information about thw next sales could uhelp me
+660	thanh_toan	payment_issue	id an problem checking out with debit card help me to notify of it
+661	khieu_nai	wrong_item	the iems I ordered are wrong, help me to report them
+662	huy_doi_don	cancel_order	I got to cancel a product, how to do it?
+663	tim_san_pham	product_information	I want to know about a product, how could I find more information?
+664	khuyen_mai	sales_period	I need information about the next sales, how can I find it?
+665	tra_cuu_don	track_delivery	I'd like to find my package, can you help me?
+666	tim_san_pham	product_information	id like information about a product where can i get it
+667	doi_tra	return_product	need to return an item help me
+668	doi_tra	refund_status	id like to knowmore about the status of my refund will ugive me some information
+669	doi_tra	request_refund	im looking for a refund i need assistance
+670	tim_san_pham	availability	I want to check item availability, can I get some help?
+671	khuyen_mai	sales_period	could ay tell me more about the next sales
+672	khieu_nai	delivery_issue	wanna report a delivery problem could uhelp me
+673	tra_cuu_don	track_order	id like to se the status of my exchange
+674	khieu_nai	damaged_delivery	one of the items i ordered was crushed could uhelp me report it
+675	gap_nhan_vien	human_agent	I do not understand you, can yoy help me talk to a person?
+676	phi_ship	shipping_costs	I'd like to see the mailing costs
+677	tim_san_pham	availability_online	I would like to check the availability of an item online, I need assistance
+678	gap_nhan_vien	customer_service	I'd like to speak with customer service, could I gt some help?
+679	phi_ship	shipping_costs	can utell me about the delivery cost
+680	khuyen_mai	sales_period	I'm looking for information about thewinter sales, could I get some help?
+681	huy_doi_don	change_order	I nedd help to modify my online order before you send it
+682	phi_ship	delivery_time	I'm looking for information about the delivery time of my order, how can I find it?
+683	khieu_nai	wrong_item	the item I received is incorrect
+684	khuyen_mai	sales_period	wanna know more about the clearance sales could ugivr me some information
+685	khuyen_mai	sales_period	I'm looking for information about the next sales, could I get some help?
+686	phi_ship	delivery_time	I need to check the delivery time of my order, could I get some help?
+687	tim_san_pham	availability	could ya help me checking item availability
+688	gap_nhan_vien	human_agent	is it possibpe to talk to somebody
+689	tra_cuu_don	track_delivery	wanna track my shipment i need assistance
+690	khuyen_mai	sales_period	I want information about the next sales, where can I find it?
+691	tra_cuu_don	track_order	I'd like to see the status of my exchange help me
+692	khuyen_mai	sales_period	I want information about the winter sales , how can I find it?
+693	khuyen_mai	sales_period	I'm lookig for information about the winter sales can uhelp me
+694	tim_san_pham	product_information	i want information about a product where can i get it
+695	khuyen_mai	sales_period	I'm looking for information about the winter sales how could i find it
+696	gap_nhan_vien	human_agent	I'd like to speak with a persn could i get some help
+697	tim_san_pham	availability_online	were to confirm the availability of items online
+698	thanh_toan	pay	could ya help me to make payments
+699	khieu_nai	product_issue	i have a defect in a product i recveived I'd like to report it
+700	huy_doi_don	change_order	i bought an item but i chose a wrong size is it possible to modify my order
+701	huy_doi_don	cancel_order	would it be possible to cancel a order if it hasnt been shipped
+702	tra_cuu_don	track_delivery	id like to track my shipment where can i do it
+703	tim_san_pham	product_information	i need information about products how coul i get it
+704	tra_cuu_don	order_history	I need to look for something I bought, could I check my order history?
+705	thanh_toan	pay	I want to make payments, whedre to do it?
+706	khuyen_mai	sales_period	I amn looking for information about the sales, how can I find it?
+707	khieu_nai	product_issue	I want to repoet a product issue, how to do it?
+708	phi_ship	delivery_time	I'd like to know about the delivery time will ya give me some information
+709	thanh_toan	payment_methods	id like to pay with an card could i get some help
+710	doi_tra	return_product_online	I nee to return items online, where to do it?
+711	khieu_nai	missing_item	i did not receive all the items i ordered how do i report an incomplete shipmeht
+712	huy_doi_don	change_order	i purchased an item but i chose a wrong color i have to modify my order
+713	tra_cuu_don	order_history	i got to see the order history help me
+714	khieu_nai	product_issue	can you help me reporting issues in a product I bought?
+715	huy_doi_don	cancel_order	i have to cancel an online order where to do it
+716	tim_san_pham	availability_online	i got to check the availability of items online how do i do it
+717	phi_ship	delivery_time	i want information about the delivery time of my order where can i fin it
+718	thanh_toan	pay	I have to chrck out, could you help me?
+719	thanh_toan	pay	could ya help me paying
+720	phi_ship	delivery_time	help me checking the delivery date ofmy purchase
+721	khuyen_mai	sales_period	I want to know more about the next sales , find some information
+722	tim_san_pham	availability_online	I got to see the availability of a product online, where to do it?
+723	gap_nhan_vien	customer_service	i have to talk to customer support were to do it
+724	thanh_toan	payment_issue	my transaction was declined i want help to repoort payment problems
+725	khieu_nai	missing_item	I didn't receive all the items I ordered , I want assistance to report an incomplete shipment
+726	phi_ship	delivery_time	I need to check the delivery date, could I get some help?
+727	tim_san_pham	availability_online	could you help me to see the availability of an item online?
+728	khieu_nai	delivery_issue	i have a problem with my delivery i need help reporting it
+729	gap_nhan_vien	human_agent	I don't understand you, could you help me speak with an operator?
+730	huy_doi_don	change_order	I'd like to change my online order before usend it i need help
+731	thanh_toan	pay	I woiuld like to make payments, how do I do it?
+732	huy_doi_don	change_order	I want to change my online order before you send it , how can I do it?
+733	gap_nhan_vien	customer_service	can I talk toclient service?
+734	huy_doi_don	change_order	I bought a product but I chose a wropng size, how could I change my online order?
+735	doi_tra	return_product	I want to send a item back, will you help me?
+736	thanh_toan	payment_methods	can you help me t see your payment options?
+737	huy_doi_don	change_order	i purchased a product but i chose a wrong color I'd like to change my order
+738	doi_tra	refund_status	id like to know about the status of my reimbursement were can i find more information
+739	doi_tra	refund_policy	id like to see ur money back policy how can i do it
+740	phi_ship	shipping_costs	I got to see the shipping cost, how can I do it?
+741	tim_san_pham	product_information	what are the produt characteristics
+742	khuyen_mai	sales_period	I'm looking for information about the clearance sales , I need help
+743	gap_nhan_vien	human_agent	need to talk to a person were could i do it
+744	doi_tra	refund_status	I want to track my reimbursement, I need help
+745	huy_doi_don	cancel_order	I need help canceping a product
+746	gap_nhan_vien	human_agent	I need assistance talking to somebody
+747	doi_tra	request_refund	I have to request a reimbursement, I need assistance
+748	huy_doi_don	cancel_order	I would like to cancel an item, where to do it?
+749	huy_doi_don	cancel_order	i have to cancel an online order can ya help me
+750	huy_doi_don	cancel_order	i havee to cancel a product how can i do it
+751	khieu_nai	wrong_item	a product in my shipment is incorrect can i report it
+752	doi_tra	return_policy	how can I return some products at the shop?
+753	tim_san_pham	availability_online	need to check the availability or products online where could i do it
+754	gap_nhan_vien	human_agent	i dont understand uis it possible to speak with a human agent
+755	phi_ship	shipping_costs	can you help me to check the mailing costs?
+756	doi_tra	exchange_product	how do i exchane some products i purchased
+757	khieu_nai	delivery_issue	id like to report delivery issues with my order i need assistance
+758	khuyen_mai	sales_period	I'm looking for information about the sales, will you help me?
+759	khieu_nai	wrong_item	some products I got are incorrect, how can I report them?
+760	thanh_toan	payment_issue	my creit card did not work help me notify of payment issues
+761	khieu_nai	product_issue	a product I received doesn't work as specified, can I report a product issue?
+762	khuyen_mai	sales_period	im looking for information about the sales how can i find it
+763	tim_san_pham	product_information	I'd like to kow more about products, give me some information
+764	khuyen_mai	sales_period	id like to know more about the sales will ya give me some information
+765	huy_doi_don	cancel_order	I bought a product but I don't want it , how to cancel the order?
+766	khuyen_mai	sales_period	when are the best sales of the year
+767	huy_doi_don	change_order	I bought a product but I chose a wrong model , I have to modify my online order
+768	huy_doi_don	cancel_order	would it be possible to cancel an order
+769	thanh_toan	payment_methods	pay by debit card
+770	phi_ship	shipping_costs	I would like to know more about the cost of mailing, will you give me some information?
+771	huy_doi_don	cancel_order	I need to cancel an item, where to do it?
+772	khuyen_mai	sales_period	I am looking for information about the winter sales , can I get some help?
+773	tim_san_pham	availability	I have to see the availability of a item, I need help
+774	tim_san_pham	availability	i got to check item availability how could i do it
+775	tra_cuu_don	track_order	I would like to check the status of my replacement, how can I do it?
+776	gap_nhan_vien	human_agent	id like to speak with somebody where could i do it
+777	khuyen_mai	sales_period	I'd like to know more about the spring sales, will you find some information?
+778	phi_ship	delivery_time	im looking for information about the delivery time of my purchase will ya help me
+779	gap_nhan_vien	customer_service	I want to send an email to customer service, where do I do it?
+780	khieu_nai	product_issue	can uhelp me to report a problem in a product
+781	tra_cuu_don	track_delivery	I would like to find my package, can you help me?
+782	thanh_toan	pay	need to make a transfer could ya help me
+783	doi_tra	refund_policy	I got to see your money back policy, can I get some help?
+784	khieu_nai	product_issue	a product I received does not work , help me to report a product problem
+785	doi_tra	request_refund	I want a refund, will you help me get it?
+786	doi_tra	exchange_product	I have to exchange the items I purchased, where to do it?
+787	khuyen_mai	sales_period	wanna know more about the next sales will ya find some information
+788	khuyen_mai	sales_period	I would like information about the winter sales, ohw could I get it?
+789	gap_nhan_vien	customer_service	i need assistance speaking with client service
+790	phi_ship	delivery_time	I'm lookingf for information about the delivery time of my order, how could I get it?
+791	gap_nhan_vien	customer_service	id like to contact customer service i need help
+792	khieu_nai	wrong_item	where do i report an incorrect item
+793	khieu_nai	product_issue	report problems wiht a product I ordered
+794	doi_tra	request_refund	I got to rquest a reimbursement, how could I do it?
+795	doi_tra	return_policy	I got to see your return process, how to do it?
+796	gap_nhan_vien	customer_service	I'd like to contact client service can uhelp me
+797	phi_ship	delivery_time	how could i get information about the delivery date of my purchase
+798	doi_tra	exchange_product	I would like to exchange what I purchasd, how to do it?
+799	doi_tra	request_refund	I have to request a refund, help me
+800	tim_san_pham	product_information	I'd like information about a product, where can I find it?
+801	gap_nhan_vien	customer_service	I got to contact cleint service, could I get some help?
+802	phi_ship	shipping_costs	awnna know about the costs of shipping where can i find more information
+803	tra_cuu_don	order_history	I have to check the order history, how coulpd I do it?
+804	doi_tra	exchange_product	how do I exchange an product?
+805	thanh_toan	payment_issue	I cannot make a payment, where can I notify of payment problems?
+806	tra_cuu_don	track_delivery	I want to see where my delivery is, where could I do it?
+807	gap_nhan_vien	human_agent	I'd like to talk to an operator i need help
+808	huy_doi_don	cancel_order	i have to cancel anm online order will ya help me
+809	tim_san_pham	availability_online	i need help checking the availability of a product online
+810	tim_san_pham	product_information	I'd like to know more about products
+811	tim_san_pham	product_information	wanna know more about a producr
+812	tim_san_pham	availability_online	i got to confirm the availability of products online how cn i do it
+813	tim_san_pham	availability	i want assistance ot see item availability
+814	phi_ship	delivery_time	id like to check the delivery time of my purchase where could i do it
+815	tim_san_pham	availability_online	i want help confirming the availability of products online
+816	thanh_toan	payment_issue	i cant make a payment i got to notify of a payment problem
+817	tra_cuu_don	track_delivery	I would like to see were my package is, how do I do it?
+818	phi_ship	shipping_costs	i got to check the shipping cost how to do it
+819	khuyen_mai	sales_period	i want information about the winter sales how could i find it
+820	phi_ship	shipping_costs	id like information about the costs of shipping how could i ifnd it
+821	doi_tra	return_product_online	I got to return an item online, will you help me?
+822	khuyen_mai	sales_period	how could i find information about the spring sales
+823	khuyen_mai	sales_period	I'm looking for information about the clearance sales, how can I find it?
+824	tim_san_pham	availability	I want ot see the availability of an item, how to do it?
+825	khuyen_mai	sales_period	I am looking folr information about the clearance sales, could I get some help?
+826	khuyen_mai	sales_period	how lojg do the summer sales last for?
+827	phi_ship	shipping_costs	id like ot see the costs of shipping
+828	khieu_nai	wrong_item	the items I got are wrong, I'd liuke to report them
+829	phi_ship	delivery_time	I want to know aboutr the delivery date of my order
+830	phi_ship	delivery_time	i have to check the delivery time of my order help me
+831	huy_doi_don	change_order	i purchased a product but i chose a wrng color id like to update my online order
+832	phi_ship	delivery_time	i have to see the deliery date of my order how to do it
+833	phi_ship	shipping_costs	I'd like to know about the delivery cost
+834	huy_doi_don	cancel_order	I would like to cancel an online order, how can I do it?
+835	doi_tra	return_product	i have to send an order back cn i get some help
+836	thanh_toan	pay	wanna check out how can i do it
+837	gap_nhan_vien	human_agent	I need to speak with a human agent, help me
+838	phi_ship	delivery_time	I'd like information about the delivery time of my purchase, how could I get it?
+839	khuyen_mai	sales_period	I would like information about the winter sales, where acn I get it?
+840	tim_san_pham	availability	how to see the availability of an item?
+841	khuyen_mai	sales_period	can you tell me more about the clearance sales?
+842	tra_cuu_don	track_order	im looking for information about the status o my replacement where could i get it
+843	huy_doi_don	cancel_order	i purchased a product but i dont want it how could i cancel the order
+844	doi_tra	return_product_online	I'd like to return items online, how to do it?
+845	thanh_toan	pay	i have to make payments how can i do it
+846	tra_cuu_don	track_delivery	i got to see where my package is where can i do it
+847	doi_tra	refund_status	Ihave to check the status of my reimbursement, where to do it?
+848	phi_ship	shipping_costs	i want assistance chnecking the cost of mailing
+849	khieu_nai	missing_item	i didnt receive all the items i bought i want assistance reporting missing items
+850	gap_nhan_vien	human_agent	i dont understand ya could ya help me to talk to anoperator
+851	thanh_toan	payment_methods	help me to check youre payment methods
+852	tim_san_pham	availability_online	were to see the availability of products online?
+853	khieu_nai	delivery_issue	I didn't receive my shipment, I got to report a delivery problem
+854	tim_san_pham	product_information	id like to know about products could ya find some information
+855	tim_san_pham	product_information	can utell me more about a poroduct
+856	doi_tra	return_policy	I have to check your return process, I nede help
+857	phi_ship	shipping_costs	I want information about the cost of shipping , how could I get it?
+858	huy_doi_don	cancel_order	I want to cancle an online order, where do I do it?
+859	doi_tra	exchange_product	could you help me exchange an item?
+860	thanh_toan	payment_issue	my credit card was declined how do i notify of paymenr issues
+861	khieu_nai	missing_item	my delivery is incomplete i have to report missing products
+862	thanh_toan	payment_methods	I got to pa by credit card, how can I do it?
+863	tra_cuu_don	track_order	I'm looking for information about the status of my replacement product, how cold I find it?
+864	khieu_nai	damaged_delivery	some sent items are crushed, I need assistance to report them
+865	khuyen_mai	sales_period	I'd like information about the next sales wherte could i get it
+866	tim_san_pham	product_information	where could i find information about products
+867	thanh_toan	payment_issue	my debit card did not work could i notify o payment problems
+868	thanh_toan	payment_methods	wanna see ur payment options where can i do it
+869	phi_ship	delivery_time	I need information about the delivery date of my purchase, how could I get it?
+870	khieu_nai	delivery_issue	my order has been lost, I need to report a delivery problem
+871	doi_tra	return_policy	how to return a product outside the return period?
+872	doi_tra	return_product	i have to send back an item where to do it
+873	khuyen_mai	sales_period	I'd like to know more about the nexxt sales, will you give me some information?
+874	tim_san_pham	product_information	im looking for information about a product where can i get it
+875	khuyen_mai	sales_period	wanna know moreabout the winter sales
+876	tim_san_pham	availability	need to se the availability of an item
+877	gap_nhan_vien	human_agent	I'd liketo speak with a human agent, how could I do it?
+878	phi_ship	delivery_time	I want to know about the delivery date of my order, will you give me some information?
+879	tra_cuu_don	track_delivery	I got to see where my delivery is, how can I do it?
+880	tra_cuu_don	track_order	I have to trac my replacement item
+881	khuyen_mai	sales_period	I am looking for information about the spring sales, where couls I find it?
+882	thanh_toan	payment_methods	need to pay with a debit card how do i do it
+883	gap_nhan_vien	human_agent	I don't understand you, could you help me speak with an agent ?
+884	tra_cuu_don	track_delivery	I need to find my package, where to do it?
+885	thanh_toan	pay	I have to check out, could you help me?
+886	phi_ship	shipping_costs	I want to know abouyt the cost of shipping, where can I find more information?
+887	tra_cuu_don	track_delivery	would it be possible to see where my shipment is?
+888	khuyen_mai	sales_period	i need information about thewinter sales how can i get it
+889	huy_doi_don	change_order	i bought an item but i chose a wrong color how could i change my online order
+890	khuyen_mai	sales_period	I'd like information about the sales where could i get it
+891	phi_ship	shipping_costs	I want help hcecking the cost of shipping
+892	doi_tra	return_product_online	I got to return a product online, where do I do it?
+893	thanh_toan	payment_methods	I'd like to pay with a credit card, I need help
+894	khuyen_mai	sales_period	I'd like to know more about the clearance sales give me some information
+895	tra_cuu_don	track_delivery	id like to track my shipment i need assistance
+896	thanh_toan	payment_methods	can uhlep me see ur payment methods
+897	khuyen_mai	sales_period	I am looking for infomration about the spring sales, help me
+898	khuyen_mai	sales_period	I'd like information about the net sales how could i get it
+899	doi_tra	return_product	i got to send an item back howdo i do it
+900	khuyen_mai	sales_period	I'd like information about the winter sales how could i get it
+901	phi_ship	shipping_costs	I'd like information about the delivery costs
+902	tim_san_pham	availability	I have to see item availability, how could I do it?
+903	doi_tra	return_product_online	need to returnitems online could uhelp me
+904	doi_tra	return_product_online	need toreturn an item online help me
+905	thanh_toan	payment_issue	i cant make payments help me notify of a payment issue
+906	gap_nhan_vien	human_agent	I would like to talk to an operator, how could I do it?
+907	doi_tra	refund_policy	I am looking for information about your reimbursement policy, can I getsome help?
+908	tim_san_pham	availability	need to see the availability of an item where can i do it
+909	thanh_toan	payment_issue	id a problem paying with debit card can ya help me report it
+910	gap_nhan_vien	human_agent	i got to speak with a human gaent can i get some help
+911	thanh_toan	payment_issue	I didn't get an payment validation, I need help reporting a payment issue
+912	khieu_nai	damaged_delivery	the item i received was crushed how do i report it
+913	khuyen_mai	sales_period	i want information about the winter sales whree can i get it
+914	thanh_toan	pay	I'd like to make a transfer
+915	doi_tra	return_product	cazn you help me returning an item?
+916	khieu_nai	wrong_item	one of tne products i got is wrong could ya help me report it
+917	huy_doi_don	cancel_order	I purchased an item but I don't want it, acn I cancel the order?
+918	tra_cuu_don	track_delivery	I have to see where my shipment is, where to do it ?
+919	khuyen_mai	sales_period	im looking for information about the next salesx can i get some help
+920	khieu_nai	damaged_delivery	some delivered items are broken, can you report them?
+921	khieu_nai	damaged_delivery	some items I receuved was damaged, how could I report them?
+922	huy_doi_don	cancel_order	I got to cancel an online roder, could you help me?
+923	doi_tra	return_policy	how can I return a product if I bought it online?
+924	huy_doi_don	cancel_order	i purchased an item but i do not want it is it possible to cancel the order
+925	khuyen_mai	sales_period	I'd like information about the sales how can i find it
+926	huy_doi_don	change_order	i got to update my online order before usend it could uhelp me
+927	tra_cuu_don	order_history	wanna see the purchase history i need help
+928	tim_san_pham	availability	how could I check the avaailability of an item?
+929	huy_doi_don	change_order	how could i update my order beforeusend it
+930	khuyen_mai	sales_period	could ya tell me mor about the spring sales
+931	khieu_nai	missing_item	one of the items from my package is missing could i report it
+932	doi_tra	return_product_online	I would like to return a product online, could you help me?
+933	khieu_nai	missing_item	I didn't receive everything I bought, I got to report an incomplete package
+934	doi_tra	refund_status	can you help me to track my reimbursement?
+935	khuyen_mai	sales_period	wanna know more about the winter sales will ya find some information
+936	tim_san_pham	product_information	I'd like to know abouta product could ya find some information
+937	khieu_nai	wrong_item	some items in my shipment are wrong, can you help me report them?
+938	gap_nhan_vien	human_agent	i havce to speak with a person where could i do it
+939	khuyen_mai	sales_period	where can I find information about the sales ?
+940	tim_san_pham	availability	wanna check the availability of an item how do i do it
+941	tim_san_pham	product_information	I'm trying to find information about products
+942	tra_cuu_don	order_history	need to look for something i bought i need assistance to review my order history
+943	doi_tra	return_product_online	I'd like to return an item onlime, will you help me?
+944	tim_san_pham	availability_online	I would like to see the availability of a product online, I need assistance
+945	tra_cuu_don	track_delivery	I need to fid my shipment, where could I do it?
+946	huy_doi_don	cancel_order	I want assistance to cancel an online order
+947	khieu_nai	wrong_item	some products i ordered are incorrect will uhelp me reporting them
+948	phi_ship	shipping_costs	where can i check the costs of delivery
+949	huy_doi_don	change_order	I purchased an item but I chose a wrong color, how could I modify my order ?
+950	phi_ship	shipping_costs	I'd like to see the delivery cost how do i do it
+951	khuyen_mai	sales_period	i ned information about the clearance sales where could i get it
+952	phi_ship	shipping_costs	I want to check the cost of delivery, how to do it?
+953	khieu_nai	delivery_issue	my delivery was delayed how do i rewport delivery issues
+954	phi_ship	delivery_time	how can i get information about thedelivery date of my order
+955	khuyen_mai	sales_period	id like to know more about the next sales willufind some information
+956	khuyen_mai	sales_period	im looking for information about the winter sales help me
+957	phi_ship	delivery_time	I would like to know about the delivery date of my order, where could I find more information?
+958	tim_san_pham	availability_online	how do I confirm the availability of items online?
+959	gap_nhan_vien	customer_service	I got to send an email to customer support , can you help me?
+960	huy_doi_don	change_order	I got to change ym order before you send it
+961	tra_cuu_don	order_history	I need to look for something I purchasrd, can you show me my order history?
+962	khieu_nai	product_issue	a product I purchased does not work as specified, could you help me reporting a product issue?
+963	phi_ship	delivery_time	I got to check the delivery date of my purchase, where to do it?
+964	tra_cuu_don	track_delivery	I'd like to check where my shipment is, where do I do it?
+965	phi_ship	shipping_costs	i got to see the delivery cost where do i do it
+966	khuyen_mai	sales_period	wanna know more about the sales can ufind some information
+967	gap_nhan_vien	customer_service	i have to talk to customer srvice how to do it
+968	tim_san_pham	availability_online	I want to confirm the availability of a product onoine
+969	khuyen_mai	sales_period	can ya give me information about the sales
+970	tim_san_pham	availability	I would like to see item availability, I need help
+971	tim_san_pham	availability	I got to check the availability of an item, where could I doit?
+972	huy_doi_don	cancel_order	id like to cancel a produt how to do it
+973	phi_ship	shipping_costs	id liek to check the costs of delivery how do i do it
+974	tra_cuu_don	track_order	I would like to check the status of my replacement product, I need help
+975	tim_san_pham	availability_online	I have to check the availability of an itemn online, where to do it?
+976	tra_cuu_don	order_history	id like to review my pyrchase history how do i do it
+977	gap_nhan_vien	customer_service	need to contsct customer service
+978	phi_ship	delivery_time	i want hepl checking the delivery time of my purchase
+979	doi_tra	return_product_online	how can i return orders online
+980	doi_tra	request_refund	I got to get a refund
+981	phi_ship	delivery_time	im looking for information about the delivery time of my order i need help
+982	thanh_toan	payment_issue	I'd a probvlem making a payment with card, could you report it?
+983	phi_ship	delivery_time	id like to check the delivery date where could i do it
+984	tim_san_pham	availability	I'd like to see the availability of an item, will you help me?
+985	phi_ship	shipping_costs	wanna know about the delivery cost how can i find more information
+986	gap_nhan_vien	customer_service	I would like to speak with customer support, I need assistance
+987	tra_cuu_don	track_delivery	can you help me see were my package is?
+988	gap_nhan_vien	human_agent	I would like to speak wth a human agent, where can I do it?
+989	thanh_toan	payment_methods	wanna see ur payment methods how do i do it
+990	khuyen_mai	sales_period	I would like information about the clearance sales, where can I get it?
+991	phi_ship	delivery_time	i got to see the delivery time help me
+992	tim_san_pham	product_information	I would like to know about products, where can I get more information?
+993	khuyen_mai	sales_period	when do the January sazles end?
+994	khieu_nai	delivery_issue	i have a problem with my package i wanna report it
+995	phi_ship	delivery_time	I wnt to check the delivery date, will you help me?
+996	tra_cuu_don	track_delivery	id liek to track my shipment where do i do it
+997	phi_ship	shipping_costs	need to chek the shipping cost where can i do it
+998	khieu_nai	missing_item	i want help to report missing products
+999	doi_tra	exchange_product	I would like to exchange the items I purchased, where do I do it?
+1000	khieu_nai	product_issue	a product I ordered does not work as specfiied, how do I report a product error?
+1001	khuyen_mai	sales_period	I would like information about the next sales, how could I get it?
+1002	khuyen_mai	sales_period	id like to know more about the winter sales could ufind some inmformation
+1003	tim_san_pham	product_information	where can I get information about a product?
+1004	khuyen_mai	sales_period	I want to know more about the clearance sales, will you find some information?
+1005	thanh_toan	pay	help me make transfers
+1006	khuyen_mai	sales_period	I'm looking for information about the saleshow can i get it
+1007	tra_cuu_don	order_history	I want my order histry, will you help me review it?
+1008	huy_doi_don	cancel_order	i got to cancel an order where oculd i do it
+1009	tim_san_pham	availability	where could I check the availability of an item?
+1010	khieu_nai	damaged_delivery	some sent products are crushed can ya help me report them
+1011	thanh_toan	pay	id like to make an payment where could i do it
+1012	tra_cuu_don	track_order	I have to track my replacement product, could I get some help?
+1013	tim_san_pham	availability	I have to see item availability , where to do it?
+1014	phi_ship	shipping_costs	could you tell me more about the cost of shipping?
+1015	tim_san_pham	product_information	wanna know about a product how do i get more information
+1016	huy_doi_don	change_order	I'd like to update myy online order before you send it, will you help me?
+1017	khieu_nai	wrong_item	i have to report products were can i do it
+1018	tim_san_pham	product_information	I need information about products, where can I find it?
+1019	khieu_nai	wrong_item	one of the products i received is incorrect i wannma report it
+1020	huy_doi_don	cancel_order	how do i cancel a producg
+1021	gap_nhan_vien	human_agent	id like to talk to a human agent how could i do it
+1022	phi_ship	shipping_costs	how do i see the cost of delivery
+1023	huy_doi_don	cancel_order	ned to cancel an order how can i do it
+1024	tra_cuu_don	track_order	i requested a replacement item but i havent received it where to track the status of my replacement product
+1025	tra_cuu_don	order_history	I'd like to review my purchase history could ya help me
+1026	khieu_nai	wrong_item	I got to report an incorrect product, how canI do it?
+1027	thanh_toan	payment_methods	id like to know about ur payment options will ya find some information
+1028	tra_cuu_don	track_delivery	i need help tracking my delivery
+1029	doi_tra	return_product	wanna send back a product i bought help me
+1030	gap_nhan_vien	customer_service	id like to contact customer service how to do it
+1031	thanh_toan	payment_issue	the payment failed, but I was charged anyway, help me report payment problems
+1032	huy_doi_don	change_order	I purchased an item but I chose a weong size, I have to update my online order
+1033	tim_san_pham	availability_online	i got to see the availability of items online how could i do it
+1034	doi_tra	refund_policy	I'd like to know more about your money back guarantee , find some information
+1035	huy_doi_don	change_order	wanna update my online roder before usend it could i get some help
+1036	phi_ship	delivery_time	i got to see the delivery date where could i do it
+1037	tim_san_pham	availability	when will you have more stock of this item?
+1038	khieu_nai	product_issue	my product doesnt work correctly where to report a product issje
+1039	gap_nhan_vien	human_agent	i do not undderstand uhow could i speak with a human agent
+1040	gap_nhan_vien	customer_service	I'd like to talk to client service i need help
+1041	khuyen_mai	sales_period	wanna know more about the next sales acn ufind some information
+1042	gap_nhan_vien	human_agent	i got to speak with a operator
+1043	thanh_toan	payment_issue	the payment did not go through, how can I report payment problems?
+1044	huy_doi_don	cancel_order	id like to cancel an order how can i do it
+1045	tra_cuu_don	order_history	need to look for something i bought could uhelp me checking my order history
+1046	tim_san_pham	availability	I have to see the availability of an item , help me
+1047	phi_ship	shipping_costs	I would like to check the mailing cost,could you help me?
+1048	tim_san_pham	product_information	will ya give me information aboutproducts
+1049	huy_doi_don	cancel_order	i got to cancel an online order i need assistance
+1050	doi_tra	return_product_online	I'd like to return items noline, how to do it?
+1051	doi_tra	return_product	I'd likie to return an order, will you help me?
+1052	khieu_nai	damaged_delivery	one of the items I ordered was crushed in shipping , I'd like to report it
+1053	phi_ship	shipping_costs	could uhelp me to check the delivery cost
+1054	doi_tra	refund_policy	wanna see ur refund policy where do i do it
+1055	tim_san_pham	availability_online	wanna see the availability of items online how do i do it
+1056	khieu_nai	product_issue	i got to report errors in a product i purchased i need assistance
+1057	khieu_nai	damaged_delivery	one of the products I purchased was crushed inshipping, how do I report it?
+1058	tim_san_pham	availability_online	can ya help me seeing the availability of a product online
+1059	khuyen_mai	sales_period	I need information about the springsales, where could I get it?
+1060	tra_cuu_don	track_delivery	need to check where my delivery is how do i do it
+1061	huy_doi_don	change_order	help me changing my order before you send it
+1062	tra_cuu_don	order_history	I want my order history, can you help me to check it?
+1063	khieu_nai	missing_item	a product is not included i need assistance reporeting it
+1064	khuyen_mai	sales_period	I'm looking for information about the spring sales how could i find it
+1065	phi_ship	shipping_costs	I'd like to know about the cost of mailing, where can I find more information?
+1066	tra_cuu_don	track_order	i have to tack my replacement product where to do it
+1067	doi_tra	request_refund	I need a refund, cvan you help me requesting it?
+1068	doi_tra	refund_policy	i needinformation about ur refund policy how can i find it
+1069	khuyen_mai	sales_period	id like to know more about the next sales will ya give me solme information
+1070	thanh_toan	payment_issue	my credit card weas declined i need help to report payment problems
+1071	phi_ship	shipping_costs	id like to see the delivery cost can i get some help
+1072	tra_cuu_don	track_delivery	I want to find my package, where can I do it?
+1073	thanh_toan	pay	wanna pay help me
+1074	tra_cuu_don	track_delivery	where to find my package?
+1075	khieu_nai	delivery_issue	id like to report delivery issues will uhel me
+1076	thanh_toan	payment_methods	I need assistance to pay with an card
+1077	thanh_toan	payment_issue	my card didnt work coluld uhelp me to report payment problems
+1078	khuyen_mai	sales_period	I am trying to find information about the spring sales
+1079	khuyen_mai	sales_period	where could i get information about the winter sales
+1080	doi_tra	request_refund	i want a refundd help me request it
+1081	khuyen_mai	sales_period	I want to know more about the winter sales,could you give me some information?
+1082	thanh_toan	payment_methods	I would like to pay byt debit card
+1083	gap_nhan_vien	customer_service	I got to contact client service, where to do it?
+1084	khuyen_mai	sales_period	I'm looking forinformation about the next sales where could i get it
+1085	phi_ship	delivery_time	I got to check the delivery date of my order, were to do it?
+1086	gap_nhan_vien	customer_service	i got to talk to customer service i need assistance
+1087	huy_doi_don	cancel_order	I have to cancel a product , help me
+1088	doi_tra	request_refund	I'm looking for a refund, where could I find ity?
+1089	doi_tra	return_product	where to retunr an order?
+1090	khuyen_mai	sales_period	I am looking for information about the spring sales, help me
+1091	tra_cuu_don	order_history	I have to check the order history, help me
+1092	khieu_nai	product_issue	a product I purchased does not work properly, could I report a product problem ?
+1093	doi_tra	request_refund	i want a refund where do i request it
+1094	khieu_nai	product_issue	how could i report an issue in a product i ordered
+1095	tim_san_pham	product_information	I would like to know about an product, where do I get more information?
+1096	doi_tra	exchange_product	i have to exchange the items i purchaesd how can i do it
+1097	tra_cuu_don	order_history	I have to see the purcahse history, I need assistance
+1098	tim_san_pham	product_information	i want information about a product how can i find it
+1099	khieu_nai	damaged_delivery	an delivered item is broken, can you help me report it?
+1100	huy_doi_don	cancel_order	ned to cancel a product how can i do it
+1101	khieu_nai	delivery_issue	I haven't received myh delivery, how can I report delivery issues?
+1102	huy_doi_don	cancel_order	can I cancel an order if it has already been shipped?
+1103	huy_doi_don	cancel_order	I'd like to cancel an online order where could i do it
+1104	huy_doi_don	cancel_order	I lpaced an online order, could you cancel it?
+1105	tra_cuu_don	order_history	need to see the purchase history will ya help me
+1106	gap_nhan_vien	human_agent	I do not understand you , I want to talk to somebody
+1107	phi_ship	shipping_costs	I would like to know more about the costs of deoivery, could you give me some information?
+1108	khieu_nai	damaged_delivery	some sent products are damaged isit possible to report them
+1109	khuyen_mai	sales_period	I want to know moreabout the spring sales
+1110	tim_san_pham	availability_online	I have to confirm the availability of an item online, where could I do it?
+1111	khieu_nai	delivery_issue	my shipment was sent to the wrong adress can i report delivery issues
+1112	doi_tra	return_product	where to send back an order
+1113	huy_doi_don	cancel_order	wanna cancel an item where acn i do it
+1114	khieu_nai	product_issue	a product I received doesn't work, I need help to reoprt a product error
+1115	khieu_nai	missing_item	one of the items from my order is missing can ureport it
+1116	gap_nhan_vien	human_agent	I'd like to speak with an agent, how can I do it ?
+1117	doi_tra	refund_policy	I'd like to know about ur money back guarantee give me someinformation
+1118	khieu_nai	product_issue	a product I received does not work correctly , I need help reporting a product problem
+1119	thanh_toan	payment_methods	find information about your paymentoptions
+1120	gap_nhan_vien	human_agent	i dont understand ucould uhelp me speaking with someone
+1121	khieu_nai	delivery_issue	my package has been lost where do i report delivery issues
+1122	phi_ship	delivery_time	i got to check the delivery time of my purchase how could i do it
+1123	huy_doi_don	change_order	I want assistance to change my online order ebfore you send it
+1124	khuyen_mai	sales_period	I'd lke information about the clearance sales, where could I find it?
+1125	khieu_nai	delivery_issue	my package has been lost could uhelp me to report delivery problems
+1126	gap_nhan_vien	customer_service	I got to call customer service, where can I do it?
+1127	khuyen_mai	sales_period	I want to kmnow more about the winter sales, will you find some information?
+1128	doi_tra	return_policy	I have to see your return policy, how could I do it?
+1129	tim_san_pham	availability	I need help tocheck the availability of an item
+1130	khuyen_mai	sales_period	I would like to know more about the winter sales, could you find some infomation?
+1131	doi_tra	return_product_online	I got to return products omline, I need assistance
+1132	tim_san_pham	availability_online	i have to see the availability of an item online where could i do it
+1133	thanh_toan	payment_issue	my transaction was declined can uhelp me report payment problems
+1134	huy_doi_don	change_order	i purchased a product but i chose a wrong size i need to change my order
+1135	tra_cuu_don	order_history	I'd like to review my order history how can i do it
+1136	phi_ship	shipping_costs	id like to see the delivery costs help me
+1137	doi_tra	return_product_online	where can i return orders onlinee
+1138	huy_doi_don	cancel_order	I need to cancel an order, will you help me?
+1139	huy_doi_don	cancel_order	I purchased an item but I do not want it, I would like to cancel the order
+1140	khuyen_mai	sales_period	i want information about the winter sales where could i get it
+1141	gap_nhan_vien	customer_service	i have to speak wiht customer service can i get some help
+1142	khuyen_mai	sales_period	can ya tell me more about the winter sales
+1143	khieu_nai	delivery_issue	I did not receive my package, I want assistance reporting delivery problems
+1144	khieu_nai	missing_item	i didnt receive all the products i purchased can i report a missing produvt
+1145	gap_nhan_vien	customer_service	can i send an email to customer support
+1146	khuyen_mai	sales_period	I want information about the clearance sales, were could I get it?
+1147	tra_cuu_don	track_delivery	I'd like tgo find my shipment, where can I do it?
+1148	gap_nhan_vien	human_agent	I would like to speak with an operator, how to do it?
+1149	doi_tra	return_policy	how do i return an item in shop
+1150	tim_san_pham	availability	I want to see item availability, where can I do it?
+1151	tra_cuu_don	track_delivery	i have to find my shipment how can i do it
+1152	khuyen_mai	sales_period	im looking for information about the winter sles how could i find it
+1153	gap_nhan_vien	customer_service	I need to call customer support, how can I do it?
+1154	gap_nhan_vien	human_agent	i have to talk to someone how to do it
+1155	huy_doi_don	cancel_order	how couuld i cancel an online order
+1156	tim_san_pham	availability	i got to check the availability of an item
+1157	doi_tra	refund_status	idx like to check the status of my reimbursement where to do it
+1158	gap_nhan_vien	human_agent	I'd like to talk to someone wheredo i do it
+1159	gap_nhan_vien	customer_service	I'd like to send an email to customer service how do i do it
+1160	tra_cuu_don	order_history	need to look for something i purchased i wanna check my order history
+1161	huy_doi_don	change_order	I purchased an item but I chose a wrong size, how to change my online order?
+1162	tim_san_pham	availability	I need help checking the availability of an item
+1163	khieu_nai	product_issue	wanna report an issue in a product i ordered where do i doit
+1164	huy_doi_don	change_order	i want assistance to change my online order before ya send it
+1165	tra_cuu_don	order_history	i want my purchase history could i check it
+1166	thanh_toan	pay	i got to check out will ya help me
+1167	phi_ship	shipping_costs	I have to check the cost of delivery, how do I do it?
+1168	tra_cuu_don	track_order	I want to check where my order is, how can I do it?
+1169	doi_tra	return_product_online	I'd like to returm a product online, can you help me?
+1170	thanh_toan	payment_methods	could you help me to check your payment methods?
+1171	doi_tra	refund_status	how do i track my reimbursement
+1172	tra_cuu_don	track_order	wanna know more about the status of my exchange can ya find some information
+1173	khuyen_mai	sales_period	I would like to know more about the spring sales, can you give me some information?
+1174	tra_cuu_don	track_delivery	how to see where my delivery is?
+1175	huy_doi_don	change_order	i purchasef a product but i chose a wrong size i wanna modify my order
+1176	phi_ship	shipping_costs	I need to see the cost of mailing, can you hepl me?
+1177	khuyen_mai	sales_period	I'd like information about the spring sales how could i find it
+1178	khuyen_mai	sales_period	i want information about the winter sales how can i get it
+1179	huy_doi_don	change_order	I purchased an item but I chose a wrong model, how do I update my online order ?
+1180	huy_doi_don	change_order	i bought a item but i chose a wrong color could i change my order
+1181	thanh_toan	payment_issue	I had an problem checking out with credit card, could you help me notifying of it?
+1182	tra_cuu_don	track_order	I need to check the status of my replacement, how to do it ?
+1183	phi_ship	shipping_costs	I have to see the costs of shipping, colud you help me?
+1184	doi_tra	exchange_product	I got to exchange a product I bought, could you help me?
+1185	thanh_toan	payment_methods	I'd like information about ur payment options
+1186	phi_ship	delivery_time	wanna see the delivery time of my order i need assistance
+1187	phi_ship	delivery_time	i have to check the delivery date wil ya help me
+1188	tim_san_pham	availability_online	need to see the availability of products online how can i do it
+1189	tra_cuu_don	order_history	where can i check the order history
+1190	phi_ship	delivery_time	where could I find information about the delivery dateof my purchase?
+1191	tim_san_pham	product_information	id like indormation about a product where could i get it
+1192	huy_doi_don	change_order	I purchased a product but I chose a wrong model , I want to change my online order
+1193	thanh_toan	payment_methods	I'd like to pay by credit card where do i do iy
+1194	doi_tra	exchange_product	id likee to exchange what i bought i need help
+1195	tra_cuu_don	order_history	I need to look for something I purchased, can you show me my order history?
+1196	tra_cuu_don	track_order	I requested a replacement item but I have not received it, I need help tracking the status of my replacement item
+1197	phi_ship	delivery_time	wanna know about the delivery date of my purchase how could i get moreinformation
+1198	huy_doi_don	cancel_order	I'd like to cancel a product how can i do it
+1199	khuyen_mai	sales_period	when do the Boxing Day sales end ?
+1200	huy_doi_don	change_order	i bought an item but i chose an wrong size id like to update my order
+1201	phi_ship	delivery_time	id like information about the delivery date of my order where could i find it
+1202	thanh_toan	payment_issue	my card didn't work, could I nogify of payment issues?
+1203	khieu_nai	missing_item	I didn't receive all the products I purchased, how to report a missing product?
+1204	tra_cuu_don	order_history	I'd like to see the purchase history
+1205	doi_tra	refund_status	wanna know more about the status of my reimbursement could ufind some niformation
+1206	tim_san_pham	availability_online	I got to confirm the availability of items online , can you help me?
+1207	khieu_nai	damaged_delivery	I would like to report items, can you help me?
+1208	huy_doi_don	cancel_order	i placed an oredr will uhelp me cancelling it
+1209	doi_tra	refund_status	I have to check the status of my refund, were could I do it?
+1210	thanh_toan	payment_methods	i got to see ur payment options how do i do it
+1211	gap_nhan_vien	human_agent	I do not understand you, could you help me talking to an agent?
+1212	gap_nhan_vien	human_agent	I'd like to speak with a human, help me
+1213	phi_ship	delivery_time	id like to know about hte delivery time could ya find some information
+1214	khieu_nai	damaged_delivery	some items i received was damaged will uhelp me reporting them
+1215	tra_cuu_don	track_delivery	I'd like to see where my edlivery is, where can I do it?
+1216	thanh_toan	payment_issue	I can't make transfers, I wantto notify of payment problems
+1217	khieu_nai	missing_item	i didnt receive everything i bought is it possible to report missing products
+1218	gap_nhan_vien	customer_service	I'd like to takl to client service where to do it
+1219	huy_doi_don	cancel_order	wannaa cancel a product can i get some help
+1220	khieu_nai	product_issue	my product does not work properly, would it be possible to report a product error?
+1221	phi_ship	shipping_costs	id like to see the costs of shipping where can i do it
+1222	khuyen_mai	sales_period	I'd like information about the winter sales
+1223	khieu_nai	product_issue	i have to repolrt errors with a product i bought can i get some help
+1224	tim_san_pham	availability_online	I need to confirm the availability of rpoducts online, where to do it?
+1225	khieu_nai	damaged_delivery	a shipped item is broken, will you help me report it?
+1226	gap_nhan_vien	human_agent	i got tl talk to a human agent help me
+1227	khieu_nai	wrong_item	some igems in my delivery are incorrect will uhelp me to report them
+1228	huy_doi_don	change_order	I would like to update my online order before you send it, where can I do it ?
+1229	tim_san_pham	availability_online	I would like to confirm the availability of an item online , where can I do it?
+1230	thanh_toan	payment_methods	I'd like to pay by card, where can I do it?
+1231	huy_doi_don	cancel_order	wuld it be possible to cancel an item
+1232	huy_doi_don	change_order	I need to change my online order before you send it , how to do it?
+1233	gap_nhan_vien	customer_service	I want to call customer service, how could I do it?
+1234	doi_tra	return_product	i have to return an order could i get some help
+1235	tra_cuu_don	track_delivery	i need help to track my package
+1236	tra_cuu_don	track_delivery	need to find my shiopment
+1237	huy_doi_don	change_order	Ipurchased an item but I chose a wrong color, I need to update my order
+1238	huy_doi_don	change_order	i bought an item but i chose a wrong color could i modify my order
+1239	khieu_nai	missing_item	my shipment isnt complete i want assistance reportnig an incomplete shipment
+1240	khuyen_mai	sales_period	im looking for information about the sales where can i get it
+1241	gap_nhan_vien	human_agent	wanna talk to a person wherw to do it
+1242	tra_cuu_don	order_history	can ya help me check the order history
+1243	thanh_toan	payment_methods	Ihave to pay with a credit card
+1244	doi_tra	exchange_product	I need to exchange some products I bought, how do I do it?
+1245	tim_san_pham	availability_online	wanna see the availability of an item online i need help
+1246	tra_cuu_don	track_delivery	I'd lie to track my shipment can uhelp me
+1247	gap_nhan_vien	human_agent	I want to talk to a human, I need assistance
+1248	thanh_toan	payment_methods	I have to pay with a credit card, where to do it?
+1249	huy_doi_don	cancel_order	I placed an order, could you cancel itt?
+1250	khieu_nai	damaged_delivery	need to report a crushed product can i get sme help
+1251	khieu_nai	wrong_item	i received a product in the wrong color can uhelp me reporting it
+1252	tim_san_pham	product_information	I would like informztion about a product, how could I find it?
+1253	thanh_toan	pay	need to make a transfer can i get some help
+1254	khieu_nai	damaged_delivery	some shipped items are broken, I would like to report them
+1255	gap_nhan_vien	human_agent	i have to talk to an agent i need assistance
+1256	huy_doi_don	change_order	I purchased a product but I chose a wrong size, how can I update my online order?
+1257	tim_san_pham	availability	I have to see the availaiblity of an item
+1258	thanh_toan	pay	i have to make transfers can i get some help
+1259	tra_cuu_don	track_order	i requested an replacement item but i have not received it how could i track the status of my replacement item
+1260	khieu_nai	wrong_item	i received an item in the wrong model can i report it
+1261	khuyen_mai	sales_period	I wannt to know more about the sales
+1262	khuyen_mai	sales_period	I'm looking for information about the next sales how could i get it
+1263	tim_san_pham	availability_online	wanna check the availability of items online will ya help me
+1264	khieu_nai	missing_item	my order is not complete could i report a missing product
+1265	thanh_toan	payment_methods	could uhelp me seeing ur payment methods
+1266	huy_doi_don	change_order	help me update my online order before usend it
+1267	huy_doi_don	cancel_order	need to cancel an online order how to do it
+1268	gap_nhan_vien	human_agent	I do not understand you, I would like to speak with a human agent
+1269	huy_doi_don	change_order	I have to change my order before you send it, can you help me?
+1270	doi_tra	refund_policy	id like to see ur money bak guarantee can i get some help
+1271	khuyen_mai	sales_period	iud like to know more about the winter sales can ya find some information
+1272	gap_nhan_vien	customer_service	id like to speak with customer support where could i do it
+1273	thanh_toan	pay	need to pay where to do it
+1274	phi_ship	shipping_costs	I'd like to know more about the shipping cost, give me some information
+1275	thanh_toan	payment_issue	id like to solve a paymnet issue i need assistance
+1276	gap_nhan_vien	customer_service	what is the customer support email address?
+1277	tim_san_pham	availability	is this product stiol available
+1278	doi_tra	refund_status	I'd like to know about the status of my reimbursement, can you find some information?
+1279	tim_san_pham	availability_online	whee can I check the availability of products online?
+1280	huy_doi_don	change_order	i bought a product but i chose a wrong color I'd like to change my noline order
+1281	phi_ship	delivery_time	I'd like to know about the delivery time of my order where could i find more information
+1282	phi_ship	shipping_costs	I have to see the shipping cost, how can I do it?
+1283	khieu_nai	product_issue	I would like to report an issue with a product I received, can you help me?
+1284	doi_tra	exchange_product	I'd like to exchange some items i purchased how to do it
+1285	khuyen_mai	sales_period	i need information abuot the winter sales how could i get it
+1286	huy_doi_don	cancel_order	i bought a item but i do not want it how could i cancel the order
+1287	huy_doi_don	change_order	I would like to modify my onlime order before you send it, how to do it?
+1288	doi_tra	refund_status	I aqm looking for information about the status of my refund
+1289	tim_san_pham	product_information	I'm trying to find information about a product
+1290	tra_cuu_don	track_delivery	I'd like to see where my package is how could i do it
+1291	gap_nhan_vien	human_agent	I do not understand you, could I speak witrh a human agent?
+1292	doi_tra	return_product	need to send a product back will ya helpme
+1293	tra_cuu_don	track_delivery	wanna track my delivery were do i do it
+1294	khuyen_mai	sales_period	i need information about the next sales were can i get it
+1295	huy_doi_don	cancel_order	wanna cancel a product i need assistance
+1296	khuyen_mai	sales_period	I'd like to know moreabout the sales find some information
+1297	huy_doi_don	change_order	id like to modify my omline order before ya send it where do i do it
+1298	thanh_toan	pay	how couyld I pay?
+1299	khuyen_mai	sales_period	I'd like to know moee about the winter sales will ya find some information
+1300	phi_ship	delivery_time	I'd like to know more about the delivery date of my order could ugive me some information
+1301	phi_ship	delivery_time	id like to know about the delivery time how could i get more information
+1302	doi_tra	request_refund	i need assistance to request a refund
+1303	khuyen_mai	sales_period	when will be the cleaarnce sales
+1304	thanh_toan	payment_methods	how could I pay by card?
+1305	thanh_toan	payment_issue	i cant make a transfer i want assistance reporting a payment issue
+1306	gap_nhan_vien	customer_service	need to talk to customer service how do i do it
+1307	khuyen_mai	sales_period	I am looking for infomation about the winter sales, help me
+1308	tra_cuu_don	order_history	need to look for something i bought how to see my order histroy
+1309	tim_san_pham	product_information	I'd like information about products, howcan I find it?
+1310	tra_cuu_don	track_order	i requested an exchange but i have not received it would it be possible to track the status of my replacement
+1311	thanh_toan	payment_issue	where can i solve a payment problem
+1312	khieu_nai	missing_item	my package is not complete i need help to report missing proucts
+1313	tra_cuu_don	track_order	where can I check where my order is?
+1314	doi_tra	return_policy	im looiking for information about ur return policy can uhelp me
+1315	doi_tra	return_policy	i gotto check ur return process could i get some help
+1316	tim_san_pham	product_information	I'd like to know about products where can i get more information
+1317	doi_tra	refund_status	id likew to track my refund where could i do it
+1318	tim_san_pham	product_information	I want to know about products, where do I find more information ?
+1319	khieu_nai	wrong_item	the items I ordered are wrong, can you report them?
+1320	thanh_toan	payment_methods	I need to check your payment options, could I get some help ?
+1321	huy_doi_don	cancel_order	I need to cancel an online order, how to do it?
+1322	gap_nhan_vien	customer_service	I'd like to talk to client service, help me
+1323	khieu_nai	wrong_item	an item in my deilvery is incorrect how could i report it
+1324	phi_ship	delivery_time	wanna check the delivery date i need help
+1325	doi_tra	return_policy	I'd like to se ur return policy how do i do it
+1326	gap_nhan_vien	human_agent	i have to speak with a agent could ya help me
+1327	thanh_toan	pay	i have to make a transfer whereto do it
+1328	khieu_nai	product_issue	help me to report an issue in an product i ordered
+1329	khuyen_mai	sales_period	I am looking for information baout the clearance sales
+1330	doi_tra	return_policy	is it possible to return a product withot a receipt?
+1331	khuyen_mai	sales_period	i want information about the sales where could i find it
+1332	doi_tra	refund_policy	I would like to know about your money back guarantee, were could I get more information?
+1333	gap_nhan_vien	human_agent	I got to talk to an agent, could I get some help?
+1334	huy_doi_don	cancel_order	i purchased a item but i dont want it is it possible to cancel the order
+1335	phi_ship	shipping_costs	I want to see the cost of shipping, how could I do it?
+1336	tim_san_pham	availability_online	is it possible to confirm the availability of a product online
+1337	thanh_toan	payment_issue	the payment didn't go through, how could I notify of a payment problem?
+1338	gap_nhan_vien	human_agent	i do not understand ucould uhelp me talking to an operator
+1339	tra_cuu_don	track_order	I sent some products back but I have not received the replacement, where do I track the status of my exchange?
+1340	thanh_toan	pay	I'd like to pay, will you help me?
+1341	gap_nhan_vien	human_agent	i do not understand ya how to speak with an operator
+1342	thanh_toan	pay	I need to check out, could you help me?
+1343	khuyen_mai	sales_period	id like information about the sales where could i find it
+1344	gap_nhan_vien	human_agent	need to talk to a human where do i do it
+1345	thanh_toan	payment_methods	I would like to pay with a credit card, could you help me?
+1346	huy_doi_don	change_order	I would like to change my online order before you send it, where to do it?
+1347	tim_san_pham	product_information	wanna know about a product where could i find more information
+1348	gap_nhan_vien	customer_service	i got to send na email to client service will ya help me
+1349	thanh_toan	payment_methods	i have to pay by deit card where do i do it
+1350	khuyen_mai	sales_period	I'd like information about the spring sales where can i get it
