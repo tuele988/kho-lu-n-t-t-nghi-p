@@ -90,7 +90,7 @@ export default function OrdersPage({ refreshSignal = 0, newOrderIds, openOrderId
   const handleUpdate = async (e) => {
     e.preventDefault();
     setSaving(true);
-    const result = await updateOrder(currentOrder.id, { ...currentOrder, status });
+    const result = await updateOrder(currentOrder.id, { ...currentOrder, status, expectedStatus: currentOrder.status });
     setSaving(false);
     if (result.success) {
       setIsModalOpen(false);
@@ -104,7 +104,7 @@ export default function OrdersPage({ refreshSignal = 0, newOrderIds, openOrderId
   const handleQuickStatus = async (order, newStatus) => {
     if (newStatus === normalize(order.status)) return;
     setRowSaving(order.id);
-    const result = await updateOrder(order.id, { ...order, status: newStatus });
+    const result = await updateOrder(order.id, { ...order, status: newStatus, expectedStatus: order.status });
     setRowSaving(null);
     const label = ORDER_STATUS.find((s) => s.id === newStatus)?.name || newStatus;
     setToast(

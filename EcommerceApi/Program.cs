@@ -57,8 +57,21 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// Nạp mô hình phân loại ý định (lần đầu chưa có file model thì tự train từ Chatbot/Data/intents.tsv)
-app.Services.GetRequiredService<IntentClassifier>().EnsureModel();
+// Nạp mô hình phân loại ý định (lần đầu chưa có file model thì tự train từ Chatbot/Data/intents.tsv
+// + các câu chat thật admin đã gán nhãn ở trang "Huấn luyện chatbot")
+List<(string Text, string Label)> feedback = new();
+try
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    feedback = (await ChatHistoryStore.GetLabeledSamplesAsync(db)).Select(s => (s.Text, s.Label)).ToList();
+}
+catch (Exception ex)
+{
+    // DB chưa chạy migration / chưa kết nối được -> vẫn train từ intents.tsv như cũ
+    app.Logger.LogWarning(ex, "Chưa đọc được câu đã gán nhãn từ bảng ChatMessages, train chỉ từ intents.tsv");
+}
+app.Services.GetRequiredService<IntentClassifier>().EnsureModel(feedback);
 
 app.UseRouting();
 app.UseCors("FrontendPolicy");  
@@ -70,3 +83,6 @@ app.MapHub<ChatHub>("/chatHub");
 app.MapHub<AdminHub>("/adminHub"); // thông báo realtime cho admin (đơn hàng mới)
 
 app.Run();
+
+// Cho phép project test (EcommerceApi.Tests) dựng API thật bằng WebApplicationFactory<Program>
+public partial class Program { }

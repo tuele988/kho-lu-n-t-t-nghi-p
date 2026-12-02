@@ -1,8 +1,9 @@
 import { fetchUtils } from 'react-admin';
 import { stringify } from 'query-string';
 import { adminSession } from './session';
+import { API_BASE } from '../config';
 
-const apiUrl = 'https://localhost:44361/api/admin';
+const apiUrl = `${API_BASE}/api/admin`;
 
 const httpClient = (url, options = {}) => {
   if (!options.headers) {

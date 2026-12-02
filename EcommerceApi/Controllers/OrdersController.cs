@@ -171,6 +171,55 @@ namespace WebApi.Controllers
             return Ok(order);
         }
 
+        // GET: api/orders/my – khách xem lịch sử đơn hàng của chính mình (mới nhất trước)
+        [HttpGet("my")]
+        public async Task<IActionResult> GetMyOrders()
+        {
+            if (CurrentUserId is not Guid userId)
+                return Unauthorized(new { message = "Vui lòng đăng nhập" });
+            return Ok(await OrderView(_context.Orders.Where(o => o.UserId == userId)).ToListAsync());
+        }
+
+        // POST: api/orders/{id}/cancel – khách tự hủy đơn của mình khi đơn còn "Chờ xử lý".
+        // Đơn đã giao cho đơn vị vận chuyển (SHIPPING) trở đi thì phải liên hệ shop.
+        [HttpPost("{id:guid}/cancel")]
+        public async Task<IActionResult> CancelMyOrder(Guid id)
+        {
+            if (CurrentUserId is not Guid userId)
+                return Unauthorized(new { message = "Vui lòng đăng nhập" });
+
+            await using var tx = await _context.Database.BeginTransactionAsync();
+
+            // Khoá dòng đơn: khách bấm Hủy đúng lúc admin chuyển sang "Đang giao" thì một trong hai phải chờ,
+            // người sau đọc trạng thái mới -> không có chuyện vừa giao vừa trả hàng về kho
+            var order = await LockOrderAsync(id);
+            if (order == null || order.UserId != userId)
+                return NotFound(new { message = "Không tìm thấy đơn hàng" });
+
+            var status = OrderStatus.Normalize(order.Status);
+            if (status == OrderStatus.Cancelled)
+                return Conflict(new { message = "Đơn hàng đã được hủy trước đó" });
+            if (status != OrderStatus.Pending)
+                return Conflict(new { message = "Đơn hàng đã được giao cho đơn vị vận chuyển nên không tự hủy được nữa. Vui lòng liên hệ shop (chat ở góc màn hình)." });
+
+            await ReturnStockAsync(id);
+            order.Status = OrderStatus.Cancelled;
+            await _context.SaveChangesAsync();
+            await tx.CommitAsync();
+
+            try
+            {
+                await _adminHub.Clients.Group(AdminHub.Group).SendAsync("OrderCancelled", new OrderCancelledNotification(
+                    order.Id, order.Id.ToString()[..8].ToUpperInvariant(), order.ReceiverName, order.TotalAmount, DateTime.UtcNow));
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Không gửi được thông báo hủy đơn {OrderId}", order.Id);
+            }
+
+            return await GetOrder(id);
+        }
+
         // GET: api/orders (Admin: tất cả đơn hàng + chi tiết)
         [Authorize(Roles = AdminRoles)]
         [HttpGet]
@@ -198,6 +247,17 @@ namespace WebApi.Controllers
             // rồi mới đọc trạng thái -> hàng không bị cộng lại kho 2 lần
             var order = await LockOrderAsync(id);
             if (order == null) return NotFound(new { message = "Không tìm thấy đơn hàng" });
+
+            // Admin đang xem trạng thái cũ (vd khách vừa tự hủy đơn): không ghi đè, báo để tải lại
+            if (dto.ExpectedStatus != null && OrderStatus.Normalize(dto.ExpectedStatus) != OrderStatus.Normalize(order.Status))
+            {
+                await tx.RollbackAsync();
+                return Conflict(new
+                {
+                    message = $"Đơn vừa được cập nhật ở nơi khác (hiện là {OrderStatus.Normalize(order.Status) ?? order.Status}). Danh sách đã được tải lại, vui lòng kiểm tra.",
+                    currentStatus = OrderStatus.Normalize(order.Status) ?? order.Status,
+                });
+            }
 
             var wasCancelled = OrderStatus.Normalize(order.Status) == OrderStatus.Cancelled;
             var nowCancelled = status == OrderStatus.Cancelled;

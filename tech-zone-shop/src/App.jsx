@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useStoreData } from './data/products';
+import { useStoreData, normalizeText, CATEGORIES } from './data/products';
 import { IVORY, INK, SAND } from './theme';
 import GlobalStyle from './components/GlobalStyle';
 import Header from './components/Header';
@@ -12,6 +12,7 @@ import CheckoutPage from './components/CheckoutPage';
 import Footer from './components/Footer';
 import ProductDetail from './pages/ProductDetail';
 import Login from './pages/Login';
+import MyOrders from './pages/MyOrders';
 import UserChat from './chatui/UserChat';
 
 // Khoá của một dòng giỏ hàng: cùng sản phẩm nhưng khác size/màu là dòng khác nhau
@@ -34,7 +35,24 @@ export default function App() {
     reloadProducts,
   } = useStoreData();
 
-  const [view, setView] = useState('home'); // 'home', 'detail', 'login', 'cart', 'checkout'
+  const [view, setView] = useState('home'); // 'home', 'detail', 'login', 'cart', 'checkout', 'orders'
+  const [search, setSearch] = useState('');
+
+  // Tìm kiếm: theo tên + tên danh mục, không phân biệt dấu ("ao khoac" khớp "Áo Khoác").
+  // Đang tìm thì tìm trên toàn bộ sản phẩm, bỏ qua tab danh mục
+  const query = normalizeText(search);
+  const gridProducts = query
+    ? products.filter((p) => {
+        const category = CATEGORIES.find((c) => c.id === p.category)?.name;
+        return normalizeText(`${p.name} ${category ?? ''}`).includes(query);
+      })
+    : filteredProducts;
+  const gridLabel = query ? `Kết quả cho "${search.trim()}"` : currentCategoryLabel;
+
+  const handleSearch = (value) => {
+    setSearch(value);
+    if (view !== 'home') setView('home');
+  };
   const [selectedId, setSelectedId] = useState(null);
 
   // --- Đọc giỏ hàng từ localStorage khi khởi chạy ---
@@ -180,6 +198,9 @@ export default function App() {
           onLogoClick={goHome}
           onCartClick={() => setView('cart')}
           onLoginClick={() => setView('login')}
+          onOrdersClick={() => setView('orders')}
+          search={search}
+          onSearch={handleSearch}
         />
 
         {/* VIEW 1: TRANG CHỦ */}
@@ -197,8 +218,8 @@ export default function App() {
             <main id="products" className="max-w-7xl mx-auto px-6 py-12">
               <CategoryTabs selected={selectedCategory} onSelect={setSelectedCategory} />
               <ProductGrid
-                products={filteredProducts}
-                categoryLabel={currentCategoryLabel}
+                products={gridProducts}
+                categoryLabel={gridLabel}
                 onSelect={goToDetail}
                 onAddToCart={addToCart}
               />
@@ -245,6 +266,11 @@ export default function App() {
                   onCheckout={() => setView('checkout')}
                   onBack={goHome}
                 />
+              )}
+
+              {/* VIEW 6: ĐƠN HÀNG CỦA TÔI */}
+              {view === 'orders' && (
+                <MyOrders onBack={goHome} onLogin={() => setView('login')} onStockChanged={reloadProducts} />
               )}
 
               {/* VIEW 5: TRANG THANH TOÁN */}

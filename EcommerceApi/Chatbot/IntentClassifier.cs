@@ -48,13 +48,14 @@ namespace EcommerceApi.Chatbot
         }
 
         // Gọi lúc khởi động: đã có model mới hơn file dữ liệu thì nạp lại, ngược lại train mới
-        public void EnsureModel()
+        // (kèm các câu admin đã gán nhãn từ chat thật, nếu có)
+        public void EnsureModel(IReadOnlyCollection<(string Text, string Label)>? feedback = null)
         {
             var modelIsFresh = File.Exists(_modelPath)
                 && File.GetLastWriteTimeUtc(_modelPath) >= File.GetLastWriteTimeUtc(_dataPath);
             if (!modelIsFresh)
             {
-                Train();
+                Train(feedback: feedback);
                 return;
             }
 
@@ -83,14 +84,20 @@ namespace EcommerceApi.Chatbot
             }
         }
 
+        // Các ý định mô hình biết (nhãn trong intents.tsv) – admin chỉ được gán nhãn trong danh sách này
+        public IReadOnlyList<string> KnownIntents() =>
+            LoadRows(_dataPath, normalize: false).Select(s => s.Label).Distinct().OrderBy(l => l).ToList();
+
         // Đánh giá (k-fold cross validation + tập kiểm tra độc lập), rồi train lại trên toàn bộ dữ liệu và lưu model.
         // Mỗi lần train dùng MLContext mới cùng seed -> luôn ra cùng một model, không phụ thuộc lần chạy trước.
-        public TrainingReport Train(int folds = 5)
+        // feedback: câu khách hỏi thật do admin gán nhãn (trang "Huấn luyện chatbot"), được train cùng intents.tsv.
+        public TrainingReport Train(int folds = 5, IReadOnlyCollection<(string Text, string Label)>? feedback = null)
         {
             lock (_trainLock)
             {
                 var ml = new MLContext(seed: Seed);
-                var samples = LoadSamples(_dataPath, normalize: true);
+                var samples = MergeFeedback(LoadRows(_dataPath, normalize: true), feedback);
+                ApplyClassWeights(samples);
                 var data = ml.Data.LoadFromEnumerable(samples);
                 var pipeline = BuildPipeline(ml, Sdca(ml), FeatureSet.Full);
 
@@ -112,7 +119,8 @@ namespace EcommerceApi.Chatbot
                     CrossValidation: IntentMetrics.Compute(outOfFold),
                     IndependentTest: EvaluateIndependent(ml, model, normalize: true),
                     ConfusionMatrix: IntentMetrics.FormatConfusionMatrix(outOfFold),
-                    TrainedAt: DateTime.UtcNow);
+                    TrainedAt: DateTime.UtcNow,
+                    FeedbackSamples: feedback?.Count ?? 0);
                 File.WriteAllText(_reportPath, JsonSerializer.Serialize(report, JsonOptions));
                 LastReport = report;
 
@@ -263,10 +271,40 @@ namespace EcommerceApi.Chatbot
             return IntentMetrics.Compute(rows);
         }
 
-        // File TSV: cột 1 là câu hỏi, cột 2 là nhãn (các cột sau chỉ để ghi nguồn); dòng đầu là tiêu đề
+        // File TSV + trọng số lớp (dùng cho benchmark / tập kiểm tra)
         private static List<IntentData> LoadSamples(string path, bool normalize)
         {
-            var samples = File.ReadLines(path, Encoding.UTF8)
+            var samples = LoadRows(path, normalize);
+            ApplyClassWeights(samples);
+            return samples;
+        }
+
+        // Gộp câu admin gán nhãn vào dữ liệu train. Câu trùng (sau chuẩn hoá) với một câu có sẵn thì
+        // nhãn của admin thắng – đó chính là trường hợp bot đã hiểu sai cần sửa
+        private static List<IntentData> MergeFeedback(List<IntentData> baseRows, IReadOnlyCollection<(string Text, string Label)>? feedback)
+        {
+            if (feedback == null || feedback.Count == 0) return baseRows;
+            var extra = feedback
+                .Select(f => new IntentData { Text = TextNormalizer.Normalize(f.Text), Label = f.Label.Trim() })
+                .Where(f => f.Text.Length > 0 && f.Label.Length > 0)
+                .GroupBy(f => f.Text).Select(g => g.Last()) // cùng một câu gán nhiều lần -> lấy lần gần nhất
+                .ToList();
+            var overridden = extra.Select(e => e.Text).ToHashSet();
+            return baseRows.Where(r => !overridden.Contains(r.Text)).Concat(extra).ToList();
+        }
+
+        // Trọng số = số câu của ý định nhiều nhất / số câu của ý định này
+        private static void ApplyClassWeights(List<IntentData> samples)
+        {
+            var counts = samples.GroupBy(s => s.Label).ToDictionary(g => g.Key, g => g.Count());
+            var max = counts.Values.Max();
+            foreach (var s in samples) s.Weight = (float)max / counts[s.Label];
+        }
+
+        // File TSV: cột 1 là câu hỏi, cột 2 là nhãn (các cột sau chỉ để ghi nguồn); dòng đầu là tiêu đề
+        private static List<IntentData> LoadRows(string path, bool normalize)
+        {
+            return File.ReadLines(path, Encoding.UTF8)
                 .Skip(1)
                 .Select(line => line.Split('\t'))
                 .Where(cols => cols.Length >= 2 && !string.IsNullOrWhiteSpace(cols[0]) && !string.IsNullOrWhiteSpace(cols[1]))
@@ -276,12 +314,6 @@ namespace EcommerceApi.Chatbot
                     Label = cols[1].Trim(),
                 })
                 .ToList();
-
-            // Trọng số = số câu của ý định nhiều nhất / số câu của ý định này
-            var counts = samples.GroupBy(s => s.Label).ToDictionary(g => g.Key, g => g.Count());
-            var max = counts.Values.Max();
-            foreach (var s in samples) s.Weight = (float)max / counts[s.Label];
-            return samples;
         }
 
         private void SetModel(ITransformer model)

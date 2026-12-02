@@ -12,6 +12,7 @@ namespace WebApi.Data
         public DbSet<Order> Orders => Set<Order>();
         public DbSet<OrderItem> OrderItems => Set<OrderItem>();
         public DbSet<Comment> Comments => Set<Comment>();
+        public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
 
         // Ràng buộc CHECK là chốt chặn cuối ở tầng DB: dữ liệu sai bị từ chối kể cả khi code / API có lỗi.
         // Controller vẫn kiểm tra trước để trả lỗi 400 dễ hiểu thay vì lỗi DB.
@@ -66,6 +67,13 @@ namespace WebApi.Data
                     t.HasCheckConstraint("CK_OrderItems_Quantity_Positive", "\"Quantity\" > 0");
                     t.HasCheckConstraint("CK_OrderItems_Price_NonNegative", "\"Price\" >= 0");
                 });
+            });
+
+            modelBuilder.Entity<ChatMessage>(e =>
+            {
+                e.HasIndex(m => new { m.ConversationId, m.SentAt }); // lịch sử của một khách
+                e.HasIndex(m => m.SentAt);                            // admin xem toàn bộ theo thời gian
+                e.ToTable(t => t.HasCheckConstraint("CK_ChatMessages_Confidence", "\"Confidence\" IS NULL OR (\"Confidence\" >= 0 AND \"Confidence\" <= 1)"));
             });
 
             modelBuilder.Entity<Comment>(e =>

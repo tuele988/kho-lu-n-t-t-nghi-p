@@ -457,10 +457,43 @@ python build_intents.py <thư_mục_dịch> cau_tu_viet.tsv ../intents.tsv
 - **Thêm câu đúng văn phong khách Việt** vào `tools/cau_tu_viet.tsv`, nhất là cho `chao_hoi`, `hoi_gia`, `cam_on`
   (F1 thấp nhất, mục 4.2) và `huy_doi_don` (đổi địa chỉ / sửa đơn hay bị nhầm). Xem mục 4.5: thêm câu tự viết cho các
   ý định Bitext nâng tập độc lập từ 64,3 % lên 96,4 %.
-- **Dùng tin nhắn thật**: lưu lịch sử chat, những câu bot đoán sai (admin thấy ý định + % dưới mỗi tin của bot) được
-  gán lại nhãn đúng rồi thêm vào `intents.tsv`.
+- **Dùng tin nhắn thật**: đã làm, xem mục 8. Admin gán lại nhãn đúng cho câu bot đoán sai ngay trên trang quản trị,
+  rồi bấm "Huấn luyện lại".
 - **Bổ sung teencode** vào từ điển `Teencode` trong `TextNormalizer.cs` khi gặp cách viết tắt mới.
 - **Tinh chỉnh thuật toán**: mục 4.3 đã so sánh 4 thuật toán với tham số mặc định; có thể thử giảm hệ số điều chuẩn
   của L-BFGS, hoặc thử `TextClassification` (mô hình transformer NAS-BERT của ML.NET, cần thêm gói TorchSharp).
 - **Điều chỉnh ngưỡng** `Chatbot:ConfidenceThreshold`: tăng lên thì bot ít trả lời sai hơn nhưng chuyển cho nhân viên
   nhiều hơn; giảm xuống thì ngược lại.
+
+## 8. Học từ chat thật (vòng phản hồi của admin)
+
+Mô hình ban đầu chỉ học từ `intents.tsv` (dữ liệu Bitext dịch + câu tự viết). Khách thật lại hay viết tắt, không dấu,
+hỏi theo kiểu không có trong dữ liệu. Vòng phản hồi dưới đây giúp mô hình **học thêm từ chính câu hỏi của khách**:
+
+```
+Khách chat ──► ChatHub lưu tin vào bảng ChatMessages + ý định bot đoán + độ tin cậy
+                      │
+Admin mở "Huấn luyện chatbot" ──► lọc câu "cần xem": bot chuyển cho nhân viên hoặc độ tin cậy < 70 %
+                      │
+Admin chọn ý định đúng (LabeledIntent) ──► bấm "Huấn luyện lại"
+                      │
+IntentClassifier.Train(feedback): intents.tsv + câu đã gán nhãn ──► 5-fold CV ──► lưu model, thay model đang chạy
+```
+
+| Thành phần | Vị trí |
+|---|---|
+| Bảng `ChatMessages` (lịch sử chat, dự đoán của bot, nhãn admin) | `Models/model.cs`, migration `AddChatMessages` |
+| Lưu / đọc lịch sử (thay cho bản chỉ lưu trong RAM) | `SignalR/ChatHistoryStore.cs` |
+| Ghi ý định bot đoán vào câu của khách | `ChatHub.SendBotReply` |
+| API danh sách câu, gán nhãn, train lại | `GET /api/chatbot/training/messages`, `PUT .../{id}/label`, `POST /api/chatbot/train` |
+| Gộp câu gán nhãn vào dữ liệu train | `IntentClassifier.MergeFeedback`: câu trùng (sau chuẩn hoá) với một câu trong `intents.tsv` thì **nhãn của admin thắng** |
+| Trang quản trị | `tech-zone-shop/src/admin/chatbot/TrainingPage.jsx` (menu **Huấn luyện chatbot**) |
+
+- Khởi động backend cũng nạp các câu đã gán nhãn, nên lần train tự động (khi `intents.tsv` đổi) không làm mất phần đã học.
+- Báo cáo train có thêm `feedbackSamples` (số câu chat thật đã dùng). Trang quản trị hiện chỉ số **trước / sau** lần train
+  (độ chính xác CV, Macro-F1, tập kiểm tra độc lập), để kiểm tra mô hình có tốt lên thật không.
+- Tập kiểm tra độc lập `eval_thuc_te.tsv` **không** bao giờ được dùng để train, nên so sánh trước / sau vẫn công bằng.
+
+**Kết quả kiểm thử** (`EcommerceApi.Tests`, nhóm 7): khách gõ *"ship ra dao pq thi tinh bn tien vay shop"*,
+bot đoán **Hỏi giá** (tin cậy 0,50, nên đưa vào danh sách cần xem). Admin gán nhãn **Phí ship** và train lại (1 497 → 1 498 câu,
+độ chính xác CV giữ 96,4 %). Sau đó mô hình phân loại đúng câu này là **Phí ship** với độ tin cậy 0,84.

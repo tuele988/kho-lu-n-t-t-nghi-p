@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { adminSession, userSession } from './session';
+import { API_BASE } from '../config';
 
-const API_URL = 'https://localhost:44361/api/orders';
+const API_URL = `${API_BASE}/api/orders`;
 
 // Khách đặt hàng bằng token khách; trang quản lý đơn (admin) dùng token admin
 const userHeaders = () => ({ 'Content-Type': 'application/json', ...userSession.authHeader() });
@@ -55,6 +56,49 @@ export const placeOrder = async (orderData) => {
   }
 };
 
+// ===== Khách hàng: đơn hàng của tôi =====
+
+// Danh sách đơn của khách đang đăng nhập (mới nhất trước); reload() để tải lại sau khi hủy đơn
+export const useMyOrders = () => {
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const reload = useCallback(async () => {
+    if (!userSession.token()) {
+      setOrders([]);
+      setLoading(false);
+      setError('Vui lòng đăng nhập để xem đơn hàng của bạn.');
+      return;
+    }
+    try {
+      const res = await fetch(`${API_URL}/my`, { headers: userHeaders() });
+      if (res.status === 401) throw new Error('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.');
+      if (!res.ok) throw new Error(await parseError(res, 'Không tải được danh sách đơn hàng'));
+      setOrders(await res.json());
+      setError(null);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { reload(); }, [reload]);
+  return { orders, loading, error, reload };
+};
+
+// Khách tự hủy đơn đang "Chờ xử lý" (server trả hàng về kho). Trả về { success, error? }
+export const cancelMyOrder = async (id) => {
+  try {
+    const res = await fetch(`${API_URL}/${id}/cancel`, { method: 'POST', headers: userHeaders() });
+    if (!res.ok) throw new Error(await parseError(res, 'Không hủy được đơn hàng'));
+    return { success: true, data: await res.json() };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+};
+
 export const useOrders = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -89,13 +133,18 @@ export const useOrders = () => {
 
   const updateOrder = async (id, updatedData) => {
     try {
-      // Tổng tiền không gửi: server luôn giữ đúng tổng của các dòng trong đơn
-      const { address, phone, status } = updatedData;
+      // Tổng tiền không gửi: server luôn giữ đúng tổng của các dòng trong đơn.
+      // expectedStatus = trạng thái admin đang thấy; khách vừa tự hủy đơn thì server trả 409 thay vì ghi đè
+      const { address, phone, status, expectedStatus } = updatedData;
       const res = await fetch(`${API_URL}/${id}`, {
         method: 'PUT',
         headers: adminHeaders(),
-        body: JSON.stringify({ address, phone, status }),
+        body: JSON.stringify({ address, phone, status, expectedStatus }),
       });
+      if (res.status === 409) {
+        fetchOrders({ silent: true }); // tải lại để admin thấy trạng thái mới
+        throw new Error(await parseError(res, 'Đơn vừa được cập nhật ở nơi khác'));
+      }
       if (!res.ok) throw new Error(await parseError(res, 'Không thể cập nhật đơn hàng'));
       const updatedOrder = await res.json();
       setOrders(prev => prev.map(o => (o.id === id ? updatedOrder : o)));

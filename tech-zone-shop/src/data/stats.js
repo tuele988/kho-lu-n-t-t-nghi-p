@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { adminSession } from './session';
+import { API_BASE } from '../config';
 
-const API_URL = 'https://localhost:44361/api/admin/stats/overview'; // đổi cho đúng port backend
+const API_URL = `${API_BASE}/api/admin/stats/overview`;
 
 // Số liệu trang Tổng quan của admin. days: 7 | 30 | 90.
 // Khi đổi kỳ, data cũ vẫn giữ (loading = true) để trang không nháy trắng

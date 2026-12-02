@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom'; // 1. Import useNavigate
 import { TrendingUp, Mail, Lock } from 'lucide-react';
 import { adminSession, isAdminToken } from '../data/session';
+import { API_BASE } from '../config';
 
 export default function Login({ onLoginSuccess }) {
   const [email, setEmail] = useState('');
@@ -17,7 +18,7 @@ export default function Login({ onLoginSuccess }) {
     setError('');
 
     try {
-      const response = await fetch('https://localhost:44361/api/auth/login', {
+      const response = await fetch(`${API_BASE}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),

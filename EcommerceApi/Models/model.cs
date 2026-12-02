@@ -124,6 +124,41 @@ namespace WebApi.Models
         public string? Color { get; set; }
     }
 
+    // Một tin nhắn trong khung chat (khách / admin / bot). Lưu DB để khởi động lại server không mất lịch sử,
+    // và để admin gán lại nhãn ý định cho câu bot hiểu sai -> dùng làm dữ liệu train thêm cho ML.NET
+    public class ChatMessage
+    {
+        [Key]
+        public Guid Id { get; set; } = Guid.NewGuid();
+
+        // Mã cuộc trò chuyện = Id khách đã đăng nhập, hoặc "guest_..." do trình duyệt khách vãng lai tự sinh
+        [Required]
+        public string ConversationId { get; set; } = string.Empty;
+
+        [Required]
+        public string Sender { get; set; } = string.Empty;
+
+        [Required]
+        public string Message { get; set; } = string.Empty;
+
+        public DateTime SentAt { get; set; } = DateTime.UtcNow;
+        public bool IsFromAdmin { get; set; }
+        public bool IsFromBot { get; set; }
+
+        // Tin của khách: ý định bot đoán cho câu này + độ tin cậy; tin của bot: ý định bot đã dùng để trả lời
+        public string? Intent { get; set; }
+        public double? Confidence { get; set; }
+        public bool HandOff { get; set; } // bot không chắc / khách cần người thật -> chuyển admin
+
+        // Thẻ sản phẩm / đơn hàng kèm câu trả lời của bot (để tải lại lịch sử hiện đúng như lúc chat)
+        [Column(TypeName = "jsonb")]
+        public string? Cards { get; set; }
+
+        // Admin gán nhãn ý định ĐÚNG cho câu của khách (null = chưa gán). Dùng khi train lại mô hình
+        public string? LabeledIntent { get; set; }
+        public DateTime? LabeledAt { get; set; }
+    }
+
     public class Comment
     {
         [Key]

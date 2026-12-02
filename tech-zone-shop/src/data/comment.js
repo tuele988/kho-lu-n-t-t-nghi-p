@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { adminSession } from './session';
+import { API_BASE } from '../config';
 
-const API_URL = 'https://localhost:44361/api'; // đổi cho đúng port backend
+const API_URL = `${API_BASE}/api`;
 
 // Trang quản lý bình luận (admin) -> dùng token admin
 const authHeaders = () => adminSession.authHeader();

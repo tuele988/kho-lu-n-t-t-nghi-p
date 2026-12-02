@@ -1,0 +1,28 @@
+# ===== .NET (EcommerceApi, EcommerceApi.Tests) =====
+# File build: sinh lại mỗi lần build, không đưa lên git
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Mô hình ML.NET đã train: backend tự train lại từ Chatbot/Data/intents.tsv khi khởi động
+EcommerceApi/Chatbot/intent_model.zip
+EcommerceApi/Chatbot/intent_model.*.json
+
+# Cấu hình riêng từng máy (mật khẩu DB, khoá JWT...) – dùng User Secrets hoặc biến môi trường
+appsettings.Local.json
+*.local.json
+
+# ===== Frontend (tech-zone-shop có .gitignore riêng cho node_modules, dist...) =====
+tech-zone-shop/.env.local
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db

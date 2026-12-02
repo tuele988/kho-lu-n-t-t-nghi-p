@@ -31,6 +31,9 @@ namespace EcommerceApi.SignalR
         DateTime CreatedAt,
         IReadOnlyList<LowStockAlert> LowStock);
 
+    // Khách tự hủy đơn (hàng đã được trả về kho)
+    public record OrderCancelledNotification(Guid OrderId, string Code, string ReceiverName, int TotalAmount, DateTime CancelledAt);
+
     // Sản phẩm trong đơn vừa rơi xuống mức sắp hết / hết hàng sau khi trừ kho
     public record LowStockAlert(Guid ProductId, string Name, int Stock);
 }

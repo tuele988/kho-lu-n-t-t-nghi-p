@@ -17,6 +17,7 @@
         string? Note = null
     );
 
-    // TotalAmount: giữ lại để client cũ không lỗi nhưng KHÔNG dùng – tổng tiền luôn bằng tổng các dòng của đơn
-    public record UpdateOrderDto(string Address, string Phone, string Status, int? TotalAmount = null);
+    // TotalAmount: giữ lại để client cũ không lỗi nhưng KHÔNG dùng – tổng tiền luôn bằng tổng các dòng của đơn.
+    // ExpectedStatus: trạng thái admin đang thấy trên màn hình; đơn đã bị đổi ở nơi khác (vd khách vừa tự hủy) -> 409
+    public record UpdateOrderDto(string Address, string Phone, string Status, int? TotalAmount = null, string? ExpectedStatus = null);
 }

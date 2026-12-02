@@ -1,8 +1,9 @@
 // src/data/products.js
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { adminSession, userSession } from './session';
+import { API_BASE } from '../config';
 
-const API = 'https://localhost:44361';
+const API = API_BASE;
 
 // Khách (bình luận) dùng token khách; thêm / sửa sản phẩm dùng token admin
 const authHeaders = (session = userSession) => ({
@@ -207,13 +208,26 @@ export const useStoreData = () => {
   };
 };
 
+// Phải khớp mã danh mục bên admin (admin/constants.js PRODUCT_CATEGORIES) và dữ liệu seed,
+// nếu không sản phẩm thuộc danh mục thiếu tab sẽ chỉ hiện ở "Tất cả"
 export const CATEGORIES = [
   { id: 'All', name: 'Tất cả' },
-  { id: 'AoThun', name: 'Áo Thun' },
-  { id: 'QuanJean', name: 'Quần Jean & Kaki' },
+  { id: 'AoThun', name: 'Áo Thun & Polo' },
+  { id: 'AoSoMi', name: 'Áo Sơ Mi' },
   { id: 'AoKhoac', name: 'Áo Khoác & Hoodie' },
-  { id: 'Vay', name: 'Váy & Chân Váy' },
-  { id: 'CongSo', name: 'Công Sở' },
+  { id: 'QuanJean', name: 'Quần Jean' },
+  { id: 'QuanShort', name: 'Quần Short' },
+  { id: 'QuanTay', name: 'Quần Tây & Jogger' },
 ];
+
+// Bỏ dấu tiếng Việt + chữ thường để tìm kiếm: "Áo Khoác" ~ "ao khoac"
+export const normalizeText = (s) =>
+  String(s ?? '')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase()
+    .trim();
 
 export const fmt = (n) => (n ? n.toLocaleString('vi-VN') + ' đ' : '0 đ');

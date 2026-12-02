@@ -2,8 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as signalR from '@microsoft/signalr';
 import { OrderCards, ProductCards } from './ChatCards';
 import { userSession } from '../data/session';
+import { API_BASE } from '../config';
 
-const HUB_URL = 'https://localhost:44361/chatHub'; // đổi cho đúng port backend
+const HUB_URL = `${API_BASE}/chatHub`;
 const GUEST_KEY = 'chat_guest_id';
 const MAX_LENGTH = 1000; // khớp giới hạn ở ChatHub
 const RETRY_MS = 5000; // backend chưa chạy thì 5 giây thử kết nối lại

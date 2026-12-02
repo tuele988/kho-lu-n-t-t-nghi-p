@@ -2,8 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as signalR from '@microsoft/signalr';
 import { OrderCards, ProductCards } from './ChatCards';
 import { adminSession } from '../data/session';
+import { API_BASE } from '../config';
 
-const HUB_URL = 'https://localhost:44361/chatHub'; // đổi cho đúng port backend
+const HUB_URL = `${API_BASE}/chatHub`;
 const BLUE = '#0084ff';
 const BOT_PURPLE = '#7c3aed';
 const NARROW = 640; // dưới mức này thì hiện từng màn hình (danh sách / chat)

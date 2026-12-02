@@ -30,3 +30,20 @@ export const formatNumber = (value) => {
 
 // Hiển thị tiền: 259000 -> "259,000 ₫"
 export const formatVND = (value) => `${Number(value || 0).toLocaleString('en-US')} ₫`;
+// Tên tiếng Việt của các ý định mà mô hình ML.NET phân loại (nhãn trong EcommerceApi/Chatbot/Data/intents.tsv)
+export const INTENT_LABELS = {
+  chao_hoi: 'Chào hỏi',
+  cam_on: 'Cảm ơn',
+  tim_san_pham: 'Tìm sản phẩm',
+  hoi_gia: 'Hỏi giá',
+  hoi_size: 'Hỏi size',
+  tra_cuu_don: 'Tra cứu đơn',
+  huy_doi_don: 'Hủy / đổi đơn',
+  doi_tra: 'Đổi trả',
+  phi_ship: 'Phí ship',
+  thanh_toan: 'Thanh toán',
+  khuyen_mai: 'Khuyến mãi',
+  khieu_nai: 'Khiếu nại',
+  gap_nhan_vien: 'Gặp nhân viên',
+};
+export const intentLabel = (id) => INTENT_LABELS[id] || id || '—';

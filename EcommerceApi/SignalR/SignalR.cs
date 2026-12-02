@@ -62,13 +62,13 @@ namespace EcommerceApi.SignalR
                 if (!IsAdmin) throw new HubException("Bạn không có quyền vào kênh hỗ trợ của admin, vui lòng đăng nhập lại.");
                 // Admin gia nhập nhóm hỗ trợ chung, nhận lịch sử của mọi khách
                 await Groups.AddToGroupAsync(Context.ConnectionId, "Admins");
-                return _history.GetAll();
+                return await _history.GetAllAsync();
             }
 
             // User gia nhập nhóm riêng của chính họ
             var uid = ResolveUserId(userId);
             await Groups.AddToGroupAsync(Context.ConnectionId, $"User_{uid}");
-            return _history.Get(uid);
+            return await _history.GetAsync(uid);
         }
 
         // 1. Khách hàng gửi tin nhắn cho Admin
@@ -76,12 +76,12 @@ namespace EcommerceApi.SignalR
         {
             var uid = ResolveUserId(userId);
             var text = CleanMessage(message);
-            await Broadcast(new ChatMessageDto(uid, ResolveName(userName, "Khách hàng"), text, DateTime.UtcNow, IsFromAdmin: false));
+            var messageId = await Broadcast(new ChatMessageDto(uid, ResolveName(userName, "Khách hàng"), text, DateTime.UtcNow, IsFromAdmin: false));
 
             // Bot AI trả lời tự động (trừ khi admin đang trực tiếp chat với khách này)
             if (LastAdminReply.TryGetValue(uid, out var lastReply) && DateTime.UtcNow - lastReply < BotPauseAfterAdmin)
                 return;
-            await SendBotReply(uid, text);
+            await SendBotReply(uid, text, messageId);
         }
 
         // 2. Admin trả lời một Khách hàng cụ thể
@@ -96,7 +96,7 @@ namespace EcommerceApi.SignalR
         }
 
         // 3. Bot phân loại ý định câu hỏi (ML.NET) rồi trả lời; không chắc chắn thì báo chuyển cho Admin
-        private async Task SendBotReply(string userId, string message)
+        private async Task SendBotReply(string userId, string message, Guid userMessageId)
         {
             BotReply reply;
             try
@@ -110,6 +110,9 @@ namespace EcommerceApi.SignalR
                 return;
             }
 
+            // Ghi ý định bot đoán vào chính câu của khách -> trang "Huấn luyện chatbot" lọc ra câu bot không chắc để admin gán nhãn
+            await _history.SetPredictionAsync(userMessageId, reply.Intent, reply.Confidence, reply.HandOff);
+
             await Broadcast(new ChatMessageDto(
                 userId, "Trợ lý AI", reply.Message, DateTime.UtcNow,
                 IsFromAdmin: true, // tính là phía shop trả lời
@@ -121,12 +124,13 @@ namespace EcommerceApi.SignalR
                 Orders: reply.Orders));
         }
 
-        // Lưu lịch sử rồi gửi cho khách (nhóm riêng) và toàn bộ Admin
-        private async Task Broadcast(ChatMessageDto message)
+        // Lưu lịch sử (bảng ChatMessages) rồi gửi cho khách (nhóm riêng) và toàn bộ Admin; trả về Id tin đã lưu
+        private async Task<Guid> Broadcast(ChatMessageDto message)
         {
-            _history.Add(message);
+            var id = await _history.AddAsync(message);
             await Clients.Group($"User_{message.UserId}").SendAsync("ReceiveMessage", message);
             await Clients.Group("Admins").SendAsync("ReceiveMessage", message);
+            return id;
         }
     }
 }

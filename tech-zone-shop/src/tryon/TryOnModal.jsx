@@ -5,8 +5,9 @@ import { garmentOf, productColor } from './garment';
 import { loadGarmentImage } from './garmentImage';
 import { cropFace, detectPose } from './pose';
 import { INK, NAVY, RUST } from '../theme';
+import { API_BASE } from '../config';
 
-const API = 'https://localhost:44361/api/tryon'; // đổi cho đúng port backend
+const API = `${API_BASE}/api/tryon`;
 const PROFILE_KEY = 'tryon_profile';
 const MAX_PHOTO_MB = 10;
 

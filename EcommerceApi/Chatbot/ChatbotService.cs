@@ -380,7 +380,7 @@ namespace EcommerceApi.Chatbot
             var code = OrderCode(order.Id);
             return order.Status.ToUpperInvariant() switch
             {
-                "PENDING" => $"Đơn #{code} đang chờ xử lý nên vẫn hủy hoặc sửa được.{forward}",
+                "PENDING" => $"Đơn #{code} đang chờ xử lý nên vẫn hủy được: bạn vào mục \"Đơn hàng\" ở đầu trang rồi bấm \"Hủy đơn\" nhé. Cần sửa địa chỉ hay số lượng thì cứ nhắn, nhân viên CSKH sẽ hỗ trợ bạn.",
                 "SHIPPING" => $"Đơn #{code} đang được giao nên không hủy được nữa, bạn có thể đổi/trả sau khi nhận hàng.{forward}",
                 _ => $"Đơn gần nhất #{code} đang ở trạng thái \"{(OrderStatusText.TryGetValue(order.Status, out var s) ? s : order.Status)}\".{forward}",
             };

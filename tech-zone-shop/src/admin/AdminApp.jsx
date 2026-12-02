@@ -7,6 +7,7 @@ import ProductsPage from './products/ProductsPage';
 import OrdersPage from './orders/OrdersPage';
 import AdminChat from '../chatui/AdminChat';
 import CommentsPage from './comments/comment';
+import TrainingPage from './chatbot/TrainingPage';
 import { adminSession } from '../data/session';
 import { useAdminNotifications, playChime } from '../data/adminHub';
 import { NotificationBell, NewOrderToasts } from './components/Notifications';
@@ -17,6 +18,7 @@ const PAGE_TITLES = {
   products: 'Sản phẩm',
   orders: 'Đơn hàng',
   comments: 'Đánh giá sản phẩm',
+  chatbot: 'Huấn luyện chatbot',
 };
 
 const COLLAPSE_KEY = 'admin_sidebar_collapsed';
@@ -46,9 +48,11 @@ export default function AdminDashboard({ onLogout }) {
     try { return localStorage.getItem(MUTE_KEY) === '1'; } catch { return false; }
   });
 
-  const hubStatus = useAdminNotifications((n) => {
-    setNotifications((prev) => [{ ...n, read: false }, ...prev.filter((x) => x.orderId !== n.orderId)].slice(0, MAX_NOTIFICATIONS));
-    setToasts((prev) => [n, ...prev].slice(0, 3));
+  // Mỗi thông báo có key riêng: cùng một đơn có thể vừa "đặt" vừa "hủy"
+  const hubStatus = useAdminNotifications((type, payload) => {
+    const n = { ...payload, type, key: `${type}-${payload.orderId}`, createdAt: payload.createdAt ?? payload.cancelledAt };
+    setNotifications((prev) => [{ ...n, read: false }, ...prev.filter((x) => x.key !== n.key)].slice(0, MAX_NOTIFICATIONS));
+    setToasts((prev) => [n, ...prev.filter((x) => x.key !== n.key)].slice(0, 3));
     setRefreshSignal((k) => k + 1);
     if (!muted) playChime();
   });
@@ -61,19 +65,19 @@ export default function AdminDashboard({ onLogout }) {
   }, [unread]);
 
   const openNotification = (n) => {
-    setNotifications((prev) => prev.map((x) => (x.orderId === n.orderId ? { ...x, read: true } : x)));
-    setToasts((prev) => prev.filter((x) => x.orderId !== n.orderId));
+    setNotifications((prev) => prev.map((x) => (x.key === n.key ? { ...x, read: true } : x)));
+    setToasts((prev) => prev.filter((x) => x.key !== n.key));
     setOpenOrderId(n.orderId);
     setActiveTab('orders');
   };
-  const dismissToast = useCallback((orderId) => setToasts((prev) => prev.filter((x) => x.orderId !== orderId)), []);
+  const dismissToast = useCallback((key) => setToasts((prev) => prev.filter((x) => x.key !== key)), []);
   const toggleMute = () => {
     setMuted((m) => {
       try { localStorage.setItem(MUTE_KEY, m ? '0' : '1'); } catch { /* bỏ qua */ }
       return !m;
     });
   };
-  const newOrderIds = new Set(notifications.filter((n) => !n.read).map((n) => n.orderId));
+  const newOrderIds = new Set(notifications.filter((n) => !n.read && n.type === 'created').map((n) => n.orderId));
 
   const toggleCollapsed = () => {
     setCollapsed((prev) => {
@@ -155,6 +159,7 @@ export default function AdminDashboard({ onLogout }) {
             />
           )}
           {activeTab === 'comments' && <CommentsPage />}
+          {activeTab === 'chatbot' && <TrainingPage onLogout={handleSessionExpired} />}
         </main>
       </div>
 

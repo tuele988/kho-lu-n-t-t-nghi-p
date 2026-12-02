@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { userSession } from './session';
+import { API_BASE } from '../config';
 
 export const useAuth = () => {
   const [user, setUser] = useState(userSession.user());
@@ -11,7 +12,7 @@ export const useAuth = () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('https://localhost:44361/api/auth/register', {
+      const res = await fetch(`${API_BASE}/api/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(userData),
@@ -34,7 +35,7 @@ export const useAuth = () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('https://localhost:44361/api/auth/login', {
+      const res = await fetch(`${API_BASE}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(credentials),

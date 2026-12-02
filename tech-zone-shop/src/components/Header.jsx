@@ -2,7 +2,25 @@ import React, { useState, useEffect } from 'react';
 import { INK, NAVY, IVORY } from '../theme';
 import { userSession } from '../data/session';
 
-export default function Header({ cartCount, onLogoClick, onCartClick, onLoginClick }) {
+// Ô tìm kiếm sản phẩm (gõ không dấu cũng được)
+function SearchInput({ value, onChange, className = '' }) {
+  return (
+    <label className={`relative block ${className}`}>
+      <span className="sr-only">Tìm sản phẩm</span>
+      <svg aria-hidden viewBox="0 0 24 24" className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" style={{ color: '#6E838A' }} fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <input
+        type="search"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="Tìm áo, quần..."
+        className="w-full h-9 pl-9 pr-3 text-sm rounded-full bg-white outline-none focus:ring-2"
+        style={{ border: '1px solid #D5DFE1', color: INK }}
+      />
+    </label>
+  );
+}
+
+export default function Header({ cartCount, onLogoClick, onCartClick, onLoginClick, onOrdersClick, search = '', onSearch }) {
   const [user, setUser] = useState(null);
 
   // Kiểm tra trạng thái đăng nhập khi Header mount; token hết hạn thì phiên tự xoá -> hiện nút Đăng nhập
@@ -27,20 +45,27 @@ export default function Header({ cartCount, onLogoClick, onCartClick, onLoginCli
         </button>
 
         {/* NAVIGATION */}
-        <nav className="hidden md:flex items-center space-x-10 text-xs font-semibold uppercase tracking-widest" style={{ color: INK }}>
+        <nav className="hidden lg:flex items-center space-x-10 text-xs font-semibold uppercase tracking-widest" style={{ color: INK }}>
           <a href="#products" className="hover:opacity-60 transition">Trang Phục</a>
           <a href="#bestsellers" className="hover:opacity-60 transition">Bán Chạy</a>
           <a href="#" className="hover:opacity-60 transition">Hỗ Trợ</a>
         </nav>
 
+        {onSearch && <SearchInput value={search} onChange={onSearch} className="hidden md:block w-56 xl:w-72" />}
+
         {/* RIGHT ACTIONS (CART & AUTH) */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4 sm:gap-6">
 
           {/* Nút Đăng nhập / Tên User */}
           <div className="text-xs font-semibold uppercase tracking-widest">
             {user ? (
               <div className="flex items-center gap-3">
-                <span className="opacity-70 normal-case">Chào, {user.name}</span>
+                <span className="opacity-70 normal-case hidden sm:inline">Chào, {user.name}</span>
+                {onOrdersClick && (
+                  <button onClick={onOrdersClick} className="hover:opacity-60 transition" style={{ color: INK }}>
+                    Đơn hàng
+                  </button>
+                )}
                 <button
                   onClick={handleLogout}
                   className="hover:text-red-600 transition text-[10px] border px-2 py-1 rounded-sm border-stone-300"
@@ -69,6 +94,12 @@ export default function Header({ cartCount, onLogoClick, onCartClick, onLoginCli
         </div>
 
       </div>
+      {/* Điện thoại: ô tìm kiếm nằm dòng riêng dưới logo */}
+      {onSearch && (
+        <div className="md:hidden px-6 pb-4 -mt-1">
+          <SearchInput value={search} onChange={onSearch} />
+        </div>
+      )}
     </header>
   );
 }

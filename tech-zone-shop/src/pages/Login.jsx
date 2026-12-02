@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { INK, RUST, NAVY, IVORY } from '../theme';
 import { userSession } from '../data/session';
+import { API_BASE } from '../config';
 
 export default function Login({ onLoginSuccess, onBackToStore }) {
   // Trạng thái chuyển đổi giữa Login và Register
@@ -32,8 +33,8 @@ export default function Login({ onLoginSuccess, onBackToStore }) {
     try {
       // Xác định endpoint và dữ liệu body gửi đi dựa trên trạng thái form
       const endpoint = isRegistering 
-        ? 'https://localhost:44361/api/auth/register' 
-        : 'https://localhost:44361/api/auth/login';
+        ? `${API_BASE}/api/auth/register` 
+        : `${API_BASE}/api/auth/login`;
         
       const bodyData = isRegistering 
         ? { name, email, password } 

@@ -1,11 +1,12 @@
 import React from 'react';
-import { Store, LayoutDashboard, Package, ShoppingCart, Star, LogOut, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
+import { Store, LayoutDashboard, Package, ShoppingCart, Star, BrainCircuit, LogOut, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 
 const TABS = [
   { id: 'overview', label: 'Tổng quan', icon: LayoutDashboard },
   { id: 'products', label: 'Sản phẩm', icon: Package },
   { id: 'orders', label: 'Đơn hàng', icon: ShoppingCart },
   { id: 'comments', label: 'Đánh giá', icon: Star },
+  { id: 'chatbot', label: 'Huấn luyện chatbot', icon: BrainCircuit },
 ];
 
 // mobileOpen: ngăn kéo trên điện thoại; collapsed: thu gọn chỉ còn icon trên máy tính

@@ -48,7 +48,8 @@ namespace EcommerceApi.Chatbot
         EvalMetrics CrossValidation,
         EvalMetrics? IndependentTest,
         string ConfusionMatrix,
-        DateTime TrainedAt);
+        DateTime TrainedAt,
+        int FeedbackSamples = 0); // số câu do admin gán nhãn từ chat thật được train thêm
 
     // Trung bình ± độ lệch chuẩn của một chỉ số qua nhiều lần chạy (mỗi lần một seed khác nhau)
     public record MeanStd(double Mean, double Std)

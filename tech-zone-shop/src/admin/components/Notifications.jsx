@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Bell, BellOff, ShoppingCart, X, AlertTriangle, Volume2, VolumeX } from 'lucide-react';
+import { Bell, BellOff, ShoppingCart, XCircle, X, AlertTriangle, Volume2, VolumeX } from 'lucide-react';
 import { formatVND } from '../constants';
 
 const timeAgo = (iso) => {
@@ -17,7 +17,28 @@ const STATUS_TEXT = {
   disconnected: 'Không kết nối được máy chủ thông báo',
 };
 
+// Icon theo loại thông báo: đơn mới (xanh) / khách hủy đơn (đỏ)
+function TypeIcon({ n, size = 'w-8 h-8', icon = 'w-4 h-4' }) {
+  const cancelled = n.type === 'cancelled';
+  const Icon = cancelled ? XCircle : ShoppingCart;
+  return (
+    <span className={`${size} shrink-0 rounded-full flex items-center justify-center ${cancelled ? 'bg-rose-100 text-rose-600' : 'bg-indigo-100 text-indigo-600'}`}>
+      <Icon className={icon} />
+    </span>
+  );
+}
+
 function OrderLine({ n }) {
+  if (n.type === 'cancelled') {
+    return (
+      <>
+        <div className="text-sm text-slate-900">
+          <span className="font-semibold">Khách hủy đơn #{n.code}</span> · {formatVND(n.totalAmount)}
+        </div>
+        <div className="text-xs text-slate-500 truncate">{n.receiverName} · hàng đã được trả về kho</div>
+      </>
+    );
+  }
   return (
     <>
       <div className="text-sm text-slate-900">
@@ -96,14 +117,12 @@ export function NotificationBell({ items, status, muted, onToggleMute, onOpen, o
           ) : (
             <ul className="max-h-[60vh] overflow-y-auto divide-y divide-slate-100">
               {items.map((n) => (
-                <li key={n.orderId}>
+                <li key={n.key}>
                   <button
                     onClick={() => { setOpen(false); onOpen(n); }}
                     className={`w-full text-left px-4 py-3 flex gap-3 hover:bg-slate-50 ${n.read ? '' : 'bg-indigo-50/50'}`}
                   >
-                    <span className="w-8 h-8 shrink-0 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center">
-                      <ShoppingCart className="w-4 h-4" />
-                    </span>
+                    <TypeIcon n={n} />
                     <span className="min-w-0 flex-1">
                       <OrderLine n={n} />
                       <span className="block text-[11px] text-slate-400 mt-0.5">{timeAgo(n.createdAt)}</span>
@@ -125,7 +144,7 @@ export function NewOrderToasts({ toasts, onOpen, onDismiss }) {
   return (
     <div className="fixed top-16 right-3 z-[70] flex flex-col gap-2 w-[min(340px,calc(100vw-24px))]" aria-live="polite">
       {toasts.map((n) => (
-        <Toast key={n.orderId} n={n} onOpen={onOpen} onDismiss={onDismiss} />
+        <Toast key={n.key} n={n} onOpen={onOpen} onDismiss={onDismiss} />
       ))}
     </div>
   );
@@ -135,21 +154,21 @@ function Toast({ n, onOpen, onDismiss }) {
   const [hover, setHover] = useState(false);
   useEffect(() => {
     if (hover) return;
-    const t = setTimeout(() => onDismiss(n.orderId), 8000);
+    const t = setTimeout(() => onDismiss(n.key), 8000);
     return () => clearTimeout(t);
-  }, [hover, n.orderId, onDismiss]);
+  }, [hover, n.key, onDismiss]);
 
   return (
     <div
       role="status"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      className="bg-white rounded-xl shadow-xl ring-1 ring-slate-200 p-3 flex gap-3 border-l-4 border-l-indigo-500"
+      className={`bg-white rounded-xl shadow-xl ring-1 ring-slate-200 p-3 flex gap-3 border-l-4 ${n.type === 'cancelled' ? 'border-l-rose-500' : 'border-l-indigo-500'}`}
     >
       {n.firstItemImg ? (
         <img src={n.firstItemImg} alt="" className="w-11 h-11 shrink-0 rounded-lg object-cover border border-slate-200 bg-slate-100" />
       ) : (
-        <span className="w-11 h-11 shrink-0 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center"><ShoppingCart className="w-5 h-5" /></span>
+        <TypeIcon n={n} size="w-11 h-11" icon="w-5 h-5" />
       )}
       <div className="min-w-0 flex-1">
         <OrderLine n={n} />
@@ -157,7 +176,7 @@ function Toast({ n, onOpen, onDismiss }) {
           Xem đơn →
         </button>
       </div>
-      <button onClick={() => onDismiss(n.orderId)} aria-label="Đóng" className="self-start p-1 rounded text-slate-400 hover:bg-slate-100">
+      <button onClick={() => onDismiss(n.key)} aria-label="Đóng" className="self-start p-1 rounded text-slate-400 hover:bg-slate-100">
         <X className="w-4 h-4" />
       </button>
     </div>

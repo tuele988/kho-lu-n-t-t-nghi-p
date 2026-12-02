@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import * as signalR from '@microsoft/signalr';
 import { adminSession } from './session';
+import { API_BASE } from '../config';
 
-const HUB_URL = 'https://localhost:44361/adminHub'; // đổi cho đúng port backend
+const HUB_URL = `${API_BASE}/adminHub`;
 
-// Kết nối kênh thông báo realtime của admin. onOrderCreated(notification) được gọi mỗi khi có khách đặt hàng.
+// Kết nối kênh thông báo realtime của admin. onEvent(type, notification) được gọi khi
+// khách đặt hàng (type 'created') hoặc khách tự hủy đơn (type 'cancelled').
 // Trả về trạng thái kết nối: 'connecting' | 'connected' | 'reconnecting' | 'disconnected'
-export function useAdminNotifications(onOrderCreated) {
+export function useAdminNotifications(onEvent) {
   const [status, setStatus] = useState('connecting');
-  const handlerRef = useRef(onOrderCreated);
-  handlerRef.current = onOrderCreated;
+  const handlerRef = useRef(onEvent);
+  handlerRef.current = onEvent;
 
   useEffect(() => {
     const connection = new signalR.HubConnectionBuilder()
@@ -19,7 +21,8 @@ export function useAdminNotifications(onOrderCreated) {
       .configureLogging(signalR.LogLevel.Warning)
       .build();
 
-    connection.on('OrderCreated', (n) => handlerRef.current?.(n));
+    connection.on('OrderCreated', (n) => handlerRef.current?.('created', n));
+    connection.on('OrderCancelled', (n) => handlerRef.current?.('cancelled', n));
     connection.onreconnecting(() => setStatus('reconnecting'));
     connection.onreconnected(() => setStatus('connected'));
     connection.onclose(() => setStatus('disconnected'));
