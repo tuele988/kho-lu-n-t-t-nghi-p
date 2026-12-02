@@ -24,10 +24,17 @@ export default function Login({ onLoginSuccess }) {
         body: JSON.stringify({ email, password }),
       });
 
-      const data = await response.json();
+      // Server lỗi có thể trả HTML / body rỗng -> đọc text rồi mới parse
+      const text = await response.text();
+      let data = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        /* không phải JSON */
+      }
 
       if (!response.ok) {
-        throw new Error(data.message || 'Đăng nhập thất bại, vui lòng kiểm tra lại!');
+        throw new Error(data.message || (response.status >= 500 ? `Máy chủ đang gặp lỗi (${response.status}), vui lòng thử lại sau.` : 'Đăng nhập thất bại, vui lòng kiểm tra lại!'));
       }
 
       if (data.token) {

@@ -78,6 +78,7 @@ namespace WebApi.Data
 
             modelBuilder.Entity<Comment>(e =>
             {
+                e.HasIndex(c => new { c.UserId, c.ProductId }).IsUnique(); // mỗi khách 1 đánh giá / sản phẩm
                 e.ToTable(t => t.HasCheckConstraint("CK_Comments_Rating", "\"Rating\" BETWEEN 1 AND 5"));
             });
         }

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Mannequin3D from './Mannequin3D';
 import PhotoTryOn from './PhotoTryOn';
 import { garmentOf, productColor } from './garment';
@@ -66,6 +66,9 @@ export default function TryOnModal({ product, onClose, onPickSize }) {
   // Giải phóng ảnh cũ khi đổi ảnh / đóng cửa sổ
   useEffect(() => () => photo && URL.revokeObjectURL(photo.url), [photo]);
 
+  // Mỗi lần chọn ảnh một mã mới: kết quả nhận dạng của ảnh cũ về sau không được ghi đè lên ảnh mới
+  const poseRequest = useRef(0);
+
   const onPhoto = (e) => {
     const file = e.target.files?.[0];
     e.target.value = '';
@@ -82,12 +85,15 @@ export default function TryOnModal({ product, onClose, onPickSize }) {
       setFaceUrl(null);
       setTab('photo');
       setPoseStatus('loading');
+      const requestId = ++poseRequest.current;
       try {
         const found = await detectPose(image);
+        if (requestId !== poseRequest.current) return; // khách đã chọn ảnh khác
         setPoints(found);
         setFaceUrl(cropFace(image, found));
         setPoseStatus('done');
       } catch (err) {
+        if (requestId !== poseRequest.current) return;
         console.error('Lỗi nhận dạng tư thế:', err);
         setPoseStatus('error');
       }

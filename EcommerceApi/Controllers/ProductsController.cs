@@ -50,10 +50,13 @@ namespace WebApi.Controllers
             if (Validate(product) is string error)
                 return BadRequest(new { message = error });
 
-            if (product.Id == Guid.Empty)
-            {
-                product.Id = Guid.NewGuid();
-            }
+            // Id do server sinh (client gửi Id trùng sẽ lỗi khoá chính); bỏ dữ liệu lồng client gửi kèm
+            // (vd "comments": [...] sẽ tạo bình luận đứng tên người khác)
+            product.Id = Guid.NewGuid();
+            product.Comments = new List<Comment>();
+            product.OrderItems = new List<OrderItem>();
+            product.CreatedAt = product.UpdatedAt = DateTime.UtcNow;
+
 
             _context.Products.Add(product);
             await _context.SaveChangesAsync();
@@ -124,6 +127,18 @@ namespace WebApi.Controllers
         {
             if (string.IsNullOrWhiteSpace(p.Name)) return "Tên sản phẩm không được để trống";
             if (string.IsNullOrWhiteSpace(p.Category)) return "Vui lòng chọn danh mục";
+            // Specs là cột jsonb: chuỗi không phải JSON object -> Postgres báo lỗi 22P02 (500)
+            if (string.IsNullOrWhiteSpace(p.Specs)) p.Specs = "{}";
+            try
+            {
+                using var doc = System.Text.Json.JsonDocument.Parse(p.Specs);
+                if (doc.RootElement.ValueKind != System.Text.Json.JsonValueKind.Object)
+                    return "Thông số (specs) phải là JSON dạng {\"size\": \"M,L\"}";
+            }
+            catch (System.Text.Json.JsonException)
+            {
+                return "Thông số (specs) phải là JSON dạng {\"size\": \"M,L\"}";
+            }
             if (p.Price < 0) return "Giá bán không được âm";
             if (p.OldPrice != null && p.OldPrice <= p.Price) return "Giá cũ phải lớn hơn giá bán (hoặc để trống nếu không giảm giá)";
             if (p.Stock < 0) return "Tồn kho không được âm";

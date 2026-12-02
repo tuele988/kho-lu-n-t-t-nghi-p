@@ -50,7 +50,7 @@ dotnet user-secrets set "Jwt:Secret" "<chuỗi ngẫu nhiên dài ít nhất 32 
 cd EcommerceApi
 dotnet ef database update
 ```
-Lệnh này chạy lần lượt các migration: `InitialCreate` → `AddProductStock` → `CleanUpSchema` → `AddChatMessages`. DB đã có dữ liệu cũng nâng cấp được (migration tự chuẩn hoá dữ liệu cũ, xem `EcommerceApi/README_CSDL.md`).
+Lệnh này chạy lần lượt các migration: `InitialCreate` → `AddProductStock` → `CleanUpSchema` → `AddChatMessages` → `OneReviewPerProduct`. DB đã có dữ liệu cũng nâng cấp được (migration tự chuẩn hoá dữ liệu cũ, xem `EcommerceApi/README_CSDL.md`).
 
 ### Bước 3 – Chạy backend
 Mở `EcommerceApi.slnx` bằng Visual Studio và chạy profile **IIS Express** (https://localhost:44361), hoặc:
@@ -61,7 +61,7 @@ dotnet run --launch-profile https    # https://localhost:7046
 Lần chạy đầu, backend tự train mô hình chatbot từ `Chatbot/Data/intents.tsv` (khoảng 10 giây).
 
 ### Bước 4 – Dữ liệu mẫu
-Mở trình duyệt: `https://localhost:44361/api/seed` (chỉ có ở môi trường Development). Thêm `?reset=true` để xoá dữ liệu shop cũ và tạo lại.
+Mở trình duyệt: `https://localhost:44361/api/seed` (chỉ có ở môi trường Development). Lệnh này chỉ **thêm** dữ liệu khi DB còn trống. Muốn xoá dữ liệu shop cũ và tạo lại thì gọi `POST /api/seed/reset` bằng token admin (xoá dữ liệu không cho làm bằng GET, để trang web lạ không xoá được).
 Dữ liệu mẫu gồm 30 sản phẩm khớp ảnh trong `tech-zone-shop/public/img`, 5 đơn đủ 4 trạng thái, 10 đánh giá, và các tài khoản:
 
 | Vai trò | Email | Mật khẩu |
@@ -98,8 +98,10 @@ dotnet test EcommerceApi.Tests --logger "console;verbosity=detailed"
 | 5 | Thông báo realtime đơn mới (2 admin cùng nhận, khách không nghe lén được) |
 | 6 | Đơn hàng của tôi, khách tự hủy đơn, **khách hủy + admin giao cùng lúc** |
 | 7 | Chatbot học từ chat thật: lưu lịch sử, gán nhãn, train lại, mô hình sửa đúng câu đã đoán sai |
+| 8 | Các lỗi đã sửa sau rà soát: chatbot khớp nhầm tên ("rẻ nhất" ≠ "Nhạt", "tui" ≠ "Túi"), đọc nhầm size thành giá, trả lời sale; API sản phẩm nhận dữ liệu sai; đăng ký bấm đúp; một khách đánh giá nhiều lần |
+| – | `ProductQueryParserTests`: đọc khoảng giá / size trong câu hỏi (12 trường hợp, không cần DB) |
 
-Kết quả gần nhất: **7/7 nhóm, 94 kiểm tra đạt**.
+Kết quả gần nhất: **20/20 test đạt** (8 nhóm tích hợp với 108 kiểm tra, cộng 12 test phần đọc giá).
 
 ## 4. Tài liệu chi tiết (dùng cho báo cáo)
 

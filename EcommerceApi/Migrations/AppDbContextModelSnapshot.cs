@@ -105,7 +105,8 @@ namespace EcommerceApi.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId", "ProductId")
+                        .IsUnique();
 
                     b.ToTable("Comments", t =>
                         {

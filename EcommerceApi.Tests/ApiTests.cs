@@ -54,4 +54,7 @@ public class ApiTests
 
     [Fact(DisplayName = "7. Chatbot học từ chat thật: lưu lịch sử, gán nhãn, train lại")]
     public Task ChatbotTraining() => RunSuite((api, a) => ChatbotTrainingTests.Run(api, a));
+
+    [Fact(DisplayName = "8. Sửa lỗi: chatbot khớp tên / đọc giá / sale, API sản phẩm, đăng ký bấm đúp, đánh giá trùng")]
+    public Task BugFixes() => RunSuite((api, a) => BugFixTests.Run(api, a));
 }

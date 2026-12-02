@@ -59,7 +59,15 @@ namespace WebApi.Controllers
             };
 
             _context.Users.Add(user);
-            await _context.SaveChangesAsync();
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex) when (ex.InnerException is Npgsql.PostgresException { SqlState: Npgsql.PostgresErrorCodes.UniqueViolation })
+            {
+                // Hai request cùng email (bấm đúp nút Đăng ký) cùng qua bước kiểm tra ở trên -> unique index chặn request sau
+                return BadRequest(new { message = "Email đã tồn tại" });
+            }
 
             return StatusCode(201, new { message = "Đăng ký thành công" });
         }

@@ -66,11 +66,9 @@ export default function Login({ onLoginSuccess, onBackToStore }) {
         // Lưu thông tin thật được gửi về từ Backend (JWT Token & thông tin User)
         userSession.save(resData.token, resData.user);
 
-        // CHỈNH SỬA TẠI ĐÂY: Load lại trang chủ sau khi đăng nhập thành công
-        window.location.href = '/'; 
-        
-        // Mẹo phụ: Nếu bạn muốn load lại đúng ngay tại trang hiện tại thay vì về trang chủ,
-        // bạn có thể dùng: window.location.reload();
+        // App cập nhật người dùng + giỏ hàng và quay lại đúng trang khách đang xem (không tải lại trang)
+        if (typeof onLoginSuccess === 'function') onLoginSuccess(resData.user);
+        else window.location.href = '/';
       }
     } catch (err) {
       setError(err.message || 'Có lỗi xảy ra khi kết nối đến hệ thống. Vui lòng thử lại sau.');

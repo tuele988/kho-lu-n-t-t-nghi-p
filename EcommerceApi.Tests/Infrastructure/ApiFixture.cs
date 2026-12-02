@@ -125,6 +125,17 @@ public sealed class TestApi
         return (Str(r.Body, "token"), r.Body.ValueKind == JsonValueKind.Object && r.Body.TryGetProperty("user", out var u) ? u : default);
     }
 
+    // Khách hỏi chatbot qua SignalR (như khung chat trên web), trả về tin trả lời của bot
+    public async Task<JsonElement> AskBot(HubConnection chat, string userId, string question)
+    {
+        var replies = new System.Collections.Concurrent.ConcurrentQueue<JsonElement>();
+        using var sub = chat.On<JsonElement>("ReceiveMessage", m => { if (Str(m, "isFromBot") == "True") replies.Enqueue(m); });
+        await chat.InvokeAsync("SendUserMessage", userId, "Khách", question);
+        var until = DateTime.UtcNow.AddSeconds(10);
+        while (DateTime.UtcNow < until && replies.IsEmpty) await Task.Delay(50);
+        return replies.TryDequeue(out var reply) ? reply : default;
+    }
+
     // Kết nối SignalR tới server test (chạy trong bộ nhớ, không mở cổng mạng thật)
     public HubConnection Hub(string path, string? token) => new HubConnectionBuilder()
         .WithUrl(new Uri(_fixture.Http.BaseAddress!, path), o =>
@@ -135,14 +146,16 @@ public sealed class TestApi
         })
         .Build();
 
-    // Dữ liệu mẫu sạch + đăng nhập 3 tài khoản mẫu (gọi đầu mỗi bộ test để các bộ không ảnh hưởng nhau)
+    // Dữ liệu mẫu sạch + đăng nhập 3 tài khoản mẫu (gọi đầu mỗi bộ test để các bộ không ảnh hưởng nhau).
+    // GET /api/seed chỉ thêm khi DB trống (tạo cả tài khoản admin); xoá + tạo lại phải POST /api/seed/reset bằng admin
     public async Task<Accounts> ResetAsync()
     {
-        var seed = await Send(HttpMethod.Get, "/api/seed?reset=true");
+        await Send(HttpMethod.Get, "/api/seed");
+        var (adminToken, _) = await Login("admin@gmail.com", "admin123");
+        var seed = await Send(HttpMethod.Post, "/api/seed/reset", null, adminToken);
         if (seed.Code != HttpStatusCode.OK) throw new InvalidOperationException("Seed thất bại: " + seed.Body);
         var (userToken, user) = await Login("user@gmail.com", "123456");
         var (user2Token, user2) = await Login("user2@gmail.com", "123456");
-        var (adminToken, _) = await Login("admin@gmail.com", "admin123");
         return new Accounts(adminToken, userToken, user, user2Token, user2);
     }
 }

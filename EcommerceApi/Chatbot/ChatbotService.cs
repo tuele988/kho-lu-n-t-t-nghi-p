@@ -32,6 +32,8 @@ namespace EcommerceApi.Chatbot
         private static readonly HashSet<string> GenericWords = new()
         {
             "ao", "quan", "nam", "nu", "unisex", "cao", "den", "the", "thao", "so", "mi", "rong", "ong", "lo", "tay", "trang",
+            // Bỏ dấu thì trùng với từ hay gặp trong câu hỏi: có/cổ, nhất/nhạt, đồ/đỏ/đô, tui (tôi)/túi, hợp/hộp, màu/mẫu, đứng/dùng
+            "co", "nhat", "do", "tui", "hop", "mau", "dung",
         };
 
         private static readonly Dictionary<string, string> OrderStatusText = new(StringComparer.OrdinalIgnoreCase)
@@ -52,6 +54,7 @@ namespace EcommerceApi.Chatbot
         private readonly IntentClassifier _classifier;
         private readonly AppDbContext _db;
         private readonly float _threshold;
+        private List<Product>? _products; // danh sách sản phẩm của lần trả lời hiện tại (tải 1 lần / tin nhắn)
 
         public ChatbotService(IntentClassifier classifier, AppDbContext db, IConfiguration config)
         {
@@ -132,7 +135,16 @@ namespace EcommerceApi.Chatbot
         {
             var search = await SearchProductsAsync(message, onlySale: true);
             if (search.Products.Count == 0)
-                return new Answer("Hiện shop chưa có chương trình giảm giá nào, bạn theo dõi shop để nhận thông báo sale sớm nhất nhé!");
+            {
+                // Hỏi một loại hàng không có mẫu nào giảm giá: nói đúng là loại đó chưa sale, gợi ý các mẫu sale khác
+                var anySale = (await AllProductsAsync()).Where(IsOnSale).OrderByDescending(Discount).Take(MaxCards).ToList();
+                if (anySale.Count == 0)
+                    return new Answer("Hiện shop chưa có chương trình giảm giá nào, bạn theo dõi shop để nhận thông báo sale sớm nhất nhé!");
+                var kind = ProductQueryParser.Describe(new ProductQuery(search.Query.Category, null, null, null, ProductSort.Popular));
+                return new Answer(
+                    kind.Length > 0 ? $"Hiện {kind} chưa có mẫu nào giảm giá. Các sản phẩm khác đang sale:" : "🔥 Các sản phẩm đang giảm giá:",
+                    anySale.Select(ToCard).ToList());
+            }
             // Tiêu đề đã nói "đang giảm giá" nên bỏ điều kiện này khỏi phần mô tả
             return ProductListAnswer(search with { Query = search.Query with { OnSale = false } }, "🔥 Các sản phẩm đang giảm giá");
         }
@@ -145,7 +157,7 @@ namespace EcommerceApi.Chatbot
         {
             var query = ProductQueryParser.Parse(message);
             onlySale |= query.OnSale; // "có quần jean nào đang sale không"
-            var all = await _db.Products.AsNoTracking().ToListAsync();
+            var all = await AllProductsAsync();
             if (onlySale) all = all.Where(IsOnSale).ToList();
 
             var byName = MatchByName(all, message);
@@ -218,13 +230,20 @@ namespace EcommerceApi.Chatbot
             var normalized = TextNormalizer.Normalize(message);
             var words = normalized.Split(' ').ToHashSet();
             var bigrams = Bigrams(normalized).ToHashSet();
+            var typed = AccentedForms(message);
 
             var scored = products
                 .Select(p =>
                 {
                     var name = TextNormalizer.Normalize(p.Name);
-                    var nameWords = name.Split(' ').Where(words.Contains).Distinct().ToList();
-                    var specific = nameWords.Count(w => !GenericWords.Contains(w)) + Bigrams(name).Distinct().Count(bigrams.Contains);
+                    var nameForms = AccentedForms(p.Name);
+                    // Khách gõ CÓ dấu thì phải khớp đúng dấu: "rẻ nhất" không khớp "Xanh Nhạt", "có" không khớp "Khoá Cổ".
+                    // Gõ không dấu (hoặc từ sinh ra khi chuẩn hoá teencode) thì vẫn so như cũ
+                    bool Same(string w) => !typed.TryGetValue(w, out var forms)
+                        || forms.Any(f => f == TextNormalizer.RemoveDiacritics(f) || (nameForms.TryGetValue(w, out var nf) && nf.Contains(f)));
+                    var nameWords = name.Split(' ').Where(w => words.Contains(w) && Same(w)).Distinct().ToList();
+                    var specific = nameWords.Count(w => !GenericWords.Contains(w))
+                        + Bigrams(name).Distinct().Count(b => bigrams.Contains(b) && b.Split(' ').All(Same));
                     return (Product: p, Specific: specific, Score: specific * 2 + nameWords.Count);
                 })
                 .Where(x => x.Specific > 0)
@@ -235,12 +254,30 @@ namespace EcommerceApi.Chatbot
             return scored.Where(x => x.Specific == best).OrderByDescending(x => x.Score).Select(x => x.Product).ToList();
         }
 
+        // Từ đã bỏ dấu -> các cách viết có dấu xuất hiện trong câu ("nhat" -> {"nhất"}), để so dấu khi khách gõ có dấu
+        private static Dictionary<string, HashSet<string>> AccentedForms(string text)
+        {
+            var map = new Dictionary<string, HashSet<string>>();
+            foreach (var token in Regex.Split(text.ToLowerInvariant(), @"[^\p{L}\p{N}]+"))
+            {
+                if (token.Length == 0) continue;
+                var key = TextNormalizer.RemoveDiacritics(token);
+                if (!map.TryGetValue(key, out var set)) map[key] = set = new HashSet<string>();
+                set.Add(token);
+            }
+            return map;
+        }
+
         // Tối đa 3 sản phẩm khớp tên nhất (dùng cho hỏi size, chất liệu)
         private async Task<List<Product>> FindProductsAsync(string message)
         {
-            var products = await _db.Products.AsNoTracking().ToListAsync();
+            var products = await AllProductsAsync();
             return MatchByName(products, message).OrderByDescending(p => p.TotalSold).Take(3).ToList();
         }
+
+        // ChatbotService là Scoped (một lần xử lý tin nhắn) -> mỗi tin nhắn chỉ đọc bảng Products một lần
+        private async Task<List<Product>> AllProductsAsync() =>
+            _products ??= await _db.Products.AsNoTracking().ToListAsync();
 
         private static IEnumerable<string> Bigrams(string normalized)
         {

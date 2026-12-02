@@ -64,7 +64,7 @@ export default function Hero() {
         pagination={{ el: '.hero-progress', clickable: true, type: 'progressbar' }}
         className="hero-swiper"
       >
-        {SLIDES.map((slide, i) => (
+        {SLIDES.map((slide) => (
           <SwiperSlide key={slide.id}>
             <div className="max-w-7xl mx-auto px-6 pt-16 pb-20 md:pt-20 md:pb-24 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
 

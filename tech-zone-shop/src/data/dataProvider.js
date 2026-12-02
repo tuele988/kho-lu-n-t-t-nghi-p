@@ -71,7 +71,7 @@ const dataProvider = {
   update: (resource, params) => {
     // 🛠️ ĐÃ SỬA: Loại bỏ cả 'id' ảo và trường 'idProduct' gốc nếu có 
     // để tránh việc gửi 'idProduct' trong req.body lên, làm Prisma hiểu nhầm là bạn muốn cập nhật cả Khóa chính (Primary Key)
-    const { id, idProduct, ...dataToSend } = params.data;
+    const { id: _id, idProduct: _idProduct, ...dataToSend } = params.data;
 
     return httpClient(`${apiUrl}/${resource}/${params.id}`, {
       method: 'PUT',
@@ -83,7 +83,7 @@ const dataProvider = {
 
   create: (resource, params) => {
     // 🛠️ ĐÃ SỬA: Đảm bảo khi tạo mới không gửi kèm id linh tinh lên backend
-    const { id, idProduct, ...dataToSend } = params.data;
+    const { id: _id, idProduct: _idProduct, ...dataToSend } = params.data;
 
     return httpClient(`${apiUrl}/${resource}`, {
       method: 'POST',

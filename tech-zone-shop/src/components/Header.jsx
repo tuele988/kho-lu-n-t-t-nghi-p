@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { INK, NAVY, IVORY } from '../theme';
-import { userSession } from '../data/session';
 
 // Ô tìm kiếm sản phẩm (gõ không dấu cũng được)
 function SearchInput({ value, onChange, className = '' }) {
@@ -20,20 +19,9 @@ function SearchInput({ value, onChange, className = '' }) {
   );
 }
 
-export default function Header({ cartCount, onLogoClick, onCartClick, onLoginClick, onOrdersClick, search = '', onSearch }) {
-  const [user, setUser] = useState(null);
-
-  // Kiểm tra trạng thái đăng nhập khi Header mount; token hết hạn thì phiên tự xoá -> hiện nút Đăng nhập
-  useEffect(() => {
-    setUser(userSession.user());
-  }, []);
-
-  // Hàm xử lý đăng xuất nhanh
-  const handleLogout = () => {
-    userSession.clear();
-    setUser(null);
-    window.location.reload(); // Tải lại trang để cập nhật mọi trạng thái ẩn/hiện
-  };
+// user / onLogout do App quản lý: đăng nhập, đăng xuất cập nhật ngay, không cần tải lại trang
+export default function Header({ user, onLogout, cartCount, onLogoClick, onCartClick, onLoginClick, onOrdersClick, onSection, search = '', onSearch }) {
+  const handleLogout = onLogout;
 
   return (
     <header className="font-body sticky top-0 z-50 border-b" style={{ backgroundColor: IVORY, borderColor: '#E4DFD3' }}>
@@ -46,9 +34,10 @@ export default function Header({ cartCount, onLogoClick, onCartClick, onLoginCli
 
         {/* NAVIGATION */}
         <nav className="hidden lg:flex items-center space-x-10 text-xs font-semibold uppercase tracking-widest" style={{ color: INK }}>
-          <a href="#products" className="hover:opacity-60 transition">Trang Phục</a>
-          <a href="#bestsellers" className="hover:opacity-60 transition">Bán Chạy</a>
-          <a href="#" className="hover:opacity-60 transition">Hỗ Trợ</a>
+          {/* Ở trang khác (giỏ hàng, chi tiết...) thì về trang chủ rồi mới cuộn tới phần tương ứng */}
+          <button onClick={() => onSection?.('products')} className="uppercase tracking-widest hover:opacity-60 transition">Trang Phục</button>
+          <button onClick={() => onSection?.('bestsellers')} className="uppercase tracking-widest hover:opacity-60 transition">Bán Chạy</button>
+          <button onClick={() => onSection?.('footer')} className="uppercase tracking-widest hover:opacity-60 transition">Hỗ Trợ</button>
         </nav>
 
         {onSearch && <SearchInput value={search} onChange={onSearch} className="hidden md:block w-56 xl:w-72" />}

@@ -115,9 +115,12 @@ export const useComments = (productId) => {
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // Đổi sản phẩm: xoá bình luận cũ ngay và bỏ kết quả của request trước (tránh hiện bình luận của sản phẩm khác)
   useEffect(() => {
+    let cancelled = false;
+    setComments([]);
     if (!productId) {
-      setComments([]);
+      setLoading(false);
       return;
     }
 
@@ -128,13 +131,15 @@ export const useComments = (productId) => {
         return res.json();
       })
       .then((data) => {
-        setComments(data);
-        setLoading(false);
+        if (!cancelled) setComments(data);
       })
-      .catch((err) => {
-        console.error(err);
-        setLoading(false);
+      .catch((err) => console.error(err))
+      .finally(() => {
+        if (!cancelled) setLoading(false);
       });
+    return () => {
+      cancelled = true;
+    };
   }, [productId]);
 
   const createComment = async (commentData) => {
@@ -153,7 +158,8 @@ export const useComments = (productId) => {
 
       if (!res.ok) throw new Error('Không thể gửi bình luận');
       const newComment = await res.json();
-      setComments((prev) => [...prev, newComment]);
+      // Mới nhất lên đầu (giống thứ tự API trả); khách đánh giá lại thì thay đánh giá cũ của mình
+      setComments((prev) => [newComment, ...prev.filter((c) => c.id !== newComment.id)]);
       return { success: true, data: newComment };
     } catch (err) {
       console.error(err);

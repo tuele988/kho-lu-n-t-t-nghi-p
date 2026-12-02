@@ -13,8 +13,13 @@ public static class AuthOrderTests
         var Check = api.Check;
 
         // ===== SEED =====
-        var seed = await Send(HttpMethod.Get, "/api/seed?reset=true", null, null);
-        Check("Seed ?reset=true tạo lại sạch", seed.Code == HttpStatusCode.OK && Str(seed.Body, "addedProducts") == "30" && Str(seed.Body, "addedOrders") == "5" && Str(seed.Body, "addedComments") == "10",
+        Check("GET /api/seed?reset=true không xoá dữ liệu (→ 400)", (await Send(HttpMethod.Get, "/api/seed?reset=true", null, null)).Code == HttpStatusCode.BadRequest);
+        Check("Xoá + tạo lại dữ liệu khi chưa đăng nhập → 401", (await Send(HttpMethod.Post, "/api/seed/reset", null, null)).Code == HttpStatusCode.Unauthorized);
+        var (adminForSeed, _) = await api.Login("admin@gmail.com", "admin123");
+        var (userForSeed, _) = await api.Login("user@gmail.com", "123456");
+        Check("Khách gọi xoá + tạo lại dữ liệu → 403", (await Send(HttpMethod.Post, "/api/seed/reset", null, userForSeed)).Code == HttpStatusCode.Forbidden);
+        var seed = await Send(HttpMethod.Post, "/api/seed/reset", null, adminForSeed);
+        Check("Admin POST /api/seed/reset tạo lại sạch", seed.Code == HttpStatusCode.OK && Str(seed.Body, "addedProducts") == "30" && Str(seed.Body, "addedOrders") == "5" && Str(seed.Body, "addedComments") == "10",
             $"{Str(seed.Body, "addedProducts")} sản phẩm, {Str(seed.Body, "addedOrders")} đơn, {Str(seed.Body, "addedComments")} bình luận");
         var seed2 = await Send(HttpMethod.Get, "/api/seed", null, null);
         Check("Seed lần 2 không nhân bản dữ liệu", Str(seed2.Body, "addedProducts") == "0", Str(seed2.Body, "message"));

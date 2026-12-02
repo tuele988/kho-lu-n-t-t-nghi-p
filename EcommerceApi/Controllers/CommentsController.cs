@@ -58,25 +58,29 @@ namespace WebApi.Controllers
             if (!await _context.Products.AnyAsync(p => p.Id == dto.ProductId))
                 return NotFound(new { message = "Không tìm thấy sản phẩm" });
 
-            var comment = new Comment
+            // Mỗi khách chỉ có 1 đánh giá cho mỗi sản phẩm (DB có unique index UserId + ProductId):
+            // gửi lại thì sửa đánh giá cũ, không cộng thêm -> một người không kéo được điểm trung bình
+            var comment = await _context.Comments.FirstOrDefaultAsync(c => c.UserId == userId && c.ProductId == dto.ProductId);
+            var updated = comment != null;
+            if (comment == null)
             {
-                ProductId = dto.ProductId,
-                Content = content,
-                Rating = dto.Rating,
-                UserId = userId
-            };
-
-            _context.Comments.Add(comment);
+                comment = new Comment { ProductId = dto.ProductId, UserId = userId };
+                _context.Comments.Add(comment);
+            }
+            comment.Content = content;
+            comment.Rating = dto.Rating;
+            comment.CreatedAt = DateTime.UtcNow;
             await _context.SaveChangesAsync();
 
             var user = await _context.Users.FindAsync(userId);
-            return StatusCode(201, new
+            return StatusCode(updated ? 200 : 201, new
             {
                 comment.Id,
                 comment.Content,
                 comment.Rating,
                 comment.CreatedAt,
                 comment.ProductId,
+                Updated = updated,
                 User = new { name = user?.Name }
             });
         }

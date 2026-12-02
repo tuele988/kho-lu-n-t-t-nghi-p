@@ -1,5 +1,5 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { useProducts, useComments, CATEGORIES, fmt } from '../data/products';
+import { useComments, CATEGORIES, fmt } from '../data/products';
 import { userSession } from '../data/session';
 import { INK, RUST, NAVY } from '../theme';
 
@@ -41,7 +41,8 @@ const OptionChip = ({ label, selected, onClick }) => (
   </button>
 );
 
-export default function ProductDetail({ product, onBack, onAddToCart, cartQtyOf, onSelect, onNavigate }) {
+// allProducts: danh sách App vừa tải lại khi mở trang (một nguồn tồn kho chung với giỏ hàng)
+export default function ProductDetail({ product, allProducts = [], onBack, onAddToCart, cartQtyOf, onSelect, onNavigate }) {
   const [qty, setQty] = useState(1);
   const [selectedSize, setSelectedSize] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
@@ -51,8 +52,7 @@ export default function ProductDetail({ product, onBack, onAddToCart, cartQtyOf,
   const [rating, setRating] = useState(5);
   const [tryOnOpen, setTryOnOpen] = useState(false);
 
-  const { comments, commentsLoading, createComment } = useComments(product?.id);
-  const { products: allProducts, loading: productsLoading } = useProducts();
+  const { comments, loading: commentsLoading, createComment } = useComments(product?.id);
 
   // Đổi sang sản phẩm khác (từ "Sản phẩm liên quan") thì reset lựa chọn
   useEffect(() => {
@@ -64,10 +64,14 @@ export default function ProductDetail({ product, onBack, onAddToCart, cartQtyOf,
     setTryOnOpen(false);
   }, [product?.id]);
 
-  if (productsLoading) {
+  // Sản phẩm không còn (đã bị xoá) hoặc chưa có trong danh sách (vừa thêm, App đang tải lại): không để trắng trang
+  if (!product) {
     return (
-      <section className="font-body max-w-7xl mx-auto px-6 py-20">
-        <div className="text-center">Đang tải sản phẩm...</div>
+      <section className="font-body max-w-7xl mx-auto px-6 py-20 text-center" style={{ color: INK }}>
+        <p className="mb-6">Không tìm thấy sản phẩm này. Có thể sản phẩm đã ngừng bán hoặc danh sách đang được cập nhật.</p>
+        <button onClick={onBack} className="text-xs font-semibold uppercase tracking-widest px-6 py-3 text-white rounded-sm" style={{ backgroundColor: NAVY }}>
+          ← Quay lại danh sách
+        </button>
       </section>
     );
   }
@@ -76,8 +80,8 @@ export default function ProductDetail({ product, onBack, onAddToCart, cartQtyOf,
   const sizes = toOptions(specs.size);
   const colors = toOptions(specs.color);
 
-  // Tồn kho: ưu tiên bản vừa tải ở trang này (mới hơn danh sách tải lúc mở web)
-  const stock = allProducts?.find((p) => p.id === product.id)?.stock ?? product.stock ?? 0;
+  // Tồn kho: App tải lại danh sách mỗi lần mở trang chi tiết -> cùng một nguồn với giỏ hàng
+  const stock = product.stock ?? 0;
   const inCart = cartQtyOf ? cartQtyOf(product.id) : 0;
   const canAdd = Math.max(0, stock - inCart); // còn thêm được bao nhiêu vào giỏ
   const soldOut = stock <= 0;

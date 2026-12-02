@@ -122,9 +122,11 @@ namespace EcommerceApi.Chatbot
             var found = new List<(int Index, int Value)>();
             var taken = new List<(int Start, int End)>();
             bool Overlaps(int start, int length) => taken.Any(t => start < t.End && t.Start < start + length);
+            // Số ngay sau "size" / "sz" là size ("size 30", "size 30-32"), không phải tiền
+            bool AfterSizeWord(int index) => Regex.IsMatch(plain[..index], @"(size|sz)\s*$");
             void Add(Match m, double value)
             {
-                if (Overlaps(m.Index, m.Length) || value < 1000) return;
+                if (Overlaps(m.Index, m.Length) || value < 1000 || AfterSizeWord(m.Index)) return;
                 taken.Add((m.Index, m.Index + m.Length));
                 found.Add((m.Index, (int)Math.Round(value)));
             }
@@ -135,12 +137,19 @@ namespace EcommerceApi.Chatbot
                 if (m.Groups[2].Success) value += int.Parse(m.Groups[2].Value) * 100_000; // 1tr5 = 1.500.000
                 Add(m, value);
             }
-            foreach (Match m in ThousandRegex.Matches(plain)) Add(m, ToNumber(m.Groups[1].Value) * 1000);
+            // "k" vừa là nghìn vừa là "không": chỉ nhận là tiền khi ra từ 10.000đ ("có 2 màu k" không phải 2.000đ)
+            foreach (Match m in ThousandRegex.Matches(plain))
+            {
+                var thousands = ToNumber(m.Groups[1].Value);
+                if (thousands >= 10) Add(m, thousands * 1000);
+            }
             foreach (Match m in FullAmountRegex.Matches(plain)) Add(m, double.Parse(m.Value.Replace(".", "").Replace(",", ""), CultureInfo.InvariantCulture));
 
-            // Số trần không đơn vị đứng ngay trước "-" (vd "200-300k") cũng tính, quy đổi ở ParsePriceRange
-            var dash = Regex.Match(plain, @"(?<![\d.,])(\d{2,3})\s?-\s?\d");
-            if (dash.Success && !Overlaps(dash.Groups[1].Index, dash.Groups[1].Length))
+            // Số trần không đơn vị đứng ngay trước "-" (vd "200-300k") cũng tính, quy đổi ở ParsePriceRange.
+            // Chỉ khi số phía sau đã được nhận là tiền: "size 30-32" hay "30-32" không phải khoảng giá
+            var dash = Regex.Match(plain, @"(?<![\d.,])(\d{2,3})\s?-\s?(\d)");
+            if (dash.Success && !Overlaps(dash.Groups[1].Index, dash.Groups[1].Length) && !AfterSizeWord(dash.Index)
+                && found.Any(f => f.Index == dash.Groups[2].Index))
                 found.Add((dash.Index, int.Parse(dash.Groups[1].Value)));
 
             return found.OrderBy(f => f.Index).ToList();

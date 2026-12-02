@@ -68,6 +68,8 @@ export default function ProductsPage({ onLogout }) {
       .catch((err) => handleApiError(err, 'Không thể tải danh sách sản phẩm.'));
   };
 
+  // Chỉ tải một lần khi mở trang (fetchProducts không đổi giữa các lần render cần theo dõi)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { fetchProducts(); }, []);
 
   const openCreate = () => {

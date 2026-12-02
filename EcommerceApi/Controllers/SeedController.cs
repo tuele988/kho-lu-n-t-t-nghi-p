@@ -1,4 +1,5 @@
 ﻿using BCrypt.Net;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApi.Data;
@@ -24,10 +25,28 @@ namespace WebApi.Controllers
             _env = env;
         }
 
+        // GET /api/seed: chỉ THÊM dữ liệu mẫu khi chưa có (không xoá gì) -> mở trình duyệt gọi được, kể cả lúc DB trống chưa có admin
         [HttpGet]
         public async Task<IActionResult> Seed([FromQuery] bool reset = false)
         {
             if (!_env.IsDevelopment()) return NotFound();
+            // Xoá dữ liệu không được làm bằng GET: một trang web lạ chỉ cần <img src=".../api/seed?reset=true"> là xoá sạch
+            if (reset)
+                return BadRequest(new { message = "Muốn xoá dữ liệu cũ và tạo lại, gọi POST /api/seed/reset bằng tài khoản admin." });
+            return await RunSeedAsync(reset: false);
+        }
+
+        // POST /api/seed/reset (admin): xoá sản phẩm, đơn hàng, bình luận rồi tạo lại dữ liệu mẫu
+        [Authorize(Roles = "admin")]
+        [HttpPost("reset")]
+        public async Task<IActionResult> Reset()
+        {
+            if (!_env.IsDevelopment()) return NotFound();
+            return await RunSeedAsync(reset: true);
+        }
+
+        private async Task<IActionResult> RunSeedAsync(bool reset)
+        {
 
             // Chặn 2 request seed chạy cùng lúc
             if (!await _lock.WaitAsync(0))
@@ -47,7 +66,7 @@ namespace WebApi.Controllers
                 {
                     message = products.Count > 0
                         ? "✅ Seed data thành công!"
-                        : "Đã có sản phẩm nên không tạo lại. Gọi /api/seed?reset=true để xoá dữ liệu cũ và tạo lại.",
+                        : "Đã có sản phẩm nên không tạo lại. Muốn xoá dữ liệu cũ và tạo lại: POST /api/seed/reset (tài khoản admin).",
                     addedProducts = products.Count,
                     addedOrders = orders,
                     addedComments = comments,

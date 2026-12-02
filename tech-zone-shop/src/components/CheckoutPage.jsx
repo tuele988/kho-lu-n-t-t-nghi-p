@@ -93,7 +93,7 @@ const EditableItemLine = ({ item, sizes, colors, error, onChange }) => (
   </div>
 );
 
-export default function CheckoutPage({ cart, total, onBack, onDone, onStockChanged }) {
+export default function CheckoutPage({ cart, total, onBack, onDone, onOrderPlaced, onStockChanged }) {
   const [form, setForm] = useState({ name: '', phone: '', address: '', note: '' });
   const [errors, setErrors] = useState({});
   const [itemErrors, setItemErrors] = useState({});
@@ -101,6 +101,7 @@ export default function CheckoutPage({ cart, total, onBack, onDone, onStockChang
   const [placing, setPlacing] = useState(false);
   const [serverError, setServerError] = useState('');
   const [orderCode, setOrderCode] = useState('');
+  const [placedOrder, setPlacedOrder] = useState(null); // đơn server trả về (giá, tổng tiền do server tính)
 
   const { products, reload: reloadProducts } = useProducts();
 
@@ -157,6 +158,7 @@ export default function CheckoutPage({ cart, total, onBack, onDone, onStockChang
       needed[pid] = (needed[pid] || 0) + item.qty;
     });
     items.forEach((item) => {
+      if (item.missing) itemErr[item._key] = 'Sản phẩm đã ngừng bán, vui lòng quay lại giỏ hàng để xóa';
       const stock = products?.find((p) => p.id === (item.productId ?? item.id))?.stock;
       if (!itemErr[item._key] && stock != null && needed[item.productId ?? item.id] > stock) {
         itemErr[item._key] = stock <= 0 ? 'Sản phẩm đã hết hàng' : `Chỉ còn ${stock} sản phẩm trong kho`;
@@ -196,7 +198,9 @@ export default function CheckoutPage({ cart, total, onBack, onDone, onStockChang
     setPlacing(false);
 
     if (result.success) {
+      setPlacedOrder(result.data);
       setOrderCode(result.data.id.substring(0, 8).toUpperCase());
+      onOrderPlaced?.(); // App xoá giỏ ngay, không đợi khách bấm "Về trang chủ"
     } else if (result.outOfStock) {
       // Người khác vừa mua mất hàng: đánh dấu đúng dòng thiếu, tải lại tồn kho cho trang này và cả shop
       const itemErr = {};
@@ -239,14 +243,17 @@ export default function CheckoutPage({ cart, total, onBack, onDone, onStockChang
             className="rounded-sm p-5 mb-8 text-left space-y-2"
             style={{ backgroundColor: '#FFFFFF', border: `1px solid ${SAND}` }}
           >
-            {items.map((item) => <ItemLine key={item._key} item={item} />)}
+            {/* Hiển thị đúng đơn server đã lưu (giỏ đã được xoá; giá / tổng tiền là số server tính) */}
+            {(placedOrder?.items ?? []).map((i) => (
+              <ItemLine key={i.id} item={{ name: i.productName, qty: i.quantity, price: i.price, size: i.size, color: i.color }} />
+            ))}
             <div className="border-t pt-3 mt-3 flex justify-between font-semibold" style={{ borderColor: SAND }}>
               <span style={{ color: INK }}>Tổng cộng</span>
-              <span style={{ color: RUST }}>{fmt(total)}</span>
+              <span style={{ color: RUST }}>{fmt(placedOrder?.totalAmount ?? total)}</span>
             </div>
           </div>
 
-          {/* onDone nên xoá giỏ hàng và về trang chủ */}
+          {/* Giỏ đã được xoá ngay khi đặt hàng thành công; nút này chỉ quay về trang chủ */}
           <button
             onClick={onDone}
             className="text-white text-sm font-semibold uppercase tracking-widest py-3.5 px-8 rounded-sm transition-opacity hover:opacity-90"

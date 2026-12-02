@@ -96,7 +96,7 @@ Migration `20261201094650_AddProductStock` gồm:
 - `OrderItems.Size` / `OrderItems.Color` (thêm bằng `ADD COLUMN IF NOT EXISTS`). Hai cột này có trong model từ đầu nhưng migration `InitialCreate` bị thiếu.
 - Không tạo cột `xmin`, vì Npgsql tự bỏ qua cột hệ thống.
 
-Dữ liệu mẫu (`GET /api/seed?reset=true`): mỗi sản phẩm có từ 15 đến 50 cái. Riêng **"Áo Khoác Lông Cừu Xanh Navy" còn đúng 1** (để thử hai người cùng mua) và **"Áo Polo Phối Màu Trắng Xám" = 0** (hết hàng).
+Dữ liệu mẫu (`GET /api/seed` khi DB trống, hoặc `POST /api/seed/reset` bằng tài khoản admin): mỗi sản phẩm có từ 15 đến 50 cái. Riêng **"Áo Khoác Lông Cừu Xanh Navy" còn đúng 1** (để thử hai người cùng mua) và **"Áo Polo Phối Màu Trắng Xám" = 0** (hết hàng).
 
 ## 5. Kết quả kiểm thử
 

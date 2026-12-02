@@ -113,7 +113,9 @@ export default function CartPage({ cart, onClear, onUpdateQty, onRemove, total, 
                       {/* Kho đã giảm sau khi khách bỏ vào giỏ (người khác mua mất) */}
                       {item.qty > max && (
                         <p className="text-xs mt-2" style={{ color: RUST }} role="alert">
-                          {max <= 0 ? 'Sản phẩm đã hết hàng, vui lòng xóa khỏi giỏ' : `Chỉ còn ${max} sản phẩm, vui lòng giảm số lượng`}
+                          {item.missing
+                            ? 'Sản phẩm đã ngừng bán, vui lòng xóa khỏi giỏ'
+                            : max <= 0 ? 'Sản phẩm đã hết hàng, vui lòng xóa khỏi giỏ' : `Chỉ còn ${max} sản phẩm, vui lòng giảm số lượng`}
                         </p>
                       )}
                     </div>
