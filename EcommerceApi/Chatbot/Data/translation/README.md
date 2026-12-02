@@ -21,7 +21,7 @@ Ví dụ (`Id` = 1 và 2):
 cd EcommerceApi/Chatbot/Data/tools
 
 # 1. Lấy mẫu: 150 câu / ý định của shop (bỏ câu tục tĩu – tag W, bỏ câu trùng, seed = 42), chia 4 phần
-python sample_bitext.py <đường dẫn file Bitext .csv> ../translation 4
+python sample_bitext.py ../source/bitext-retail-ecommerce-llm-chatbot-training-dataset.csv.gz ../translation 4
 #    -> ../translation/all_en.tsv, chunk1_en.tsv ... chunk4_en.tsv
 
 # 2. Dịch: mỗi file chunkN_en.tsv -> chunkN_vi.tsv (giữ nguyên cột Id)
@@ -31,8 +31,9 @@ python build_intents.py ../translation cau_tu_viet.tsv ../intents.tsv
 #    -> "1550 câu (1350 câu Bitext đã dịch + câu tự viết), bỏ 53 câu trùng -> 1497 câu"
 ```
 
-File Bitext gốc (khoảng 41 MB, 44.884 câu) **không đưa vào repo**. Tải ở
-[Bitext Retail E-commerce LLM Chatbot Training Dataset](https://huggingface.co/datasets/bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset) (mục *Files and versions*, file `.csv`).
+File Bitext gốc (44.884 câu) có sẵn trong repo, dạng nén: `../source/bitext-retail-ecommerce-llm-chatbot-training-dataset.csv.gz` (5,9 MB; giải nén ra 41 MB).
+Tải trực tiếp: https://huggingface.co/datasets/bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset/resolve/main/bitext-retail-ecommerce-llm-chatbot-training-dataset.csv
+(trang bộ dữ liệu: https://huggingface.co/datasets/bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset).
 
 **Đã kiểm tra tái lập:**
 - Chạy bước 1 trên file Bitext gốc ra `all_en.tsv` và 4 file `chunkN_en.tsv` **giống hệt từng byte** các file trong thư mục này.

@@ -115,6 +115,8 @@ chào shop	chao_hoi	tu_viet
 
 Cột `Source` và `Original` chỉ để truy vết nguồn gốc, mô hình chỉ dùng `Text` và `Label`.
 
+Toàn bộ file dữ liệu (file Bitext gốc, bản dịch, dữ liệu thí nghiệm) và cách train trên máy khác: [`Data/README.md`](Data/README.md).
+
 **Dữ liệu trung gian của bước dịch** nằm ở [`Data/translation/`](Data/translation/README.md): 1.350 câu tiếng Anh đã lấy mẫu
 (`all_en.tsv`, `chunk1-4_en.tsv`) và bản dịch tiếng Việt (`chunk1-4_vi.tsv`). Chạy lại `sample_bitext.py` và `build_intents.py`
 cho ra đúng từng byte các file hiện có, tức là `intents.tsv` tái lập được hoàn toàn.

@@ -1,5 +1,5 @@
 # Lấy mẫu câu từ Bitext Retail E-commerce cho các ý định của shop (bỏ câu tục tĩu - tag W)
-import csv, sys, random, os
+import csv, gzip, sys, random, os
 MAPPING = {
     "tra_cuu_don":  ["track_order", "track_delivery", "order_history"],
     "huy_doi_don":  ["cancel_order", "change_order"],
@@ -15,7 +15,9 @@ MAPPING = {
 PER_INTENT = 150
 src, out_dir, chunks = sys.argv[1], sys.argv[2], int(sys.argv[3])
 rng = random.Random(42)
-rows = [r for r in csv.DictReader(open(src, encoding="utf-8")) if "W" not in r["tags"]]
+# Đọc được cả file .csv tải về lẫn bản nén .csv.gz có sẵn trong repo (Data/source/)
+opener = gzip.open if src.endswith(".gz") else open
+rows = [r for r in csv.DictReader(opener(src, "rt", encoding="utf-8")) if "W" not in r["tags"]]
 by_intent = {}
 for r in rows:
     by_intent.setdefault(r["intent"], []).append(r["instruction"].strip())
