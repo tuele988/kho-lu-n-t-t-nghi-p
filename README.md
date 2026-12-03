@@ -107,7 +107,8 @@ Kết quả gần nhất: **20/20 test đạt** (8 nhóm tích hợp với 108 k
 
 | Tài liệu | Nội dung |
 |---|---|
-| [`EcommerceApi/Chatbot/README.md`](EcommerceApi/Chatbot/README.md) | Dữ liệu, các bước train, đánh giá (CV, tập độc lập), so sánh thuật toán, ablation, học từ chat thật |
+| [`TAI_LIEU_HOC.md`](TAI_LIEU_HOC.md) | **Bắt đầu từ đây**: các công nghệ dùng trong đồ án, kiến thức AI từ cơ bản (túi từ, softmax, đánh giá), bài tập tự làm, câu hỏi tự kiểm tra |
+| [`EcommerceApi/Chatbot/README.md`](EcommerceApi/Chatbot/README.md) | Dữ liệu, các bước train, đánh giá (CV, tập độc lập), so sánh thuật toán, ablation, học từ chat thật; **mục 9: phân tích cốt lõi phần huấn luyện** (để trình bày / bảo vệ) |
 | [`EcommerceApi/README_TON_KHO.md`](EcommerceApi/README_TON_KHO.md) | Tồn kho, xử lý nhiều người mua cùng lúc (UPDATE có điều kiện, FOR UPDATE, xmin) |
 | [`EcommerceApi/README_CSDL.md`](EcommerceApi/README_CSDL.md) | Sơ đồ quan hệ, ràng buộc, các chỗ đã sửa trong thiết kế CSDL |
 | [`EcommerceApi/README_THONG_KE.md`](EcommerceApi/README_THONG_KE.md) | Cách tính các chỉ số trang Tổng quan |

@@ -3,6 +3,7 @@
 Bot tự động trả lời khách trong khung chat của shop. Mỗi tin nhắn của khách được **mô hình ML.NET** đoán xem khách
 đang muốn gì (ý định / intent), sau đó bot trả lời theo ý định đó – có truy vấn dữ liệu thật (giá sản phẩm, đơn hàng).
 Nếu mô hình không đủ chắc chắn, bot chuyển câu hỏi cho nhân viên (admin) qua SignalR.
+Phân tích tóm tắt phần huấn luyện (để trình bày / bảo vệ): xem [mục 9](#9-phân-tích-cốt-lõi-phần-huấn-luyện).
 
 ```
 Khách gõ "hoodie giá bn"
@@ -503,3 +504,123 @@ IntentClassifier.Train(feedback): intents.tsv + câu đã gán nhãn ──► 5
 **Kết quả kiểm thử** (`EcommerceApi.Tests`, nhóm 7): khách gõ *"ship ra dao pq thi tinh bn tien vay shop"*,
 bot đoán **Hỏi giá** (tin cậy 0,50, nên đưa vào danh sách cần xem). Admin gán nhãn **Phí ship** và train lại (1 497 → 1 498 câu,
 độ chính xác CV giữ 96,4 %). Sau đó mô hình phân loại đúng câu này là **Phí ship** với độ tin cậy 0,84.
+
+## 9. Phân tích cốt lõi phần huấn luyện
+
+Mục này gom các mục 2–8 thành một mạch giải thích để trình bày / bảo vệ: mô hình học cái gì, học như thế nào,
+vì sao chọn cách này, và giới hạn của nó.
+
+### 9.1. AI làm gì – không làm gì
+
+Mô hình **không sinh câu trả lời** (không phải mô hình ngôn ngữ kiểu ChatGPT). Nó chỉ làm **phân loại ý định**:
+đọc câu khách hỏi và chọn 1 trong **13 nhãn**. Câu trả lời lấy từ database (giá, đơn hàng, size) hoặc câu mẫu trong
+`ChatbotService.cs`.
+
+> **AI = hiểu khách muốn gì. Database = trả lời đúng số liệu thật.** Vì vậy bot không "bịa" giá hay trạng thái đơn,
+> và admin sửa giá thì bot trả lời giá mới ngay mà không cần train lại.
+
+### 9.2. Luồng huấn luyện
+
+```
+intents.tsv (1.497 câu, 13 nhãn) ─┐
+câu chat thật admin đã gán nhãn ──┴─► MergeFeedback        nhãn admin thắng khi trùng câu
+                                   ► ApplyClassWeights     cân bằng lớp
+                                   ► TextNormalizer        bỏ dấu, teencode
+                                   ► MapValueToKey         nhãn chữ → số
+                                   ► FeaturizeText         câu → vector n-gram
+                                   ► SdcaMaximumEntropy    học trọng số
+                                   ► MapKeyToValue         số → nhãn chữ
+                                   ► 5-fold CV + tập độc lập (đánh giá)
+                                   ► Fit toàn bộ dữ liệu → intent_model.zip + intent_model.report.json
+```
+
+Code: `IntentClassifier.Train` và `IntentClassifier.BuildPipeline`.
+
+### 9.3. Từng bước và lý do
+
+**a) Dữ liệu và phản hồi của admin** (`LoadRows`, `MergeFeedback`). Mô hình chỉ đọc cột 1 (câu) và cột 2 (nhãn) của
+`intents.tsv`. Câu chat thật do admin gán nhãn được gộp thêm; câu nào trùng (sau chuẩn hoá) với câu có sẵn thì **nhãn
+của admin thắng**, vì đó chính là chỗ bot đã hiểu sai cần sửa.
+
+**b) Cân bằng lớp** (`ApplyClassWeights`). Dữ liệu lệch: 9 ý định có 138–167 câu (từ Bitext), 4 ý định chỉ có 17–20 câu
+(tự viết). Trọng số mỗi câu = số câu của ý định nhiều nhất / số câu của ý định đó:
+
+| Ý định | Số câu | Trọng số |
+|---|---|---|
+| `phi_ship` (nhiều nhất) | 167 | 1,00 |
+| `huy_doi_don` | 147 | 1,14 |
+| `khuyen_mai` | 138 | 1,21 |
+| `chao_hoi`, `cam_on`, `hoi_size` | 20 | 8,35 |
+| `hoi_gia` | 17 | 9,82 |
+
+Tổng trọng số mỗi ý định bằng nhau, nên mô hình không "lười" chỉ đoán các ý định nhiều câu.
+
+**c) Chuẩn hoá tiếng Việt** (`TextNormalizer`): chữ thường → bỏ dấu (`đ → d`) → bỏ ký tự đặc biệt → thay teencode.
+`"Giá bao nhiêu?"`, `"gia bao nhieu"`, `"gia bn"` đều thành `gia bao nhieu`. Cùng một hàm được dùng **lúc train và lúc
+dự đoán**; nếu hai lúc chuẩn hoá khác nhau thì mô hình gặp toàn từ lạ (lỗi *train/serve skew*).
+
+**d) Biến câu thành vector** (`FeaturizeText`). Ví dụ với `gia bao nhieu` (minh hoạ; ML.NET còn thêm ký tự đánh dấu
+đầu / cuối câu):
+
+| Loại đặc trưng | Các phần tử sinh ra | Tác dụng |
+|---|---|---|
+| N-gram từ 1 | `gia`, `bao`, `nhieu` | Từ khoá của ý định |
+| N-gram từ 2 | `gia bao`, `bao nhieu` | Giữ một phần ngữ cảnh ("bao nhieu" khác "bao" đứng riêng) |
+| N-gram ký tự 3 | `gia`, `ia␣`, `a␣b`, …, `nhi`, `hie`, `ieu` | Chịu lỗi gõ: "nhiu" vẫn chung mảnh `nhi` với "nhieu" |
+
+Mỗi n-gram là một chiều của vector; giá trị là số lần xuất hiện, rồi vector được chuẩn hoá độ dài (L2). Vector có hàng
+nghìn chiều nhưng rất **thưa** (mỗi câu chỉ khác 0 ở vài chục chiều).
+
+**e) Thuật toán SDCA Maximum Entropy** = **hồi quy logistic đa lớp (softmax regression)**:
+
+- Mỗi ý định *k* có vector trọng số **wₖ** và hệ số chặn *bₖ*; điểm của ý định *k* là `zₖ = wₖ · x + bₖ`.
+- Softmax đổi 13 điểm thành 13 **xác suất** có tổng bằng 1: `P(k | x) = e^zₖ / Σⱼ e^zⱼ`.
+- Huấn luyện = tìm **w** để cực tiểu `Σᵢ weightᵢ · (−log P(yᵢ | xᵢ)) + điều chuẩn`, tức là gán xác suất cao nhất cho
+  nhãn đúng, có nhân trọng số lớp ở bước b. **SDCA** (Stochastic Dual Coordinate Ascent) là phương pháp tối ưu bài toán
+  này, hội tụ nhanh trên dữ liệu thưa và nhiều chiều như văn bản.
+- Hiểu trực quan: sau khi train, n-gram `bao nhieu` có trọng số dương lớn ở `hoi_gia`, còn `phi ship` có trọng số lớn
+  ở `phi_ship`; câu mới được cộng điểm theo các n-gram nó chứa.
+
+**f) Đánh giá trước, lưu sau.** 5-fold CV cho mỗi câu được dự đoán đúng 1 lần khi nó *không* nằm trong dữ liệu train
+(`OutOfFold`), từ đó tính Accuracy, P/R/F1 từng ý định, Macro-F1, ma trận nhầm lẫn. Tập `eval_thuc_te.tsv` (28 câu kiểu
+khách thật) không bao giờ dùng để train. Sau cùng mới `Fit` trên toàn bộ dữ liệu và lưu model.
+`MLContext(seed: 42)` + SDCA 1 luồng → train lại luôn ra cùng mô hình, cùng số liệu.
+
+### 9.4. Lúc khách chat
+
+1. `IntentClassifier.Predict`: chuẩn hoá câu → 13 xác suất → **độ tin cậy = xác suất lớn nhất**.
+2. Độ tin cậy < **0,5** hoặc ý định `gap_nhan_vien` → chuyển admin qua SignalR (trừ câu có điều kiện sản phẩm rõ ràng
+   như "áo khoác dưới 200k": vẫn tìm sản phẩm).
+3. Đủ chắc → hàm trả lời theo ý định, đọc dữ liệu thật từ database (mục 3, bước 7).
+4. Train lại khi đang chạy: model mới thay vào `PredictionEngine` trong `lock` (`SetModel`), không cần khởi động lại server.
+
+**Vì sao SDCA chứ không phải Perceptron** (hai thuật toán gần bằng nhau, mục 4.3): Perceptron chỉ trả điểm số, không phải
+**xác suất**, nên không áp được ngưỡng 0,5 để quyết định chuyển nhân viên. SDCA Maximum Entropy trả đúng xác suất bot cần.
+
+### 9.5. Kết quả chính
+
+| | Accuracy | Macro-F1 |
+|---|---|---|
+| 5-fold CV, seed 42 (1.497 câu) | 96,4 % | 93,5 % |
+| 5-fold CV, trung bình 5 seed | 96,4 ± 0,1 % | 93,8 ± 0,2 % |
+| Tập độc lập (28 câu) | 96,4 % | 95,9 % |
+
+- Câu sai duy nhất ở tập độc lập có độ tin cậy 45 % < 0,5 → bot chuyển nhân viên, không trả lời sai cho khách.
+- So sánh thuật toán (CV Macro-F1): SDCA 93,8 % > Perceptron 93,3 % > L-BFGS 88,6 % > Naive Bayes 60,8 %.
+- Ablation trên tập kiểu khách thật: **bỏ chuẩn hoá tiếng Việt giảm 6,4 điểm**, bỏ n-gram ký tự giảm 2,8 điểm.
+
+### 9.6. Giới hạn và câu hội đồng dễ hỏi
+
+| Giới hạn | Thực tế | Cách trả lời / hướng cải tiến |
+|---|---|---|
+| Dữ liệu chủ yếu **dịch máy** từ Bitext | Văn phong chưa hoàn toàn giống khách Việt | Đã bù bằng 200 câu tự viết, tập kiểm tra kiểu khách thật và vòng học từ chat thật (mục 8) |
+| Tập kiểm tra độc lập chỉ **28 câu** | Sai 1 câu = lệch 3,6 % | Lấy CV 5-fold × 5 seed làm số chính; tập 28 câu để kiểm tra với câu ngoài đời |
+| 4 ý định chỉ có 17–20 câu | `chao_hoi`, `hoi_gia`, `cam_on` có F1 thấp nhất (72,7 %, 87,5 %, 89,5 %) | Đã dùng trọng số lớp; cần thu thêm câu từ chat thật |
+| **Túi n-gram** không hiểu thứ tự từ và phủ định | "không muốn hủy đơn" vẫn có thể ra `huy_doi_don` | Ngưỡng tin cậy + chuyển nhân viên là lưới an toàn; hướng mở rộng: mô hình ngữ cảnh (`TextClassification` / NAS-BERT của ML.NET) |
+| Bỏ dấu làm trùng từ ("bán", "bạn" → `ban`) | Mất một ít thông tin | Ablation cho thấy lợi nhiều hơn hại (+6,4 điểm), vì khách hay gõ không dấu |
+| **Ngưỡng 0,5** chọn tay | Chưa tối ưu theo dữ liệu | Hướng cải tiến: quét ngưỡng 0,3–0,8, chọn theo tỉ lệ trả lời sai / tỉ lệ chuyển nhân viên mong muốn |
+| Ý định ngoài 13 nhãn (ví dụ hỏi chất liệu) | Mô hình không biết | Xử lý bằng từ khoá trước khi gọi mô hình (`MaterialRegex` trong `ChatbotService`) |
+
+**Tóm tắt một câu:** câu khách hỏi → chuẩn hoá tiếng Việt → vector n-gram từ và ký tự → hồi quy logistic đa lớp (SDCA)
+có cân bằng lớp → xác suất 13 ý định → dưới 0,5 thì chuyển người thật, trên 0,5 thì trả lời bằng dữ liệu thật; admin gán
+nhãn câu bot hiểu sai để train lại, tạo thành vòng học liên tục.
