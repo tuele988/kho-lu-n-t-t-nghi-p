@@ -5,6 +5,12 @@ Phần AI (mục 3) được viết kỹ nhất vì đó là trọng tâm của 
 
 Mỗi mục đều có: **kiến thức nền** → **dùng ở đâu trong đồ án** (file / hàm) → **cách tự thử**.
 
+**Nguồn kiến thức:** mỗi mục có dòng **Nguồn** trỏ tới danh mục tham khảo ở mục 8, ví dụ [1] là giáo trình
+*Speech and Language Processing* của Đại học Stanford, [7] là tài liệu chính thức của Microsoft về ML.NET.
+Các nguồn trong mục 8.1 đã được mở ra đối chiếu từng ý (ngày 04/12/2026). Một số chi tiết của ML.NET được kiểm tra trực
+tiếp bằng code trên thư viện `Microsoft.ML` 5.0.1 (mục 8.2). Chỗ nào các nguồn nói khác nhau, tài liệu ghi rõ cả hai ý
+(xem mục 3.8.3).
+
 ---
 
 ## 0. Lộ trình học đề xuất
@@ -130,6 +136,8 @@ Các cách làm chatbot, từ đơn giản đến phức tạp:
 | Học vẹt (overfitting) | Nhớ thuộc lòng dữ liệu train nhưng gặp câu mới thì sai | Bài tập 1: 12 câu mà tin cậy 100 % là dấu hiệu |
 | Học chưa tới (underfitting) | Mô hình quá đơn giản, sai cả trên dữ liệu train | L-BFGS với điều chuẩn mặc định (mục 3.6.6) |
 
+**Nguồn:** [6] (Google ML Crash Course – mô-đun *Datasets, generalization, and overfitting*), [1] chương 4.
+
 ### 3.3. Dữ liệu – phần quyết định chất lượng mô hình
 
 **Nguồn:**
@@ -163,6 +171,11 @@ Các cách làm chatbot, từ đơn giản đến phức tạp:
   Thí nghiệm (chạy riêng, chưa đưa vào repo) trên Bitext tiếng Anh: 1.350 câu đạt 99,4 %, toàn bộ 9.779 câu đạt 99,7 %
   → lấy mẫu 150 câu / ý định là đủ đại diện cho Bitext.
 
+**Nguồn:** [16] (bộ dữ liệu Bitext), [5] (chia dữ liệu, phân tầng), [6] (chia train / validation / test).
+Ghi chú: số câu (44.884), số ý định (46) và các cột của Bitext đã được kiểm tra trực tiếp trên file gốc trong repo
+(`Data/source/*.csv.gz`); trang Hugging Face bị mạng công ty chặn khi kiểm tra lại, nên giấy phép CDLA-Sharing 1.0 lấy theo
+trang bộ dữ liệu lúc tải về – nên mở lại trang [16] ở mạng khác để chụp màn hình đưa vào báo cáo.
+
 ### 3.4. Tiền xử lý tiếng Việt (`TextNormalizer.cs`)
 
 Khách gõ rất nhiều kiểu: `"Giá bao nhiêu?"`, `"gia bao nhieu"`, `"gia bn"`. Với máy, `giá` và `gia` là 2 từ khác nhau
@@ -180,6 +193,9 @@ hoàn toàn. Chuẩn hoá đưa mọi kiểu viết về **một dạng**:
 
 **Đánh đổi:** bỏ dấu làm `bán` và `bạn` cùng thành `ban`. Nhưng thực nghiệm cho thấy lợi nhiều hơn hại: bỏ bước chuẩn
 hoá thì độ chính xác trên câu kiểu khách thật **giảm 6,4 điểm** (95,7 → 89,3 %), vì khách hay gõ không dấu.
+
+**Nguồn:** [15] (`String.Normalize`, dạng FormD tách chữ và dấu). Bước 1–4 là thiết kế riêng của đồ án; hiệu quả được
+chứng minh bằng thí nghiệm ablation (mục 3.8.5), không lấy từ tài liệu nào.
 
 **Tự thử:** thêm `["bh"] = "bao gio"` vào từ điển `Teencode`, chạy lại backend rồi bấm "Huấn luyện lại" ở trang admin
 (backend chỉ tự train khi `intents.tsv` mới hơn file model, sửa code chuẩn hoá thì phải train lại bằng tay).
@@ -222,11 +238,21 @@ Cắt từ thành các mảnh 3 ký tự: `nhieu` → `nhi`, `hie`, `ieu`. Khác
 `nhi` với `nhieu`, nên mô hình vẫn nhận ra phần nào. Đồ án dùng **3-gram ký tự**. Thực nghiệm: bỏ phần này thì câu kiểu khách
 thật giảm 2,8 điểm.
 
+Kiểm tra trực tiếp trên ML.NET (mục 8.2): câu `gia bn` cho ra đúng 6 mảnh, ML.NET tự thêm ký tự **đầu câu** `␂`, **cuối câu**
+`␃` và coi khoảng trắng `␠` là một ký tự:
+
+```
+␂gi | gia | ia␠ | a␠b | ␠bn | bn␃
+```
+
 #### 3.5.4. Chuẩn hoá độ dài vector (L2)
 
 Câu dài có nhiều từ hơn nên các số lớn hơn. Để câu dài / ngắn công bằng, vector được chia cho độ dài của nó:
 `‖v‖ = √(v₁² + v₂² + …)`. Ví dụ C1 có 5 đặc trưng 1-gram + 2-gram, mỗi cái = 1 → độ dài `√5 ≈ 2,236` → mỗi số thành
 `1 / 2,236 ≈ 0,447`.
+
+Kiểm tra trên ML.NET: mặc định `Norm = L2`, trọng số `Weighting = Tf` (đếm số lần xuất hiện). Với 6 mảnh của `gia bn` ở
+trên, mỗi giá trị là `1/√6 ≈ 0,408` và tổng bình phương đúng bằng 1.
 
 #### 3.5.5. Vector thưa (sparse)
 
@@ -236,6 +262,9 @@ dạng thưa (chỉ lưu các ô khác 0) nên vẫn nhanh.
 > Vì sao không dùng word embedding (word2vec, BERT)? Embedding hiểu từ đồng nghĩa tốt hơn, nhưng cần mô hình huấn luyện
 > sẵn cho tiếng Việt (nặng, vài trăm MB). Với 13 ý định có từ khoá khá rõ, túi n-gram đã đạt 96 % – đủ cho bài toán.
 > Đây là hướng phát triển nêu trong báo cáo.
+
+**Nguồn:** [3] mục 8.2.3 (túi từ bỏ qua thứ tự từ; bigram giữ một phần thứ tự; n-gram ký tự "chịu được lỗi chính tả";
+ma trận thưa vì phần lớn giá trị bằng 0), [8] (`FeaturizeText` đếm n-gram từ và ký tự, có chuẩn hoá vector), mục 8.2.
 
 ### 3.6. Mô hình: hồi quy logistic đa lớp (SDCA Maximum Entropy)
 
@@ -270,6 +299,10 @@ P(k | x) = e^zₖ / (e^z₁ + e^z₂ + … + e^z₁₃)
 Với 2 lớp, softmax trở thành hàm **sigmoid** `σ(z) = 1 / (1 + e^−z)` – đó là hồi quy logistic nhị phân quen thuộc.
 "Maximum Entropy" (MaxEnt) là tên gọi khác của hồi quy logistic đa lớp trong xử lý ngôn ngữ.
 
+**Nguồn:** [1] mục 4.7 (multinomial logistic regression còn gọi là softmax regression; tài liệu NLP cũ gọi là *maxent
+classifier*; công thức `softmax(Wx + b)`), [7] (Microsoft mô tả `SdcaMaximumEntropy` là bộ phân loại đa lớp maximum entropy,
+trả về xác suất của từng lớp).
+
 #### 3.6.2. Train là gì: cực tiểu hàm mất mát
 
 Mô hình tốt khi gán **xác suất cao cho nhãn đúng**. Đo độ "tệ" bằng **cross-entropy (log-loss)**:
@@ -282,6 +315,9 @@ Ví dụ trên: nếu nhãn đúng là `hoi_gia` → loss = −ln 0,786 = **0,24
 **1,74** (tệ). Train = tìm các **w** sao cho **tổng loss trên mọi câu** (nhân trọng số lớp) **nhỏ nhất**.
 
 `LogLoss` trong `intent_model.report.json` (0,139) chính là loss trung bình này trên các fold kiểm tra.
+
+**Nguồn:** [1] mục 4.5 và 4.8 (với nhiều lớp, cross-entropy chính là trừ log xác suất của lớp đúng), [10] (Log-loss trong
+ML.NET, càng gần 0 càng tốt).
 
 #### 3.6.3. Cập nhật trọng số (trực quan bằng gradient descent)
 
@@ -298,9 +334,15 @@ Nghĩa là mỗi lần gặp một câu:
 
 Lặp lại trên mọi câu nhiều lượt → trọng số hội tụ.
 
+**Nguồn:** [1] mục 4.6 (gradient descent, `θ ← θ − η∇L`) và 4.8 (gradient của một mẫu có dạng `(ŷ − y)·x`, giống trường
+hợp nhị phân); phụ lục cuối chương 4 có chứng minh đạo hàm.
+
 #### 3.6.4. Điều chuẩn (regularization)
 
 Thêm phạt `λ · ‖w‖²` (L2) vào loss để trọng số không phình quá lớn → giảm học vẹt. L1 (`λ · Σ|w|`) đẩy nhiều trọng số về 0.
+
+**Nguồn:** [1] chương 4, phần Regularization (L1 = lasso, L2 = ridge); [7] (SDCA của ML.NET hỗ trợ điều chuẩn *elastic net*
+= kết hợp L1 và L2; hàm `SdcaMaximumEntropy` có tham số `l1Regularization`, `l2Regularization`).
 
 #### 3.6.5. SDCA là gì
 
@@ -312,6 +354,10 @@ logistic ở trên – SDCA chỉ là **cách tìm w**.
 Code: `IntentClassifier.Sdca` dùng `SdcaMaximumEntropy` với `ExampleWeightColumnName = "Weight"` (trọng số lớp) và
 `NumberOfThreads = 1` (để train lần nào cũng ra cùng kết quả).
 
+**Nguồn:** [2] (bài báo gốc về SDCA: Shalev-Shwartz & Zhang, *Journal of Machine Learning Research*, 2013), [9] (Microsoft:
+SDCA "không cần tinh chỉnh vẫn cho kết quả tốt"), [7]. Riêng việc đặt 1 luồng để tái lập kết quả là quyết định của đồ án,
+đã kiểm chứng bằng cách train 2 lần ra số liệu giống hệt; tài liệu Microsoft không nói về số luồng.
+
 #### 3.6.6. So sánh với các thuật toán khác (đã chạy, `Chatbot/README.md` mục 4.3)
 
 | Thuật toán | Ý tưởng | CV Macro-F1 | Vì sao thua / không chọn |
@@ -320,6 +366,10 @@ Code: `IntentClassifier.Sdca` dùng `SdcaMaximumEntropy` với `ExampleWeightCol
 | One-vs-All + Averaged Perceptron | 13 bộ phân loại "có / không", mỗi ý định một bộ | 93,3 % | Ngang ngửa nhưng **chỉ trả điểm, không phải xác suất** → không áp được ngưỡng 0,5 |
 | L-BFGS MaxEnt | Cùng mô hình, thuật toán tối ưu khác | 88,6 % | Điều chuẩn mặc định quá mạnh → học chưa tới |
 | Naive Bayes | Đếm xác suất xuất hiện từ theo từng ý định, giả sử các từ độc lập | 60,8 % | Bản ML.NET chỉ xét có / không xuất hiện, không hỗ trợ trọng số lớp → ý định ít câu gần như không đoán được |
+
+**Nguồn:** [9] (Microsoft mô tả SDCA, L-BFGS, One-versus-all, Naive Bayes; Naive Bayes hợp khi đặc trưng độc lập và dữ liệu
+nhỏ), [14] (Naive Bayes của ML.NET coi giá trị > 0 là "có"), mục 8.2 (hàm `NaiveBayes` của ML.NET không có tham số trọng số
+mẫu), [1] phụ lục B (Naive Bayes). Số liệu trong bảng là thực nghiệm của đồ án (`Chatbot/README.md` mục 4.3).
 
 ### 3.7. Cân bằng lớp bằng trọng số (`ApplyClassWeights`)
 
@@ -336,6 +386,10 @@ Trọng số câu = (số câu của ý định nhiều nhất) / (số câu c�
 
 Loss của mỗi câu được nhân trọng số → tổng "tiếng nói" của mỗi ý định bằng nhau. Không có bước này, mô hình có thể
 "lười" đoán các ý định nhiều câu mà vẫn đạt accuracy cao.
+
+**Nguồn:** công thức trọng số tỉ lệ nghịch số câu là cách làm phổ biến (scikit-learn gọi là `class_weight="balanced"`, khác
+một hệ số nhân chung); ML.NET nhận trọng số qua `exampleWeightColumnName` [7]. Đồ án đã thử 3 cách đặt trọng số và thấy kết
+quả gần như nhau (`Chatbot/README.md` mục 4.5).
 
 ### 3.8. Đánh giá mô hình
 
@@ -360,11 +414,27 @@ gap_nhan_vien           0        4            150
   ("bot bắt được bao nhiêu câu chào hỏi").
 - **F1** = trung bình điều hoà = 2·P·R / (P + R) = 2·0,667·0,8 / 1,467 = **72,7 %**.
 
+**Nguồn:** [1] mục 4.9 (ma trận nhầm lẫn; precision = tp / (tp + fp), recall = tp / (tp + fn); F-measure), [4] mục 3.4.4.9.
+
 #### 3.8.3. Accuracy, Macro, Micro
 
-- **Accuracy** = số câu đúng / tổng số câu (= MicroAccuracy của ML.NET).
-- **Macro-F1** = trung bình cộng F1 của 13 ý định → ý định 17 câu quan trọng ngang ý định 167 câu. Đây là **chỉ số chính**
-  khi dữ liệu lệch lớp: một mô hình bỏ qua hẳn 4 ý định nhỏ vẫn có thể đạt accuracy ~95 % nhưng Macro-F1 sẽ tụt rõ.
+- **Accuracy** = số câu đúng / tổng số câu (= MicroAccuracy của ML.NET). Mỗi **câu** có giá trị như nhau, nên ý định
+  nhiều câu chi phối con số.
+- **Macro-F1** = trung bình cộng F1 của 13 ý định. Mỗi **ý định** có giá trị như nhau: ý định 17 câu quan trọng ngang ý định
+  167 câu. Một mô hình bỏ qua hẳn 4 ý định nhỏ vẫn có thể đạt accuracy ~95 %, nhưng Macro-F1 sẽ tụt rõ.
+
+**Các nguồn nói gì – cần nắm cả hai phía, vì hội đồng có thể hỏi:**
+
+| Nguồn | Quan điểm |
+|---|---|
+| Jurafsky & Martin [1] mục 4.9 | Micro bị **lớp nhiều mẫu chi phối**; macro phản ánh tốt hơn các lớp nhỏ, nên **phù hợp hơn khi mọi lớp quan trọng như nhau** |
+| scikit-learn [4] mục 3.4.4.9 | Macro cho mỗi lớp trọng số bằng nhau, dùng khi **lớp ít mẫu vẫn quan trọng**; đổi lại, giả định mọi lớp quan trọng như nhau không phải lúc nào cũng đúng |
+| Microsoft ML.NET [10] | Thường nên chọn **micro-accuracy** làm chỉ số duy nhất, và micro **được ưu tiên khi nghi có lệch lớp** (vì nó phản ánh tỉ lệ đúng trên toàn bộ câu thật sự gặp) |
+
+**Đồ án làm thế nào:** báo **cả hai**. Accuracy (micro) 96,4 % cho biết bot đúng bao nhiêu trên tổng số câu; Macro-F1 dùng để
+**so sánh mô hình / cấu hình** vì shop cần mọi ý định đều hoạt động – khách hỏi giá (17 câu train) cũng quan trọng như hỏi phí
+ship (167 câu). Nếu hội đồng dẫn tài liệu Microsoft: "Dạ em có báo micro-accuracy 96,4 % theo khuyến nghị của Microsoft, và
+báo thêm Macro-F1 theo Jurafsky & Martin để chắc chắn các ý định ít dữ liệu không bị bỏ qua."
 
 #### 3.8.4. Cách chia dữ liệu để chấm điểm
 
@@ -377,6 +447,10 @@ gap_nhan_vien           0        4            150
 
 Sau khi chấm xong mới train **trên toàn bộ dữ liệu** để ra mô hình dùng thật (`Train` → `pipeline.Fit(data)`).
 
+**Nguồn:** [1] mục 4.10 (tập kiểm tra và cross-validation: chia k phần rời nhau, train trên k − 1 phần, thi phần còn lại),
+[5] mục 3.1 (k-fold; *stratified k-fold* giữ tỉ lệ các lớp trong mỗi phần), [11] (`CrossValidate` của ML.NET),
+[6] (tách train / validation / test).
+
 #### 3.8.5. Ablation – đo đóng góp của từng phần
 
 Giữ nguyên mọi thứ, **bỏ đi một phần** rồi đo lại. Phần nào bỏ đi mà điểm tụt nhiều → phần đó quan trọng.
@@ -386,6 +460,8 @@ Giữ nguyên mọi thứ, **bỏ đi một phần** rồi đo lại. Phần nà
 
 `MLContext(seed: 42)` + SDCA 1 luồng → train lại luôn ra đúng cùng số liệu. Dữ liệu cũng tái lập được từng byte từ file
 Bitext gốc. Hội đồng hỏi "làm lại có ra như vậy không" → trả lời được.
+
+**Nguồn:** hướng dẫn chính thức của Microsoft [12] cũng đặt `seed` cho `MLContext` để "kết quả lặp lại được".
 
 ### 3.9. Độ tin cậy, ngưỡng và chuyển cho người thật
 
@@ -438,7 +514,8 @@ Kết quả kiểm thử: câu "ship ra dao pq thi tinh bn tien vay shop" ban đ
 train lại → mô hình đoán đúng **Phí ship** (0,84).
 
 Đây là ý tưởng của **active learning**: con người chỉ gán nhãn những câu mô hình **không chắc**, nên công sức gán nhãn
-ít mà mô hình cải thiện đúng chỗ yếu.
+ít mà mô hình cải thiện đúng chỗ yếu. (Đây là khái niệm chung trong học máy; đồ án áp dụng ở dạng đơn giản – lọc theo độ tin
+cậy – chứ không cài thuật toán active learning cụ thể nào.)
 
 ### 3.12. ML.NET – thư viện học máy của Microsoft
 
@@ -455,11 +532,16 @@ train lại → mô hình đoán đúng **Phí ship** (0,84).
 | `CrossValidate`, `Evaluate` | Chấm điểm | `Train` |
 
 Lưu ý kỹ thuật:
-- `PredictionEngine` **không an toàn đa luồng** → đồ án bọc bằng `lock (_predictLock)`. (Cách khác: `PredictionEnginePool`;
-  đồ án dùng `lock` để thay mô hình ngay khi train lại.)
+- `PredictionEngine` **không an toàn đa luồng** [13] → đồ án bọc bằng `lock (_predictLock)`. (Microsoft khuyên dùng
+  `PredictionEnginePool` cho web app [13]; đồ án dùng `lock` để thay mô hình ngay khi train lại – với lượng chat của một shop,
+  khoá này không làm chậm đáng kể.)
 - `IntentClassifier` đăng ký **Singleton** (nạp mô hình 1 lần cho cả app); `ChatbotService` đăng ký **Scoped** vì dùng
   `AppDbContext` (mỗi request một DbContext).
 - Khi khởi động (`EnsureModel`): có `intent_model.zip` mới hơn `intents.tsv` thì nạp; không thì train mới.
+
+**Nguồn:** [12] – hướng dẫn chính thức của Microsoft *phân loại đa lớp văn bản*, dùng đúng khung pipeline của đồ án:
+`MapValueToKey` → `FeaturizeText` → `SdcaMaximumEntropy` → `MapKeyToValue`. Nên đọc hướng dẫn này đầu tiên khi học ML.NET.
+Thêm: [7], [8], [10], [11], [13].
 
 ### 3.13. Đọc code AI theo thứ tự
 
@@ -660,6 +742,9 @@ Ví dụ ý định `gio_mo_cua` ("shop mở cửa mấy giờ"):
 | Vòng đời DI: Singleton / Scoped / Transient | `IntentClassifier` Singleton, `ChatbotService` Scoped |
 | Nullable reference types (`string?`) | `Guid? ProductId` trong `OrderItem` |
 
+**Nguồn:** [25] (Microsoft: định nghĩa 3 vòng đời; `AddDbContext` đăng ký DbContext dạng **Scoped** mặc định – vì vậy
+`ChatbotService` dùng DbContext cũng phải Scoped).
+
 ### 4.2. ASP.NET Core Web API
 
 - **`Program.cs`**: đăng ký dịch vụ (`builder.Services...`) rồi dựng **pipeline middleware** theo thứ tự:
@@ -680,6 +765,9 @@ Ví dụ ý định `gio_mo_cua` ("shop mở cửa mấy giờ"):
 
 - **CORS**: cho phép frontend `localhost:5173` gọi backend khác cổng (`AddCors` trong `Program.cs`).
 
+**Nguồn:** [24] (Microsoft: thứ tự middleware quan trọng; `UseCors` phải đứng trước `UseAuthentication` và
+`UseAuthorization`).
+
 ### 4.3. Entity Framework Core + PostgreSQL
 
 | Khái niệm | Nghĩa | Ở đâu |
@@ -699,6 +787,15 @@ Ví dụ ý định `gio_mo_cua` ("shop mở cửa mấy giờ"):
   PostgreSQL khoá dòng, request sau kiểm tra lại trên dữ liệu mới → 0 dòng bị sửa → báo hết hàng.
 - Khoá bi quan `SELECT ... FOR UPDATE` khi hủy / xoá đơn; khoá lạc quan bằng cột hệ thống `xmin` khi admin sửa sản phẩm.
 
+**Nguồn:**
+- [17] PostgreSQL mục 13.2: ở mức READ COMMITTED (mặc định), câu UPDATE gặp dòng đang bị giao dịch khác sửa sẽ **chờ** giao
+  dịch đó xong, rồi **kiểm tra lại điều kiện WHERE** trên dòng mới – đây chính là lý do câu trừ kho có điều kiện chống bán vượt.
+- [18] PostgreSQL mục 13.3: `SELECT ... FOR UPDATE` khoá dòng tới hết giao dịch; UPDATE cũng tự lấy khoá dòng.
+- [19] Npgsql: thuộc tính `uint` gắn `[Timestamp]` được ánh xạ vào cột hệ thống `xmin` làm khoá lạc quan.
+- [20] Microsoft: `ExecuteUpdate` chạy thẳng một câu UPDATE, bỏ qua change tracking; **không tự mở transaction** – nên đồ án
+  tự bọc trừ kho + tạo đơn trong một transaction.
+- [21] Microsoft: khoá lạc quan – EF thêm token vào WHERE; 0 dòng bị sửa thì ném `DbUpdateConcurrencyException`.
+
 ### 4.4. Đăng nhập và phân quyền
 
 - **BCrypt**: mật khẩu không lưu thẳng mà lưu **mã băm có muối (salt)**; đăng nhập thì băm lại và so sánh. Lộ DB cũng không
@@ -710,10 +807,13 @@ Ví dụ ý định `gio_mo_cua` ("shop mở cửa mấy giờ"):
 - **Lưu ý bảo mật**: ai có `Jwt:Secret` tự tạo được token admin → không để khoá này trong repo công khai (dùng User Secrets
   hoặc biến môi trường).
 
+**Nguồn:** [26] (RFC 7519 – chuẩn JWT của IETF: các phần mã hoá base64url nối bằng dấu chấm; jwt.io: chữ ký dùng để kiểm tra
+token không bị sửa).
+
 ### 4.5. SignalR – realtime
 
-HTTP thường: client hỏi, server mới trả lời. Chat / thông báo cần **server chủ động gửi** → SignalR (chạy trên WebSocket,
-tự lùi về cách khác nếu không có WebSocket).
+HTTP thường: client hỏi, server mới trả lời. Chat / thông báo cần **server chủ động gửi** → SignalR. SignalR ưu tiên
+WebSocket, nếu không được thì lùi dần về Server-Sent Events rồi Long Polling [22].
 
 | Khái niệm | Trong đồ án |
 |---|---|
@@ -721,7 +821,7 @@ tự lùi về cách khác nếu không có WebSocket).
 | Group (nhóm kết nối) | `"Admins"`, `"User_<id>"` → gửi riêng cho 1 khách hoặc mọi admin |
 | Server gọi client | `Clients.Group("Admins").SendAsync("ReceiveMessage", msg)` |
 | Client | `new signalR.HubConnectionBuilder().withUrl(url, { accessTokenFactory }).withAutomaticReconnect()` |
-| Xác thực | WebSocket không gửi được header → token đi qua `?access_token=` (`OnMessageReceived` trong `Program.cs`) |
+| Xác thực | API WebSocket / SSE của trình duyệt không gửi được header tuỳ ý → token đi qua `?access_token=` (`OnMessageReceived` trong `Program.cs`) [23] |
 
 Thông báo đơn mới: sau khi lưu đơn thành công, `OrdersController` gửi `"OrderCreated"` tới nhóm admin qua `AdminHub`
 (xem [`README_THONG_BAO.md`](EcommerceApi/README_THONG_BAO.md)).
@@ -742,7 +842,7 @@ Thông báo đơn mới: sau khi lưu đơn thành công, `OrdersController` g�
 | Component | Hàm trả về giao diện (JSX) | mọi file `.jsx` |
 | Props | Dữ liệu cha truyền cho con | `<Header user={user} onLogout={...} />` |
 | `useState` | Biến trạng thái, đổi thì giao diện vẽ lại | giỏ hàng, user trong `App.jsx` |
-| `useEffect` | Chạy việc phụ (gọi API, kết nối SignalR) khi component hiện / dữ liệu đổi | `UserChat.jsx`, `data/products.js` |
+| `useEffect` | Đồng bộ component với hệ thống bên ngoài (gọi API, kết nối SignalR) [27] | `UserChat.jsx`, `data/products.js` |
 | Custom hook | Gom logic dùng lại | `useComments`, `useMyOrders`, `useAdminNotifications` |
 | `fetch` + JWT | Gọi API, gắn header `Authorization` | `src/data/*.js`, địa chỉ backend ở `src/config.js` (`VITE_API_URL`) |
 | `localStorage` | Lưu trên trình duyệt | giỏ hàng theo tài khoản, token |
@@ -821,6 +921,7 @@ Perceptron không trả xác suất → không áp được ngưỡng 0,5 để 
 <details><summary>7. Vì sao báo Macro-F1 mà không chỉ báo Accuracy?</summary>
 
 Dữ liệu lệch lớp (17 vs 167 câu). Accuracy có thể cao dù mô hình bỏ qua ý định nhỏ; Macro-F1 tính mỗi ý định ngang nhau.
+Đồ án báo cả hai: Accuracy (micro) theo khuyến nghị của Microsoft [10], Macro-F1 vì mọi ý định đều quan trọng [1].
 </details>
 
 <details><summary>8. Precision và Recall của một ý định khác nhau thế nào?</summary>
@@ -867,32 +968,86 @@ do mình phát ra và chưa bị sửa.
 
 ## 8. Tài liệu tham khảo
 
-**Học máy & xử lý ngôn ngữ**
-- Google Machine Learning Crash Course (miễn phí, có bài logistic regression, phân loại, đánh giá):
-  https://developers.google.com/machine-learning/crash-course
-- Jurafsky & Martin, *Speech and Language Processing* – chương "Naive Bayes, Text Classification" và "Logistic Regression":
-  https://web.stanford.edu/~jurafsky/slp3/
-- scikit-learn – trích đặc trưng văn bản (giải thích bag of words, n-gram, TF-IDF rất dễ hiểu):
-  https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction
+### 8.1. Danh mục tham khảo (đã mở ra đối chiếu ngày 04/12/2026)
 
-**ML.NET**
-- Tài liệu chính: https://learn.microsoft.com/dotnet/machine-learning/
-- Hướng dẫn phân loại đa lớp văn bản (gần giống đồ án nhất):
-  https://learn.microsoft.com/dotnet/machine-learning/tutorials/github-issue-classification
+Có thể chép thẳng vào phần "Tài liệu tham khảo" của báo cáo. Cột cuối ghi tài liệu đó được dùng để kiểm chứng ý nào.
+
+**Giáo trình, bài báo khoa học**
+
+| # | Tài liệu | Kiểm chứng ý |
+|---|---|---|
+| [1] | D. Jurafsky, J. H. Martin, *Speech and Language Processing*, 3rd ed. draft, Stanford University, 2026. **Chương 4: Logistic Regression and Text Classification**. https://web.stanford.edu/~jurafsky/slp3/4.pdf (mục lục: https://web.stanford.edu/~jurafsky/slp3/) | Sigmoid, softmax, tên *maxent*, cross-entropy, gradient `(ŷ − y)x`, L1/L2, precision / recall / F1, macro / micro, cross-validation. Phụ lục B: Naive Bayes |
+| [2] | S. Shalev-Shwartz, T. Zhang, "Stochastic Dual Coordinate Ascent Methods for Regularized Loss Minimization", *Journal of Machine Learning Research*, 14(16):567–599, 2013. https://jmlr.org/papers/v14/shalev-shwartz13a.html | Thuật toán SDCA |
+| [3] | scikit-learn developers, *Feature extraction*, mục 8.2.3 *Text feature extraction*. https://scikit-learn.org/stable/modules/feature_extraction.html | Túi từ, n-gram, n-gram ký tự chịu lỗi chính tả (mục 8.2.3.8), ma trận thưa |
+| [4] | scikit-learn developers, *Metrics and scoring*, mục 3.4.4.9 *Precision, recall and F-measures*. https://scikit-learn.org/stable/modules/model_evaluation.html | Macro / micro / weighted average |
+| [5] | scikit-learn developers, *Cross-validation: evaluating estimator performance*, mục 3.1. https://scikit-learn.org/stable/modules/cross_validation.html | k-fold, stratified k-fold |
+| [6] | Google, *Machine Learning Crash Course* – mô-đun *Logistic Regression*, *Classification*, *Datasets, generalization, and overfitting*. https://developers.google.com/machine-learning/crash-course/logistic-regression , https://developers.google.com/machine-learning/crash-course/classification , https://developers.google.com/machine-learning/crash-course/overfitting | Học vẹt, tổng quát hoá, chia train / validation / test, chỉ số phân loại |
+
+**Tài liệu chính thức của Microsoft về ML.NET**
+
+| # | Tài liệu | Kiểm chứng ý |
+|---|---|---|
+| [7] | *SdcaMaximumEntropyMulticlassTrainer Class* và *SdcaMulticlassTrainerBase Class*. https://learn.microsoft.com/en-us/dotnet/api/microsoft.ml.trainers.sdcamaximumentropymulticlasstrainer , https://learn.microsoft.com/en-us/dotnet/api/microsoft.ml.trainers.sdcamulticlasstrainerbase-1 | Bộ phân loại maximum entropy, trả xác suất từng lớp, điều chuẩn elastic net (L1 + L2) |
+| [8] | *TextFeaturizingEstimator Class* (và lớp `Options`). https://learn.microsoft.com/en-us/dotnet/api/microsoft.ml.transforms.text.textfeaturizingestimator | `FeaturizeText` đếm n-gram từ / ký tự, chuẩn hoá vector; các tuỳ chọn CaseMode, KeepDiacritics… |
+| [9] | *How to choose an ML.NET algorithm*. https://learn.microsoft.com/en-us/dotnet/machine-learning/how-to-choose-an-ml-net-algorithm | SDCA không cần tinh chỉnh; L-BFGS; One-versus-all; Naive Bayes |
+| [10] | *ML.NET metrics*. https://learn.microsoft.com/en-us/dotnet/machine-learning/resources/metrics | Micro-accuracy, macro-accuracy, log-loss; khuyến nghị dùng micro |
+| [11] | *Train a machine learning model using cross validation*. https://learn.microsoft.com/en-us/dotnet/machine-learning/how-to-guides/train-machine-learning-model-cross-validation-ml-net | `CrossValidate` |
+| [12] | *Tutorial: Categorize support issues – multiclass classification*. https://learn.microsoft.com/en-us/dotnet/machine-learning/tutorials/github-issue-classification | Khung pipeline của đồ án; đặt seed để lặp lại kết quả |
+| [13] | *Deploy a model in an ASP.NET Core Web API*. https://learn.microsoft.com/en-us/dotnet/machine-learning/how-to-guides/serve-model-web-api-ml-net | `PredictionEngine` không an toàn đa luồng; `PredictionEnginePool` |
+| [14] | *NaiveBayesMulticlassTrainer Class*. https://learn.microsoft.com/en-us/dotnet/api/microsoft.ml.trainers.naivebayesmulticlasstrainer | Giá trị > 0 được coi là "có" |
+| [15] | *String.Normalize Method*. https://learn.microsoft.com/en-us/dotnet/api/system.string.normalize | Dạng chuẩn hoá Unicode FormD |
 
 **Dữ liệu**
-- Bitext Retail E-commerce: https://huggingface.co/datasets/bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset
+
+| # | Tài liệu | Ghi chú |
+|---|---|---|
+| [16] | Bitext, *Bitext Retail E-commerce LLM Chatbot Training Dataset*, Hugging Face. https://huggingface.co/datasets/bitext/Bitext-retail-ecommerce-llm-chatbot-training-dataset | Trang bị mạng công ty chặn khi kiểm tra lại; số câu, số ý định, các cột đã kiểm tra trên file gốc trong repo |
 
 **Backend**
-- ASP.NET Core: https://learn.microsoft.com/aspnet/core/
-- EF Core: https://learn.microsoft.com/ef/core/
-- SignalR: https://learn.microsoft.com/aspnet/core/signalr/introduction
-- PostgreSQL – khoá dòng: https://www.postgresql.org/docs/current/explicit-locking.html
-- JWT: https://jwt.io/introduction
 
-**Frontend**
-- React: https://react.dev/learn
-- Vite: https://vite.dev/guide/
-- Tailwind CSS v3: https://v3.tailwindcss.com/docs
-- Three.js: https://threejs.org/manual/
-- MediaPipe Pose Landmarker (web): https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js
+| # | Tài liệu | Kiểm chứng ý |
+|---|---|---|
+| [17] | PostgreSQL Documentation, mục 13.2 *Transaction Isolation*. https://www.postgresql.org/docs/current/transaction-iso.html | READ COMMITTED: UPDATE chờ rồi kiểm tra lại WHERE |
+| [18] | PostgreSQL Documentation, mục 13.3 *Explicit Locking*. https://www.postgresql.org/docs/current/explicit-locking.html | `FOR UPDATE`, khoá dòng của UPDATE |
+| [19] | Npgsql, *Concurrency Tokens*. https://www.npgsql.org/efcore/modeling/concurrency.html | `uint` + `[Timestamp]` → cột `xmin` |
+| [20] | Microsoft, *ExecuteUpdate and ExecuteDelete – EF Core*. https://learn.microsoft.com/en-us/ef/core/saving/execute-insert-update-delete | UPDATE trực tiếp, không tự mở transaction |
+| [21] | Microsoft, *Handling Concurrency Conflicts – EF Core*. https://learn.microsoft.com/en-us/ef/core/saving/concurrency | Khoá lạc quan, `DbUpdateConcurrencyException` |
+| [22] | Microsoft, *Overview of ASP.NET Core SignalR*. https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction | Hub, WebSocket → SSE → Long Polling |
+| [23] | Microsoft, *SignalR authentication and authorization*. https://learn.microsoft.com/en-us/aspnet/core/signalr/authn-and-authz | Token qua `access_token` vì trình duyệt không gửi được header |
+| [24] | Microsoft, *ASP.NET Core middleware*. https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/ | Thứ tự CORS → xác thực → phân quyền |
+| [25] | Microsoft, *Service lifetimes (dependency injection)*. https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-lifetimes | Singleton / Scoped / Transient; DbContext mặc định Scoped |
+| [26] | M. Jones, J. Bradley, N. Sakimura, *RFC 7519: JSON Web Token (JWT)*, IETF, 2015. https://datatracker.ietf.org/doc/html/rfc7519 ; giới thiệu dễ hiểu: https://jwt.io/introduction | Cấu trúc header.payload.signature |
+| [27] | React, *useEffect*. https://react.dev/reference/react/useEffect | `useEffect` đồng bộ với hệ thống bên ngoài |
+
+Lưu ý: các trang Microsoft Learn hiện hiển thị mặc định bản .NET / ASP.NET Core mới nhất; nội dung các ý trên không đổi so với
+.NET 10 mà đồ án dùng.
+
+### 8.2. Kiểm chứng trực tiếp trên thư viện ML.NET 5.0.1
+
+Những chi tiết tài liệu Microsoft không ghi rõ được kiểm tra bằng một chương trình nhỏ chạy trên chính thư viện đồ án dùng:
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Giá trị mặc định của `TextFeaturizingEstimator.Options` | `Norm = L2`; `CaseMode = Lower`, `KeepDiacritics = False`, `KeepPunctuations = True`, `KeepNumbers = True`; n-gram từ dài 2 (`UseAllLengths = True`, `Weighting = Tf`); n-gram ký tự dài 3 |
+| N-gram ký tự của `gia bn` | `␂gi`, `gia`, `ia␠`, `a␠b`, `␠bn`, `bn␃` (có ký tự đầu / cuối câu), mỗi giá trị 0,408, tổng bình phương = 1 |
+| Tham số của hàm `NaiveBayes` | `(labelColumnName, featureColumnName)` – **không có** tham số trọng số mẫu |
+| Tham số của hàm `SdcaMaximumEntropy` | có `exampleWeightColumnName`, `l2Regularization`, `l1Regularization`, `maximumNumberOfIterations` |
+
+Lưu ý cho bài tập 1, 2: khi gọi `FeaturizeText` không truyền `Options`, ML.NET mặc định **bỏ dấu** (`KeepDiacritics = False`)
+và đổi chữ thường. Đồ án truyền `Options` riêng (`CaseMode = None`, giữ nguyên vì câu đã được `TextNormalizer` xử lý trước).
+
+### 8.3. Đọc thêm (chưa đối chiếu từng ý)
+
+- ML.NET – trang chính: https://learn.microsoft.com/dotnet/machine-learning/
+- ASP.NET Core: https://learn.microsoft.com/aspnet/core/ – EF Core: https://learn.microsoft.com/ef/core/
+- React: https://react.dev/learn – Vite: https://vite.dev/guide/ – Tailwind CSS v3: https://v3.tailwindcss.com/docs
+- Three.js: https://threejs.org/manual/ – MediaPipe Pose Landmarker (web): https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js
+
+### 8.4. Nếu hội đồng hỏi "kiến thức này em lấy ở đâu?"
+
+- **Lý thuyết** (softmax, cross-entropy, precision / recall, cross-validation): giáo trình Jurafsky & Martin [1], chương 4.
+- **Thuật toán SDCA**: bài báo gốc [2] và tài liệu Microsoft [7], [9].
+- **Cách dùng ML.NET**: hướng dẫn chính thức của Microsoft [12] – đồ án dùng đúng khung pipeline trong hướng dẫn này.
+- **Phần tự làm của đồ án** (không lấy từ tài liệu): chuẩn hoá tiếng Việt + teencode, ánh xạ 46 ý định Bitext về 9 ý định shop,
+  câu tự viết, ngưỡng chuyển nhân viên, vòng học từ chat thật – và các thí nghiệm chứng minh (ablation, so sánh thuật toán, so
+  sánh bộ dữ liệu, đường cong học).

@@ -273,7 +273,7 @@ test của ý định nhỏ chỉ có ~4 câu – kết quả phụ thuộc may 
 | Precision (ý định X) | đoán là X và đúng / số lần đoán là X | Bot nói "X" thì tin được bao nhiêu |
 | Recall (ý định X) | đoán đúng X / số câu thật sự là X | Bot bắt được bao nhiêu câu X |
 | F1 (ý định X) | 2·P·R / (P + R) | Cân bằng Precision và Recall |
-| **Macro-F1** | trung bình cộng F1 của 13 ý định | Ý định ít câu quan trọng ngang ý định nhiều câu – chỉ số chính khi dữ liệu lệch lớp |
+| **Macro-F1** | trung bình cộng F1 của 13 ý định | Ý định ít câu quan trọng ngang ý định nhiều câu – phù hợp khi mọi ý định quan trọng như nhau (Jurafsky & Martin, ch. 4); Microsoft khuyên báo kèm Accuracy (micro) – xem `TAI_LIEU_HOC.md` mục 3.8.3 |
 
 ### 4.2. Mô hình đang dùng (SDCA Maximum Entropy)
 
