@@ -192,11 +192,11 @@ Tồn kho hiện tại: ${latest.stock}.` };
               value={sort}
               onChange={(e) => setSort(e.target.value)}
               aria-label="Sắp xếp"
-              className="h-9 px-2.5 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-indigo-400"
+              className="h-9 px-2.5 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-400"
             >
               {SORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
             </select>
-            <button onClick={openCreate} className="h-9 inline-flex items-center gap-1.5 px-3.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm">
+            <button onClick={openCreate} className="h-9 inline-flex items-center gap-1.5 px-3.5 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-lg shadow-sm">
               <Plus className="w-4 h-4" /> <span>Thêm sản phẩm</span>
             </button>
           </div>
@@ -233,7 +233,7 @@ Tồn kho hiện tại: ${latest.stock}.` };
                           <img src={product.img} alt="" className="w-11 h-11 shrink-0 object-cover rounded-lg border border-slate-200 bg-slate-100" />
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <button onClick={() => openEdit(product)} className="font-semibold text-slate-900 hover:text-indigo-600 truncate max-w-[150px] sm:max-w-[340px] text-left" title={product.name}>
+                              <button onClick={() => openEdit(product)} className="font-semibold text-slate-900 hover:text-brand-600 truncate max-w-[150px] sm:max-w-[340px] text-left" title={product.name}>
                                 {product.name}
                               </button>
                               {product.isBestSeller && (

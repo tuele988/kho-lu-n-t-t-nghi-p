@@ -108,6 +108,8 @@ Kết quả gần nhất: **20/20 test đạt** (8 nhóm tích hợp với 108 k
 | Tài liệu | Nội dung |
 |---|---|
 | [`TAI_LIEU_HOC.md`](TAI_LIEU_HOC.md) | **Bắt đầu từ đây**: các công nghệ dùng trong đồ án, kiến thức AI từ cơ bản (túi từ, softmax, đánh giá), bài tập tự làm, câu hỏi tự kiểm tra |
+| [`CAU_HOI_BAO_VE.md`](CAU_HOI_BAO_VE.md) | Câu hỏi hội đồng hay hỏi kèm gợi ý trả lời, để tập trước khi bảo vệ |
+| [`KICH_BAN_DEMO.md`](KICH_BAN_DEMO.md) | Kịch bản demo khoảng 10 phút khi báo cáo: gõ câu gì, bấm đâu, nói gì, xử lý sự cố |
 | [`EcommerceApi/Chatbot/README.md`](EcommerceApi/Chatbot/README.md) | Dữ liệu, các bước train, đánh giá (CV, tập độc lập), so sánh thuật toán, ablation, học từ chat thật; **mục 9: phân tích cốt lõi phần huấn luyện** (để trình bày / bảo vệ) |
 | [`EcommerceApi/README_TON_KHO.md`](EcommerceApi/README_TON_KHO.md) | Tồn kho, xử lý nhiều người mua cùng lúc (UPDATE có điều kiện, FOR UPDATE, xmin) |
 | [`EcommerceApi/README_CSDL.md`](EcommerceApi/README_CSDL.md) | Sơ đồ quan hệ, ràng buộc, các chỗ đã sửa trong thiết kế CSDL |

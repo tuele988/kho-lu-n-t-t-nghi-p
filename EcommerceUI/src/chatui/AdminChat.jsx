@@ -3,10 +3,11 @@ import * as signalR from '@microsoft/signalr';
 import { OrderCards, ProductCards } from './ChatCards';
 import { adminSession } from '../data/session';
 import { API_BASE } from '../config';
+import { MessageCircle, X } from 'lucide-react';
 
 const HUB_URL = `${API_BASE}/chatHub`;
-const BLUE = '#0084ff';
-const BOT_PURPLE = '#7c3aed';
+const ADMIN_COLOR = '#2E6F86'; // tin admin: xanh petrol của shop
+const BOT_COLOR = '#0F2233'; // tin bot: navy của shop
 const NARROW = 640; // dưới mức này thì hiện từng màn hình (danh sách / chat)
 
 const MAX_LENGTH = 1000; // khớp giới hạn ở ChatHub
@@ -208,7 +209,7 @@ export default function AdminChat() {
           }}
         >
           {/* Tiêu đề */}
-          <div style={{ background: BLUE, color: '#fff', padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ background: ADMIN_COLOR, color: '#fff', padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               {narrow && activeConv && (
                 <button
@@ -262,11 +263,11 @@ export default function AdminChat() {
                       style={{
                         display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px',
                         cursor: 'pointer', borderBottom: '1px solid #f0f2f5',
-                        background: active ? '#e7f1ff' : 'transparent',
-                        borderLeft: `3px solid ${active ? BLUE : 'transparent'}`,
+                        background: active ? '#EEF5F7' : 'transparent',
+                        borderLeft: `3px solid ${active ? ADMIN_COLOR : 'transparent'}`,
                       }}
                     >
-                      <div style={{ width: 38, height: 38, borderRadius: '50%', background: BLUE, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600, fontSize: 13, flexShrink: 0 }}>
+                      <div style={{ width: 38, height: 38, borderRadius: '50%', background: ADMIN_COLOR, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600, fontSize: 13, flexShrink: 0 }}>
                         {initials(conv.name)}
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
@@ -320,7 +321,7 @@ export default function AdminChat() {
                             style={{
                               display: 'inline-block', maxWidth: '75%', padding: '8px 12px',
                               borderRadius: 14, textAlign: 'left', wordBreak: 'break-word', whiteSpace: 'pre-line',
-                              background: item.isFromBot ? BOT_PURPLE : item.isFromAdmin ? BLUE : '#e4e6eb',
+                              background: item.isFromBot ? BOT_COLOR : item.isFromAdmin ? ADMIN_COLOR : '#e4e6eb',
                               color: item.isFromAdmin ? '#fff' : '#000',
                             }}
                           >
@@ -355,7 +356,7 @@ export default function AdminChat() {
                         disabled={!canSend}
                         style={{
                           padding: '8px 16px', borderRadius: 20, border: 'none', color: '#fff',
-                          background: canSend ? BLUE : '#9ca3af',
+                          background: canSend ? ADMIN_COLOR : '#9ca3af',
                           cursor: canSend ? 'pointer' : 'not-allowed',
                         }}
                       >
@@ -376,11 +377,12 @@ export default function AdminChat() {
         aria-label="Mở chat quản trị"
         style={{
           position: 'relative', width: 60, height: 60, borderRadius: '50%',
-          border: 'none', background: BLUE, color: '#fff', fontSize: 28,
-          cursor: 'pointer', boxShadow: '0 6px 20px rgba(0,132,255,0.45)',
+          border: 'none', background: ADMIN_COLOR, color: '#fff', fontSize: 28,
+          cursor: 'pointer', boxShadow: '0 4px 14px rgba(15,34,51,0.25)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
         }}
       >
-        {open ? '✕' : '💬'}
+        {open ? <X size={24} /> : <MessageCircle size={26} strokeWidth={1.75} />}
         {!open && totalUnread > 0 && (
           <span
             style={{

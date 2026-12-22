@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom'; // 1. Import useNavigate
-import { TrendingUp, Mail, Lock } from 'lucide-react';
 import { adminSession, isAdminToken } from '../data/session';
+import GlobalStyle from '../components/GlobalStyle';
 import { API_BASE } from '../config';
 
 export default function Login({ onLoginSuccess }) {
@@ -62,59 +62,60 @@ export default function Login({ onLoginSuccess }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4 font-sans">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-8 space-y-6">
-        <div className="text-center space-y-2">
-          <div className="inline-flex p-3 bg-indigo-50 rounded-xl text-indigo-600 mb-2">
-            <TrendingUp className="w-8 h-8" />
-          </div>
-          <h2 className="text-2xl font-bold text-slate-900 tracking-tight">NovaAdmin Portal</h2>
-          <p className="text-sm text-slate-500">Đăng nhập tài khoản Quản trị viên</p>
+    // Cùng kiểu với trang đăng nhập của shop (pages/Login.jsx): nền ivory, khung trắng góc vuông, tiêu đề chữ có chân
+    <div className="font-body min-h-screen bg-ivory text-ink flex flex-col items-center justify-center px-6 py-12">
+      <GlobalStyle />
+      <a href="/" className="absolute top-8 left-8 text-xs font-semibold uppercase tracking-widest opacity-70 hover:opacity-100 transition">
+        ← Về cửa hàng
+      </a>
+
+      <div className="font-display italic text-3xl mb-6">Stylezone</div>
+
+      <div className="w-full max-w-md bg-white p-8 md:p-10 rounded-sm border border-line">
+        <div className="text-center mb-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] mb-2 text-brand-600">Dành cho nhân viên cửa hàng</p>
+          <h2 className="font-display text-3xl font-medium">Đăng nhập quản trị</h2>
         </div>
 
         {error && (
-          <div className="p-3 bg-rose-50 border border-rose-100 text-rose-600 rounded-xl text-sm text-center font-medium">
+          <div className="mb-5 p-3 text-xs bg-red-50 text-red-600 border border-red-200 rounded-sm">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleLoginSubmit} className="space-y-4">
+        <form onSubmit={handleLoginSubmit} className="space-y-5">
           <div>
-            <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5">Email / Tài khoản</label>
-            <div className="relative">
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
-              <input 
-                type="email" 
-                required 
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@example.com" 
-                className="w-full pl-10 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" 
-              />
-            </div>
+            <label htmlFor="admin-email" className="block text-xs font-semibold uppercase tracking-wider mb-2 text-slate-500">Email</label>
+            <input
+              id="admin-email"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="admin@gmail.com"
+              className="w-full p-3 text-sm bg-white border border-line rounded-sm outline-none focus:border-brand-600"
+            />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-500 uppercase mb-1.5">Mật khẩu</label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
-              <input 
-                type="password" 
-                required 
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••" 
-                className="w-full pl-10 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none" 
-              />
-            </div>
+            <label htmlFor="admin-password" className="block text-xs font-semibold uppercase tracking-wider mb-2 text-slate-500">Mật khẩu</label>
+            <input
+              id="admin-password"
+              type="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              className="w-full p-3 text-sm bg-white border border-line rounded-sm outline-none focus:border-brand-600"
+            />
           </div>
 
-          <button 
-            type="submit" 
+          <button
+            type="submit"
             disabled={loading}
-            className="w-full py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 rounded-xl shadow-md transition-colors"
+            className="w-full py-3.5 text-xs font-semibold uppercase tracking-widest text-white bg-navy hover:bg-brand-700 disabled:opacity-60 rounded-sm transition-colors"
           >
-            {loading ? 'Đang xác thực...' : 'Đăng nhập vào Hệ thống'}
+            {loading ? 'Đang đăng nhập...' : 'Đăng nhập'}
           </button>
         </form>
       </div>

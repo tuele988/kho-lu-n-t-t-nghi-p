@@ -50,7 +50,7 @@ function ItemRow({ item }) {
         {options.length > 0 ? (
           <div className="flex flex-wrap gap-1.5 mt-1">
             {options.map((o) => (
-              <span key={o} className="px-2 py-0.5 text-xs font-semibold bg-indigo-50 text-indigo-600 rounded-md">
+              <span key={o} className="px-2 py-0.5 text-xs font-semibold bg-brand-50 text-brand-600 rounded-md">
                 {o}
               </span>
             ))}
@@ -85,10 +85,10 @@ export default function OrderModal({ order, status, setStatus, saving = false, o
       className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center z-50 p-4"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="bg-white rounded-lg border border-slate-200 shadow-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <h3 className="text-lg font-bold text-slate-900">
+            <h3 className="font-display text-xl text-ink">
               Đơn hàng #{order.id.toString().slice(0, 8).toUpperCase()}
             </h3>
             <OrderStatusBadge statusId={order.status} />
@@ -101,7 +101,7 @@ export default function OrderModal({ order, status, setStatus, saving = false, o
         <form onSubmit={onSubmit} className="flex flex-col min-h-0 flex-1 text-sm">
           <div className="p-6 space-y-5 overflow-y-auto">
             {/* Thông tin đơn hàng (chỉ xem) */}
-            <dl className="bg-slate-50 border border-slate-100 rounded-xl px-4 py-2 divide-y divide-slate-100">
+            <dl className="bg-slate-50 border border-slate-100 rounded-md px-4 py-2 divide-y divide-slate-100">
               <InfoRow label="Người nhận">{order.receiverName || order.userName || '—'}</InfoRow>
               {order.userName && order.userName !== order.receiverName && (
                 <InfoRow label="Tài khoản đặt">{order.userName}</InfoRow>
@@ -111,7 +111,7 @@ export default function OrderModal({ order, status, setStatus, saving = false, o
               {order.note && <InfoRow label="Ghi chú">{order.note}</InfoRow>}
               <InfoRow label="Ngày đặt">{formatDate(order.createdAt)}</InfoRow>
               <InfoRow label="Tổng tiền">
-                <span className="text-indigo-600">{formatVND(order.totalAmount ?? order.totalPrice)}</span>
+                <span className="text-brand-600">{formatVND(order.totalAmount ?? order.totalPrice)}</span>
               </InfoRow>
             </dl>
 
@@ -123,7 +123,7 @@ export default function OrderModal({ order, status, setStatus, saving = false, o
               {items.length === 0 ? (
                 <p className="text-slate-400 italic py-3">Đơn hàng này không có chi tiết sản phẩm.</p>
               ) : (
-                <ul className="divide-y divide-slate-100 border border-slate-100 rounded-xl px-4">
+                <ul className="divide-y divide-slate-100 border border-slate-100 rounded-md px-4">
                   {items.map((item) => <ItemRow key={item.id} item={item} />)}
                 </ul>
               )}
@@ -139,7 +139,7 @@ export default function OrderModal({ order, status, setStatus, saving = false, o
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
                 disabled={saving}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none font-medium text-slate-700 disabled:opacity-60"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-md focus:ring-2 focus:ring-brand-500 outline-none font-medium text-slate-700 disabled:opacity-60"
               >
                 {STATUS_OPTIONS.map((o) => (
                   <option key={o.value} value={o.value}>{o.label}</option>
@@ -153,14 +153,14 @@ export default function OrderModal({ order, status, setStatus, saving = false, o
               type="button"
               onClick={onClose}
               disabled={saving}
-              className="px-4 py-2 font-semibold text-slate-500 hover:bg-slate-100 rounded-xl disabled:opacity-60"
+              className="px-4 py-2 font-semibold text-slate-500 hover:bg-slate-100 rounded-md disabled:opacity-60"
             >
               Hủy
             </button>
             <button
               type="submit"
               disabled={saving || !changed}
-              className="px-4 py-2 font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-md disabled:bg-slate-300 disabled:shadow-none disabled:cursor-not-allowed"
+              className="px-4 py-2 font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-md disabled:bg-slate-300 disabled:cursor-not-allowed"
             >
               {saving ? 'Đang lưu...' : 'Cập nhật'}
             </button>

@@ -3,8 +3,8 @@ import { formatVND } from '../constants';
 
 // Biểu đồ cột doanh thu theo ngày (một chuỗi số liệu -> một màu, không cần chú thích).
 // Cột tối đa 24px, bo 4px ở đầu cột, vuông ở đáy; lưới mảnh; rê chuột / tab vào cột để xem số liệu.
-const BAR = '#6366f1';       // indigo-500 (đã kiểm tra tương phản với nền trắng)
-const BAR_HOVER = '#818cf8'; // indigo-400
+const BAR = '#2E6F86';       // brand-600 – xanh petrol của shop
+const BAR_HOVER = '#5592A7'; // brand-400
 const GRID = '#e2e8f0';      // slate-200
 const AXIS_TEXT = '#64748b'; // slate-500
 const PAD = { top: 12, right: 8, bottom: 26, left: 52 };

@@ -11,6 +11,7 @@ import TrainingPage from './chatbot/TrainingPage';
 import { adminSession } from '../data/session';
 import { useAdminNotifications, playChime } from '../data/adminHub';
 import { NotificationBell, NewOrderToasts } from './components/Notifications';
+import GlobalStyle from '../components/GlobalStyle';
 export { ORDER_STATUS } from './constants';
 
 const PAGE_TITLES = {
@@ -110,7 +111,9 @@ export default function AdminDashboard({ onLogout }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans overflow-x-hidden">
+    <div className="min-h-screen bg-ivory text-slate-800 font-body overflow-x-hidden">
+      {/* Cùng font với trang shop (Fraunces cho tiêu đề, Work Sans cho chữ thường) */}
+      <GlobalStyle />
       {/* Nền mờ khi mở menu trên điện thoại */}
       {mobileOpen && (
         <div className="fixed inset-0 bg-slate-900/40 z-40 md:hidden" onClick={() => setMobileOpen(false)} />
@@ -147,7 +150,7 @@ export default function AdminDashboard({ onLogout }) {
         </Header>
 
         {/* pb-24: chừa chỗ cho nút chat nổi ở góc phải dưới */}
-        <main className="flex-1 w-full p-3 md:p-5 pb-24 md:pb-24 space-y-4">
+        <main className="flex-1 w-full p-3 md:px-8 md:py-6 pb-24 md:pb-24 space-y-4">
           {activeTab === 'overview' && <OverviewPage onNavigate={setActiveTab} onLogout={handleSessionExpired} refreshSignal={refreshSignal} />}
           {activeTab === 'products' && <ProductsPage onLogout={handleSessionExpired} />}
           {activeTab === 'orders' && (

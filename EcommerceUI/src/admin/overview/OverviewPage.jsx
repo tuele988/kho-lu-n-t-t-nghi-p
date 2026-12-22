@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, ArrowDownRight, RefreshCw, Wallet, ShoppingCart, PackageCheck, Boxes, Star, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ArrowDownRight, RefreshCw, Star, ChevronRight } from 'lucide-react';
 import { useOverview } from '../../data/stats';
 import RevenueChart from './RevenueChart';
 import { ORDER_STATUS, PRODUCT_CATEGORIES, formatVND } from '../constants';
@@ -12,7 +12,7 @@ const PERIODS = [
 ];
 
 // Màu thanh theo trạng thái đơn (luôn đi kèm icon + chữ, không dùng màu một mình)
-const STATUS_BAR = { PENDING: 'bg-amber-400', SHIPPING: 'bg-blue-500', DELIVERED: 'bg-emerald-500', CANCELLED: 'bg-rose-400' };
+const STATUS_BAR = { PENDING: 'bg-amber-400', SHIPPING: 'bg-brand-400', DELIVERED: 'bg-emerald-600', CANCELLED: 'bg-rose-400' };
 
 const categoryLabel = (value) => PRODUCT_CATEGORIES.find((c) => c.value === value)?.label || value || 'Chưa phân loại';
 const fmtNumber = (n) => Number(n || 0).toLocaleString('vi-VN');
@@ -35,15 +35,13 @@ function Delta({ current, previous, days }) {
   );
 }
 
-function StatTile({ icon: Icon, label, value, children, onClick }) {
+// Nhãn chữ hoa nhỏ + số lớn kiểu chữ có chân, giống cách trang shop trình bày giá
+function StatTile({ label, value, children, onClick }) {
   const Tag = onClick ? 'button' : 'div';
   return (
-    <Tag onClick={onClick} className={`${cardCls} p-3 sm:p-4 text-left flex flex-col gap-1.5 ${onClick ? 'hover:border-indigo-300 transition-colors' : ''}`}>
-      <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
-        <span className="w-7 h-7 shrink-0 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><Icon className="w-4 h-4" /></span>
-        {label}
-      </div>
-      <div className="text-lg sm:text-2xl font-semibold text-slate-900 leading-tight break-words">{value}</div>
+    <Tag onClick={onClick} className={`${cardCls} p-4 sm:p-5 text-left flex flex-col gap-2 ${onClick ? 'hover:border-brand-300 transition-colors' : ''}`}>
+      <div className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-slate-500">{label}</div>
+      <div className="font-display text-xl sm:text-3xl text-ink leading-tight break-words">{value}</div>
       <div className="min-h-[18px]">{children}</div>
     </Tag>
   );
@@ -54,7 +52,7 @@ function Card({ title, subtitle, action, children, className = '' }) {
     <section className={`${cardCls} ${className}`}>
       <header className="px-4 pt-4 pb-2 flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-semibold text-slate-900">{title}</h2>
+          <h2 className="font-display text-lg text-ink">{title}</h2>
           {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
         </div>
         {action}
@@ -66,7 +64,7 @@ function Card({ title, subtitle, action, children, className = '' }) {
 
 function LinkButton({ children, onClick }) {
   return (
-    <button onClick={onClick} className="shrink-0 inline-flex items-center gap-0.5 text-xs font-semibold text-indigo-600 hover:text-indigo-700">
+    <button onClick={onClick} className="shrink-0 inline-flex items-center gap-0.5 text-xs font-semibold text-brand-600 hover:text-brand-700">
       {children} <ChevronRight className="w-3.5 h-3.5" />
     </button>
   );
@@ -105,7 +103,7 @@ export default function OverviewPage({ onNavigate, onLogout, refreshSignal = 0 }
               onClick={() => setDays(p.days)}
               aria-pressed={days === p.days}
               className={`h-8 px-3 rounded-md text-sm font-medium transition-colors ${
-                days === p.days ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-100'
+                days === p.days ? 'bg-brand-600 text-white' : 'text-slate-600 hover:bg-slate-100'
               }`}
             >
               {p.label}
@@ -123,21 +121,21 @@ export default function OverviewPage({ onNavigate, onLogout, refreshSignal = 0 }
 
       {/* Thẻ số liệu chính */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
-        <StatTile icon={Wallet} label="Doanh thu" value={formatVND(revenue.total)}>
+        <StatTile label="Doanh thu" value={formatVND(revenue.total)}>
           <Delta current={revenue.total} previous={revenue.previous} days={days} />
           <div className="text-xs text-slate-500 mt-0.5">Đã giao xong: {formatVND(revenue.delivered)}</div>
         </StatTile>
-        <StatTile icon={ShoppingCart} label="Đơn hàng" value={fmtNumber(orders.total)} onClick={() => onNavigate?.('orders')}>
+        <StatTile label="Đơn hàng" value={fmtNumber(orders.total)} onClick={() => onNavigate?.('orders')}>
           <Delta current={orders.total} previous={orders.previous} days={days} />
           <div className={`text-xs mt-0.5 ${orders.pendingNow > 0 ? 'text-amber-700 font-semibold' : 'text-slate-500'}`}>
             {orders.pendingNow > 0 ? `${orders.pendingNow} đơn đang chờ xử lý →` : 'Không có đơn chờ xử lý'}
           </div>
         </StatTile>
-        <StatTile icon={PackageCheck} label="Sản phẩm đã bán" value={fmtNumber(itemsSold.total)}>
+        <StatTile label="Sản phẩm đã bán" value={fmtNumber(itemsSold.total)}>
           <Delta current={itemsSold.total} previous={itemsSold.previous} days={days} />
           <div className="text-xs text-slate-500 mt-0.5">Không tính đơn đã hủy</div>
         </StatTile>
-        <StatTile icon={Boxes} label="Tồn kho hiện tại" value={`${fmtNumber(inventory.units)} sp`} onClick={() => onNavigate?.('products')}>
+        <StatTile label="Tồn kho hiện tại" value={`${fmtNumber(inventory.units)} sp`} onClick={() => onNavigate?.('products')}>
           <div className="text-xs text-slate-500">Giá trị tồn: {formatVND(inventory.value)}</div>
           <div className="text-xs mt-0.5">
             <span className={inventory.outOfStock > 0 ? 'text-rose-600 font-semibold' : 'text-slate-500'}>{inventory.outOfStock} hết hàng</span>
@@ -223,7 +221,7 @@ export default function OverviewPage({ onNavigate, onLogout, refreshSignal = 0 }
                       <td className={`${tdCls} hidden sm:table-cell`}>
                         <div className="flex items-center gap-2">
                           <div className="flex-1 h-2 rounded-full bg-slate-100 overflow-hidden">
-                            <div className="h-full rounded-full bg-indigo-500" style={{ width: `${(p.quantity / maxSold) * 100}%` }} />
+                            <div className="h-full rounded-full bg-brand-500" style={{ width: `${(p.quantity / maxSold) * 100}%` }} />
                           </div>
                           <span className="w-8 text-right font-semibold text-slate-900" style={{ fontVariantNumeric: 'tabular-nums' }}>{fmtNumber(p.quantity)}</span>
                         </div>
@@ -285,7 +283,7 @@ export default function OverviewPage({ onNavigate, onLogout, refreshSignal = 0 }
                   <td className={`${tdCls} text-right text-slate-900 whitespace-nowrap`}>{formatVND(c.value)}</td>
                   <td className={`${tdCls} hidden md:table-cell`}>
                     <div className="h-2 rounded-full bg-slate-100 overflow-hidden" title={`${Math.round((c.value / (inventory.value || 1)) * 100)}% giá trị tồn kho`}>
-                      <div className="h-full rounded-full bg-indigo-500" style={{ width: `${(c.value / maxCategoryValue) * 100}%` }} />
+                      <div className="h-full rounded-full bg-brand-500" style={{ width: `${(c.value / maxCategoryValue) * 100}%` }} />
                     </div>
                   </td>
                   <td className={`${tdCls} text-right hidden sm:table-cell ${c.outOfStock > 0 ? 'text-rose-600 font-semibold' : 'text-slate-400'}`}>{c.outOfStock}</td>

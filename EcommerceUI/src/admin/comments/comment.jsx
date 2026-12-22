@@ -53,7 +53,7 @@ function StatsCard({ stats, onPick }) {
       <div className="flex-1 grid gap-1 max-w-xl">
         {byRating.map((r) => (
           <button key={r.rating} onClick={() => onPick(r.rating)} className="flex items-center gap-2 text-xs text-slate-500 group">
-            <span className="w-9 text-left group-hover:text-indigo-600">{r.rating} sao</span>
+            <span className="w-9 text-left group-hover:text-brand-600">{r.rating} sao</span>
             <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
               <div className="h-full bg-amber-400 rounded-full" style={{ width: `${(r.count / maxCount) * 100}%` }} />
             </div>
@@ -177,7 +177,7 @@ export default function CommentsPage() {
                         {c.content && c.content.length > 120 && (
                           <button
                             onClick={() => setExpandedId(expanded ? null : c.id)}
-                            className="mt-0.5 text-xs font-semibold text-indigo-600 hover:underline"
+                            className="mt-0.5 text-xs font-semibold text-brand-600 hover:underline"
                           >
                             {expanded ? 'Thu gọn' : 'Xem thêm'}
                           </button>

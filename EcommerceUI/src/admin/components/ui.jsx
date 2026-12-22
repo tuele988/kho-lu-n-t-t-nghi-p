@@ -12,7 +12,7 @@ export function SearchBox({ value, onChange, placeholder, className = '' }) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full h-9 pl-9 pr-3 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+        className="w-full h-9 pl-9 pr-3 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
       />
     </div>
   );
@@ -30,13 +30,13 @@ export function FilterChips({ items, value, onChange }) {
             onClick={() => onChange(it.id)}
             className={`shrink-0 h-8 px-3 rounded-full text-[13px] font-medium border transition-colors ${
               active
-                ? 'bg-indigo-600 text-white border-indigo-600'
+                ? 'bg-brand-600 text-white border-brand-600'
                 : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
             }`}
           >
             {it.label}
             {it.count !== undefined && (
-              <span className={`ml-1.5 text-xs ${active ? 'text-indigo-100' : 'text-slate-400'}`}>{it.count}</span>
+              <span className={`ml-1.5 text-xs ${active ? 'text-brand-100' : 'text-slate-400'}`}>{it.count}</span>
             )}
           </button>
         );
@@ -101,7 +101,7 @@ export function RowButton({ icon: Icon, label, onClick, danger = false, classNam
       title={label}
       aria-label={label}
       className={`h-8 px-2 inline-flex items-center gap-1 whitespace-nowrap rounded-lg text-xs font-medium transition-colors ${className} ${
-        danger ? 'text-slate-500 hover:text-rose-600 hover:bg-rose-50' : 'text-slate-600 hover:text-indigo-600 hover:bg-indigo-50'
+        danger ? 'text-slate-500 hover:text-rose-600 hover:bg-rose-50' : 'text-slate-600 hover:text-brand-600 hover:bg-brand-50'
       }`}
     >
       <Icon className="w-4 h-4" />
@@ -120,7 +120,7 @@ export function StockBadge({ stock }) {
   return <span className="text-slate-700">{n.toLocaleString('vi-VN')}</span>;
 }
 
-export const cardCls = 'bg-white rounded-xl border border-slate-200 shadow-sm';
+export const cardCls = 'bg-white rounded-md border border-line';
 export const thCls = 'px-3 sm:px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 whitespace-nowrap';
 export const tdCls = 'px-3 sm:px-4 py-2.5';
 

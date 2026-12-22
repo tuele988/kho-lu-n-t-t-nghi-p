@@ -33,7 +33,7 @@ function Metric({ label, value, before }) {
   return (
     <div>
       <div className="text-xs text-slate-500">{label}</div>
-      <div className="text-xl font-semibold text-slate-900">{pct(value)}</div>
+      <div className="font-display text-2xl text-ink">{pct(value)}</div>
       {delta != null && Math.abs(delta) >= 0.05 && (
         <div className={`text-xs font-semibold ${delta > 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
           {delta > 0 ? '+' : ''}{delta.toFixed(1)} điểm
@@ -47,9 +47,8 @@ function ModelCard({ model, before, pendingLabels, training, onTrain }) {
   return (
     <section className={`${cardCls} p-4`}>
       <div className="flex flex-wrap items-start gap-3 mb-4">
-        <span className="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><BrainCircuit className="w-5 h-5" /></span>
         <div className="min-w-0">
-          <h2 className="font-semibold text-slate-900">Mô hình phân loại ý định (ML.NET · SDCA)</h2>
+          <h2 className="font-display text-lg text-ink">Mô hình phân loại ý định (ML.NET · SDCA)</h2>
           <p className="text-xs text-slate-500">
             {model
               ? `Train lúc ${formatDate(model.trainedAt)} · ${model.samples.toLocaleString('vi-VN')} câu, trong đó ${model.feedbackSamples ?? 0} câu chat thật do admin gán nhãn`
@@ -59,7 +58,7 @@ function ModelCard({ model, before, pendingLabels, training, onTrain }) {
         <button
           onClick={onTrain}
           disabled={training}
-          className="ml-auto h-9 inline-flex items-center gap-1.5 px-3.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm disabled:opacity-60"
+          className="ml-auto h-9 inline-flex items-center gap-1.5 px-3.5 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-lg shadow-sm disabled:opacity-60"
         >
           {training ? <Loader2 className="w-4 h-4 animate-spin" /> : <BrainCircuit className="w-4 h-4" />}
           {training ? 'Đang huấn luyện...' : 'Huấn luyện lại'}
@@ -72,7 +71,7 @@ function ModelCard({ model, before, pendingLabels, training, onTrain }) {
           <Metric label="Độ chính xác tập kiểm tra độc lập" value={model.independentTest?.accuracy} before={before?.independentTest?.accuracy} />
           <div>
             <div className="text-xs text-slate-500">Nhãn mới chưa train</div>
-            <div className={`text-xl font-semibold ${pendingLabels > 0 ? 'text-amber-600' : 'text-slate-900'}`}>{pendingLabels}</div>
+            <div className={`font-display text-2xl ${pendingLabels > 0 ? 'text-amber-600' : 'text-ink'}`}>{pendingLabels}</div>
             <div className="text-xs text-slate-400">{pendingLabels > 0 ? 'Bấm "Huấn luyện lại" để mô hình học' : 'Mô hình đã học hết nhãn'}</div>
           </div>
         </div>

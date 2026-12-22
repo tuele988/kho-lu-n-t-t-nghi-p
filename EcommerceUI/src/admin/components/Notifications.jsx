@@ -22,7 +22,7 @@ function TypeIcon({ n, size = 'w-8 h-8', icon = 'w-4 h-4' }) {
   const cancelled = n.type === 'cancelled';
   const Icon = cancelled ? XCircle : ShoppingCart;
   return (
-    <span className={`${size} shrink-0 rounded-full flex items-center justify-center ${cancelled ? 'bg-rose-100 text-rose-600' : 'bg-indigo-100 text-indigo-600'}`}>
+    <span className={`${size} shrink-0 rounded-full flex items-center justify-center ${cancelled ? 'bg-rose-100 text-rose-600' : 'bg-brand-100 text-brand-600'}`}>
       <Icon className={icon} />
     </span>
   );
@@ -94,7 +94,7 @@ export function NotificationBell({ items, status, muted, onToggleMute, onOpen, o
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-[min(360px,calc(100vw-24px))] bg-white rounded-xl shadow-xl ring-1 ring-slate-200 z-50 overflow-hidden">
+        <div className="absolute right-0 mt-2 w-[min(360px,calc(100vw-24px))] bg-white rounded-md shadow-xl ring-1 ring-slate-200 z-50 overflow-hidden">
           <div className="px-4 py-3 border-b border-slate-100 flex items-center gap-2">
             <span className="font-semibold text-slate-900">Thông báo</span>
             <span className={`ml-1 inline-flex items-center gap-1 text-[11px] ${live ? 'text-emerald-600' : 'text-slate-400'}`}>
@@ -105,7 +105,7 @@ export function NotificationBell({ items, status, muted, onToggleMute, onOpen, o
               {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
             </button>
             {unread > 0 && (
-              <button onClick={onMarkAllRead} className="text-xs font-semibold text-indigo-600 hover:text-indigo-700">Đã đọc hết</button>
+              <button onClick={onMarkAllRead} className="text-xs font-semibold text-brand-600 hover:text-brand-700">Đã đọc hết</button>
             )}
           </div>
           {items.length === 0 ? (
@@ -120,14 +120,14 @@ export function NotificationBell({ items, status, muted, onToggleMute, onOpen, o
                 <li key={n.key}>
                   <button
                     onClick={() => { setOpen(false); onOpen(n); }}
-                    className={`w-full text-left px-4 py-3 flex gap-3 hover:bg-slate-50 ${n.read ? '' : 'bg-indigo-50/50'}`}
+                    className={`w-full text-left px-4 py-3 flex gap-3 hover:bg-slate-50 ${n.read ? '' : 'bg-brand-50/50'}`}
                   >
                     <TypeIcon n={n} />
                     <span className="min-w-0 flex-1">
                       <OrderLine n={n} />
                       <span className="block text-[11px] text-slate-400 mt-0.5">{timeAgo(n.createdAt)}</span>
                     </span>
-                    {!n.read && <span className="w-2 h-2 mt-1.5 shrink-0 rounded-full bg-indigo-500" aria-label="Chưa đọc" />}
+                    {!n.read && <span className="w-2 h-2 mt-1.5 shrink-0 rounded-full bg-brand-500" aria-label="Chưa đọc" />}
                   </button>
                 </li>
               ))}
@@ -163,7 +163,7 @@ function Toast({ n, onOpen, onDismiss }) {
       role="status"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
-      className={`bg-white rounded-xl shadow-xl ring-1 ring-slate-200 p-3 flex gap-3 border-l-4 ${n.type === 'cancelled' ? 'border-l-rose-500' : 'border-l-indigo-500'}`}
+      className={`bg-white rounded-md shadow-xl ring-1 ring-slate-200 p-3 flex gap-3 border-l-4 ${n.type === 'cancelled' ? 'border-l-rose-500' : 'border-l-brand-500'}`}
     >
       {n.firstItemImg ? (
         <img src={n.firstItemImg} alt="" className="w-11 h-11 shrink-0 rounded-lg object-cover border border-slate-200 bg-slate-100" />
@@ -172,7 +172,7 @@ function Toast({ n, onOpen, onDismiss }) {
       )}
       <div className="min-w-0 flex-1">
         <OrderLine n={n} />
-        <button onClick={() => onOpen(n)} className="mt-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-700">
+        <button onClick={() => onOpen(n)} className="mt-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700">
           Xem đơn →
         </button>
       </div>

@@ -211,13 +211,13 @@ export default function OrdersPage({ refreshSignal = 0, newOrderIds, openOrderId
                 pageItems.map((order) => {
                   const current = normalize(order.status);
                   return (
-                    <tr key={order.id} className={newOrderIds?.has(order.id) ? 'bg-indigo-50/60 hover:bg-indigo-50' : 'hover:bg-slate-50/70'}>
+                    <tr key={order.id} className={newOrderIds?.has(order.id) ? 'bg-brand-50/60 hover:bg-brand-50' : 'hover:bg-slate-50/70'}>
                       <td className={`${tdCls} sm:whitespace-nowrap`}>
-                        <button onClick={() => openEditModal(order)} className="font-semibold text-slate-900 hover:text-indigo-600">
+                        <button onClick={() => openEditModal(order)} className="font-semibold text-slate-900 hover:text-brand-600">
                           #{shortId(order.id)}
                         </button>
                         {newOrderIds?.has(order.id) && (
-                          <span className="ml-1.5 px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold align-middle">MỚI</span>
+                          <span className="ml-1.5 px-1.5 py-0.5 rounded bg-brand-600 text-white text-[10px] font-bold align-middle">MỚI</span>
                         )}
                         <div className="text-xs text-slate-400">{formatDate(order.createdAt)}</div>
                         {/* Màn hình hẹp: gộp khách + tổng tiền vào cột này */}

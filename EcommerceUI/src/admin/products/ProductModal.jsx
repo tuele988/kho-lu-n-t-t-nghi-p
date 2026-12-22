@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { X, Plus, Trash2 } from 'lucide-react';
 import { PRODUCT_CATEGORIES, formatNumber } from '../constants';
 
-const inputCls = 'w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none';
+const inputCls = 'w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-md outline-none';
 const labelCls = 'block font-bold text-slate-500 uppercase mb-1';
 const INT_MAX = 2147483647; // giới hạn int của C#
 
@@ -119,9 +119,9 @@ export default function ProductModal({ isEdit, formData, setFormData, onSave, on
 
   return (
     <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center z-50 p-4 overflow-y-auto">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-2xl w-full my-8 overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-white rounded-lg border border-slate-200 shadow-xl max-w-2xl w-full my-8 overflow-hidden flex flex-col max-h-[90vh]">
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-          <h3 className="text-lg font-bold text-slate-900">{isEdit ? 'Sửa Sản Phẩm' : 'Thêm Sản Phẩm Mới'}</h3>
+          <h3 className="font-display text-xl text-ink">{isEdit ? 'Sửa Sản Phẩm' : 'Thêm Sản Phẩm Mới'}</h3>
           <button type="button" onClick={onClose} className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><X className="w-5 h-5" /></button>
         </div>
         <form onSubmit={handleSubmit} className="p-6 space-y-4 overflow-y-auto flex-1 text-xs">
@@ -183,12 +183,12 @@ export default function ProductModal({ isEdit, formData, setFormData, onSave, on
             <label className={labelCls}>Ảnh sản phẩm*</label>
             <div className="flex items-center gap-4">
               {formData.img ? (
-                <img src={formData.img} alt="Xem trước" className="w-20 h-20 object-cover rounded-xl border border-slate-200" />
+                <img src={formData.img} alt="Xem trước" className="w-20 h-20 object-cover rounded-md border border-slate-200" />
               ) : (
-                <div className="w-20 h-20 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-slate-400">Chưa có</div>
+                <div className="w-20 h-20 rounded-md border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-slate-400">Chưa có</div>
               )}
               <div className="flex flex-col gap-1">
-                <label className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-xl cursor-pointer w-fit">
+                <label className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-brand-600 bg-brand-50 hover:bg-brand-100 rounded-md cursor-pointer w-fit">
                   Chọn ảnh từ máy tính
                   <input type="file" accept="image/*" onChange={handleFile} className="hidden" />
                 </label>
@@ -198,7 +198,7 @@ export default function ProductModal({ isEdit, formData, setFormData, onSave, on
           </div>
 
           <div className="flex items-center gap-2 py-1">
-            <input type="checkbox" id="isBestSeller" checked={!!formData.isBestSeller} onChange={(e) => setFormData({ ...formData, isBestSeller: e.target.checked })} className="w-4 h-4 text-indigo-600" />
+            <input type="checkbox" id="isBestSeller" checked={!!formData.isBestSeller} onChange={(e) => setFormData({ ...formData, isBestSeller: e.target.checked })} className="w-4 h-4 text-brand-600" />
             <label htmlFor="isBestSeller" className="font-bold text-slate-700 cursor-pointer">Gắn nhãn "Bán chạy" (HOT)</label>
           </div>
 
@@ -211,7 +211,7 @@ export default function ProductModal({ isEdit, formData, setFormData, onSave, on
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className={`${labelCls} mb-0`}>Thông số (chất liệu, size, xuất xứ...)</label>
-              <button type="button" onClick={addSpec} className="inline-flex items-center gap-1 px-2 py-1 font-semibold text-indigo-600 hover:bg-indigo-50 rounded-lg">
+              <button type="button" onClick={addSpec} className="inline-flex items-center gap-1 px-2 py-1 font-semibold text-brand-600 hover:bg-brand-50 rounded-lg">
                 <Plus className="w-3.5 h-3.5" /> Thêm dòng
               </button>
             </div>
@@ -231,8 +231,8 @@ export default function ProductModal({ isEdit, formData, setFormData, onSave, on
           </div>
 
           <div className="pt-4 border-t border-slate-100 flex justify-end gap-3 shrink-0">
-            <button type="button" onClick={onClose} className="px-4 py-2 text-sm font-semibold text-slate-500 hover:bg-slate-100 rounded-xl">Hủy bỏ</button>
-            <button type="submit" disabled={saving} className="px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 rounded-xl shadow-md">
+            <button type="button" onClick={onClose} className="px-4 py-2 text-sm font-semibold text-slate-500 hover:bg-slate-100 rounded-md">Hủy bỏ</button>
+            <button type="submit" disabled={saving} className="px-4 py-2 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 disabled:opacity-60 rounded-md">
               {saving ? 'Đang lưu...' : 'Xác nhận Lưu'}
             </button>
           </div>
