@@ -11,8 +11,8 @@ const PERIODS = [
   { days: 90, label: '90 ngày' },
 ];
 
-// Màu thanh theo trạng thái đơn (luôn đi kèm icon + chữ, không dùng màu một mình)
-const STATUS_BAR = { PENDING: 'bg-amber-400', SHIPPING: 'bg-brand-400', DELIVERED: 'bg-emerald-600', CANCELLED: 'bg-rose-400' };
+// Thanh trạng thái đơn dùng chung một màu cho gọn mắt; trạng thái đã phân biệt bằng icon + chữ
+const STATUS_BAR = 'bg-brand-600';
 
 const categoryLabel = (value) => PRODUCT_CATEGORIES.find((c) => c.value === value)?.label || value || 'Chưa phân loại';
 const fmtNumber = (n) => Number(n || 0).toLocaleString('vi-VN');
@@ -168,7 +168,7 @@ export default function OverviewPage({ onNavigate, onLogout, refreshSignal = 0 }
                     <span className="font-semibold text-slate-900" style={{ fontVariantNumeric: 'tabular-nums' }}>{s.count}</span>
                   </div>
                   <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-                    <div className={`h-full rounded-full ${STATUS_BAR[s.status] || 'bg-slate-400'}`} style={{ width: `${(s.count / maxStatus) * 100}%` }} />
+                    <div className={`h-full rounded-full ${STATUS_BAR}`} style={{ width: `${(s.count / maxStatus) * 100}%` }} />
                   </div>
                 </li>
               );
