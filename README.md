@@ -5,7 +5,7 @@
 | Phần | Công nghệ | Thư mục |
 |---|---|---|
 | Backend API | ASP.NET Core (.NET 10), EF Core + PostgreSQL, JWT, SignalR, ML.NET | `EcommerceApi/` |
-| Frontend (shop + trang quản trị) | React 19 + Vite, Tailwind CSS, Three.js, MediaPipe | `tech-zone-shop/` |
+| Frontend (shop + trang quản trị) | React 19 + Vite, Tailwind CSS, Three.js, MediaPipe | `EcommerceUI/` |
 | Kiểm thử tích hợp | xUnit + WebApplicationFactory, PostgreSQL thật, SignalR client thật | `EcommerceApi.Tests/` |
 
 ## 1. Chức năng
@@ -62,7 +62,7 @@ Lần chạy đầu, backend tự train mô hình chatbot từ `Chatbot/Data/int
 
 ### Bước 4 – Dữ liệu mẫu
 Mở trình duyệt: `https://localhost:44361/api/seed` (chỉ có ở môi trường Development). Lệnh này chỉ **thêm** dữ liệu khi DB còn trống. Muốn xoá dữ liệu shop cũ và tạo lại thì gọi `POST /api/seed/reset` bằng token admin (xoá dữ liệu không cho làm bằng GET, để trang web lạ không xoá được).
-Dữ liệu mẫu gồm 30 sản phẩm khớp ảnh trong `tech-zone-shop/public/img`, 5 đơn đủ 4 trạng thái, 10 đánh giá, và các tài khoản:
+Dữ liệu mẫu gồm 30 sản phẩm khớp ảnh trong `EcommerceUI/public/img`, 5 đơn đủ 4 trạng thái, 10 đánh giá, và các tài khoản:
 
 | Vai trò | Email | Mật khẩu |
 |---|---|---|
@@ -72,11 +72,11 @@ Dữ liệu mẫu gồm 30 sản phẩm khớp ảnh trong `tech-zone-shop/publi
 
 ### Bước 5 – Chạy frontend
 ```bash
-cd tech-zone-shop
+cd EcommerceUI
 npm install
 npm run dev        # http://localhost:5173  (trang quản trị: http://localhost:5173/admin/login)
 ```
-Backend không chạy ở `https://localhost:44361` thì sửa `VITE_API_URL` trong `tech-zone-shop/.env` (ví dụ `https://localhost:7046`). Toàn bộ frontend đọc địa chỉ backend từ một chỗ duy nhất là `src/config.js`.
+Backend không chạy ở `https://localhost:44361` thì sửa `VITE_API_URL` trong `EcommerceUI/.env` (ví dụ `https://localhost:7046`). Toàn bộ frontend đọc địa chỉ backend từ một chỗ duy nhất là `src/config.js`.
 
 ## 3. Kiểm thử
 
@@ -108,14 +108,13 @@ Kết quả gần nhất: **20/20 test đạt** (8 nhóm tích hợp với 108 k
 | Tài liệu | Nội dung |
 |---|---|
 | [`TAI_LIEU_HOC.md`](TAI_LIEU_HOC.md) | **Bắt đầu từ đây**: các công nghệ dùng trong đồ án, kiến thức AI từ cơ bản (túi từ, softmax, đánh giá), bài tập tự làm, câu hỏi tự kiểm tra |
-| [`CAU_HOI_BAO_VE.md`](CAU_HOI_BAO_VE.md) | Câu hỏi hội đồng hay hỏi kèm gợi ý trả lời, để tập trước khi bảo vệ |
 | [`KICH_BAN_DEMO.md`](KICH_BAN_DEMO.md) | Kịch bản demo khoảng 10 phút khi báo cáo: gõ câu gì, bấm đâu, nói gì, xử lý sự cố |
 | [`EcommerceApi/Chatbot/README.md`](EcommerceApi/Chatbot/README.md) | Dữ liệu, các bước train, đánh giá (CV, tập độc lập), so sánh thuật toán, ablation, học từ chat thật; **mục 9: phân tích cốt lõi phần huấn luyện** (để trình bày / bảo vệ) |
 | [`EcommerceApi/README_TON_KHO.md`](EcommerceApi/README_TON_KHO.md) | Tồn kho, xử lý nhiều người mua cùng lúc (UPDATE có điều kiện, FOR UPDATE, xmin) |
 | [`EcommerceApi/README_CSDL.md`](EcommerceApi/README_CSDL.md) | Sơ đồ quan hệ, ràng buộc, các chỗ đã sửa trong thiết kế CSDL |
 | [`EcommerceApi/README_THONG_KE.md`](EcommerceApi/README_THONG_KE.md) | Cách tính các chỉ số trang Tổng quan |
 | [`EcommerceApi/README_THONG_BAO.md`](EcommerceApi/README_THONG_BAO.md) | Thông báo realtime bằng SignalR |
-| [`tech-zone-shop/src/tryon/README.md`](tech-zone-shop/src/tryon/README.md) | Phòng thử đồ ảo |
+| [`EcommerceUI/src/tryon/README.md`](EcommerceUI/src/tryon/README.md) | Phòng thử đồ ảo |
 
 ## 5. Cấu trúc thư mục
 
@@ -128,7 +127,7 @@ EcommerceApi/            Backend
   Migrations/            Migration EF Core
   Sizing/                Gợi ý size theo chiều cao / cân nặng
 EcommerceApi.Tests/      Kiểm thử tích hợp (xUnit)
-tech-zone-shop/          Frontend
+EcommerceUI/          Frontend
   src/admin/             Trang quản trị (tổng quan, sản phẩm, đơn hàng, đánh giá, huấn luyện chatbot)
   src/chatui/            Khung chat của khách và admin
   src/tryon/             Phòng thử đồ ảo

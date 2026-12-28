@@ -35,7 +35,7 @@ export default function PhotoTryOn({ photoUrl, points, poseStatus, garment, colo
       : poseStatus === 'error' ? 'Không tải được mô hình nhận dạng (cần kết nối Internet). Bạn vẫn xem được mô hình 3D.'
       : poseStatus === 'done' && !usable ? (garment.kind === 'bottom'
         ? 'Không thấy rõ hông và đầu gối. Hãy dùng ảnh toàn thân, đứng thẳng, nhìn thẳng.'
-        : 'Không thấy rõ vai và hông. Hãy dùng ảnh nửa người trở lên, đứng thẳng, nhìn thẳng.')
+        : 'Không thấy rõ hai vai. Hãy dùng ảnh bán thân (ảnh thẻ) hoặc toàn thân, nhìn thẳng.')
       : null;
 
   return (

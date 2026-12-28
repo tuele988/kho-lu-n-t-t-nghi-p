@@ -24,7 +24,7 @@ tiếp bằng code trên thư viện `Microsoft.ML` 5.0.1 (mục 8.2). Chỗ nà
 | 5 | **ML.NET** và tự làm bài tập 1, 2 | 3.12 – 3.14 | Bài tập ở mục 3.14 |
 | 6 | Bot trả lời thế nào, học từ chat thật ra sao | 3.9 – 3.11 | `Chatbot/ChatbotService.cs`, `SignalR/SignalR.cs` |
 | 7 | Backend: ASP.NET Core, EF Core, JWT, SignalR | 4 | `Controllers/`, `Data/AppDbContext.cs` |
-| 8 | Frontend: React, gọi API, realtime | 5 | `tech-zone-shop/src/` |
+| 8 | Frontend: React, gọi API, realtime | 5 | `EcommerceUI/src/` |
 | 9 | Tự kiểm tra bằng bộ câu hỏi | 7 | |
 
 Tài liệu chi tiết khác trong repo (đọc sau khi nắm tài liệu này):
@@ -32,7 +32,7 @@ Tài liệu chi tiết khác trong repo (đọc sau khi nắm tài liệu này):
 [`Chatbot/Data/README.md`](EcommerceApi/Chatbot/Data/README.md) (dữ liệu),
 [`README_TON_KHO.md`](EcommerceApi/README_TON_KHO.md), [`README_CSDL.md`](EcommerceApi/README_CSDL.md),
 [`README_THONG_KE.md`](EcommerceApi/README_THONG_KE.md), [`README_THONG_BAO.md`](EcommerceApi/README_THONG_BAO.md),
-[`tryon/README.md`](tech-zone-shop/src/tryon/README.md).
+[`tryon/README.md`](EcommerceUI/src/tryon/README.md).
 
 ---
 
@@ -40,7 +40,7 @@ Tài liệu chi tiết khác trong repo (đọc sau khi nắm tài liệu này):
 
 ```
 ┌─────────────── Trình duyệt ───────────────┐         ┌──────────────────── Backend (EcommerceApi) ────────────────────┐
-│ React (tech-zone-shop)                    │  HTTP   │ ASP.NET Core Web API                                           │
+│ React (EcommerceUI)                    │  HTTP   │ ASP.NET Core Web API                                           │
 │  - Shop: sản phẩm, giỏ, đặt hàng          │ ──────► │  Controllers (Auth, Products, Orders, Stats, Chatbot, ...)     │
 │  - Trang admin                            │  JSON   │        │                                                       │
 │  - Khung chat                             │         │        ▼  EF Core (LINQ → SQL)                                 │
@@ -84,7 +84,7 @@ Tài liệu chi tiết khác trong repo (đọc sau khi nắm tài liệu này):
 | Realtime | **SignalR** | 10 | Chat, thông báo đơn mới | `SignalR/` |
 | Kiểm thử | **xUnit** + WebApplicationFactory | 2.9.3 | Test tích hợp trên DB thật | `EcommerceApi.Tests/` |
 | Xử lý dữ liệu train | **Python** 3 | | Lấy mẫu Bitext, ghép dữ liệu | `Chatbot/Data/tools/` |
-| Frontend | **React** | 19 | Giao diện shop + admin | `tech-zone-shop/src/` |
+| Frontend | **React** | 19 | Giao diện shop + admin | `EcommerceUI/src/` |
 | Build frontend | **Vite** | 8 | Chạy dev server, đóng gói | `vite.config.js` |
 | CSS | **Tailwind CSS** | 3 | Style bằng class tiện ích | các file `.jsx` |
 | Realtime client | `@microsoft/signalr` | 10 | Kết nối ChatHub / AdminHub | `chatui/`, `data/adminHub.js` |
@@ -713,7 +713,7 @@ Làm lần lượt, mỗi bước chạy lại và ghi điểm:
 Ví dụ ý định `gio_mo_cua` ("shop mở cửa mấy giờ"):
 1. Thêm ≥ 20 câu vào `Data/tools/cau_tu_viet.tsv` (hoặc thẳng vào `intents.tsv`).
 2. Thêm nhánh trả lời `"gio_mo_cua" => new Answer("...")` trong `ChatbotService.ReplyAsync`.
-3. Thêm nhãn tiếng Việt vào `tech-zone-shop/src/admin/constants.js` (`INTENT_LABELS`).
+3. Thêm nhãn tiếng Việt vào `EcommerceUI/src/admin/constants.js` (`INTENT_LABELS`).
 4. Chạy lại backend (tự train vì `intents.tsv` mới hơn model), hỏi thử trong khung chat.
 
 ### 3.15. Giới hạn và hướng phát triển

@@ -34,9 +34,10 @@ export const detectPose = async (image) => {
   return points;
 };
 
-const REQUIRED = { top: [11, 12, 23, 24], bottom: [23, 24, 25, 26] };
+// Áo chỉ cần thấy rõ hai vai: ảnh thẻ / ảnh bán thân không thấy hông thì drawGarment2D ước lượng hông từ hai vai
+const REQUIRED = { top: [11, 12], bottom: [23, 24, 25, 26] };
 
-// Ảnh có thấy rõ các khớp cần để vẽ áo (vai + hông) hoặc quần (hông + gối) không
+// Ảnh có thấy rõ các khớp cần để vẽ áo (hai vai) hoặc quần (hông + gối) không
 export const poseUsable = (points, kind) =>
   Boolean(points) && REQUIRED[kind].every((i) => (points[i]?.visibility ?? 0) > 0.5);
 

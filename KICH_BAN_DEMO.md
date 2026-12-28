@@ -190,7 +190,7 @@ Trước khi dạy, bot hiểu câu này là *Hỏi giá* (73 %). Sau khi dạy,
 > nhân viên. Bot học thêm được từ chính câu hỏi của khách qua trang huấn luyện. Em xin cảm ơn thầy cô, em sẵn sàng
 > trả lời câu hỏi."
 
-Sau đó chuẩn bị trả lời theo [`CAU_HOI_BAO_VE.md`](CAU_HOI_BAO_VE.md).
+Sau đó chuẩn bị trả lời câu hỏi theo [`TAI_LIEU_HOC.md`](TAI_LIEU_HOC.md) mục 7.
 
 ---
 

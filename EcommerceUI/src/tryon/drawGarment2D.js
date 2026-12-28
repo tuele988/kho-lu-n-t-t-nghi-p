@@ -133,8 +133,9 @@ function drawBottom(ctx, P, garment, f, color, opacity) {
 
 // Dán ảnh thật của sản phẩm (đã tách nền) lên người: căn theo đường vai / đường hông, xoay theo độ nghiêng của người,
 // kéo giãn cho khớp từ cổ áo tới gấu áo (áo) hoặc từ cạp tới gối / mắt cá (quần), rộng thêm theo size.
-// Tỉ lệ bề ngang đo trên ảnh trải phẳng của shop: ảnh áo (gồm 2 tay áo) ≈ 1,75 lần khoảng cách 2 vai,
-// ảnh quần ≈ 2,4 lần khoảng cách 2 khớp hông.
+// Tỉ lệ bề ngang đo trên ảnh trải phẳng của shop: ảnh áo (gồm 2 tay áo) ≈ 1,75 lần khoảng cách 2 khớp vai;
+// dùng 1,95 vì khớp vai MediaPipe nằm trong đường vai áo, rộng hơn một chút thì áo che kín vai người trong ảnh.
+// Ảnh quần ≈ 2,4 lần khoảng cách 2 khớp hông.
 function drawPhoto(ctx, P, garment, f, cutout, opacity) {
   let origin, angle, top, bottom, width;
   if (garment.kind === 'bottom') {
@@ -156,23 +157,70 @@ function drawPhoto(ctx, P, garment, f, cutout, opacity) {
     const torso = dist(midS, lerp(hipL, hipR, 0.5));
     origin = midS;
     angle = Math.atan2(sL.y - sR.y, sL.x - sR.x);
-    top = -sw * 0.18; // cổ áo nhô trên đường vai
+    top = -sw * 0.22; // cổ áo nhô trên đường vai (đủ cao để che cổ áo cũ của người trong ảnh)
     bottom = torso * (garment.outer ? 1.2 : 1.12);
-    width = sw * 1.75 * f;
+    width = sw * 1.95 * f;
   }
 
+  // Vẽ trang phục ra một lớp riêng trước, để thêm ánh sáng của ảnh gốc và bóng đổ rồi mới đặt lên ảnh
+  const W = ctx.canvas.width, H = ctx.canvas.height;
+  const layer = document.createElement('canvas');
+  layer.width = W;
+  layer.height = H;
+  const lc = layer.getContext('2d');
   // Ảnh trong MediaPipe: điểm 11 (vai trái của người) nằm bên phải ảnh -> góc từ vai phải sang vai trái là chiều ngang
+  lc.translate(origin.x, origin.y);
+  lc.rotate(angle);
+  lc.drawImage(cutout, -width / 2, top, width, bottom - top);
+  lc.setTransform(1, 0, 0, 1, 0, 0);
+
+  // Ánh sáng: độ sáng của ảnh gốc ngay chỗ áo (sáng giữa ngực, tối hai bên sườn) nhân lên áo.
+  // Làm mờ mạnh và dịu tương phản: chỉ giữ vùng sáng / tối lớn, không in lại hoạ tiết quần áo cũ, bàn tay... lên áo mới.
+  const light = document.createElement('canvas');
+  light.width = W;
+  light.height = H;
+  const gc = light.getContext('2d');
+  gc.filter = `grayscale(1) blur(${Math.round(width * 0.06)}px) contrast(0.6) brightness(1.3)`;
+  gc.drawImage(ctx.canvas, 0, 0); // lúc này canvas mới chỉ có ảnh của khách
+  gc.filter = 'none';
+  gc.globalCompositeOperation = 'destination-in';
+  gc.drawImage(layer, 0, 0); // chỉ giữ phần nằm trong áo
+  lc.globalCompositeOperation = 'multiply';
+  lc.globalAlpha = 0.3;
+  lc.drawImage(light, 0, 0);
+
+  // Bóng đổ mềm quanh áo: áo "nằm" trên người thay vì trông như dán giấy
   ctx.save();
   ctx.globalAlpha = opacity;
-  ctx.translate(origin.x, origin.y);
-  ctx.rotate(angle);
-  ctx.drawImage(cutout, -width / 2, top, width, bottom - top);
+  ctx.shadowColor = 'rgba(0,0,0,0.35)';
+  ctx.shadowBlur = width * 0.035;
+  ctx.shadowOffsetY = width * 0.01;
+  ctx.drawImage(layer, 0, 0);
   ctx.restore();
 }
 
+// Ảnh bán thân (ảnh thẻ): MediaPipe vẫn trả toạ độ hông nhưng độ tin cậy thấp vì hông nằm ngoài ảnh.
+// Khi đó ước lượng hông từ hai vai: thân người (vai -> hông) dài khoảng 1,3 lần khoảng cách hai vai, hông hẹp hơn vai.
+const withEstimatedHips = (points, P) => {
+  const seen = (i) => (points[i]?.visibility ?? 0) > 0.5;
+  if (seen(23) && seen(24)) return P;
+  const sL = P(11), sR = P(12);
+  const sw = dist(sL, sR);
+  const across = unit(sub(sL, sR));
+  let down = { x: -across.y, y: across.x };
+  if (down.y < 0) down = mul(down, -1);
+  const drop = mul(down, sw * 1.3);
+  const est = {
+    23: add(add(sL, drop), mul(across, -sw * 0.12)),
+    24: add(add(sR, drop), mul(across, sw * 0.12)),
+  };
+  return (i) => est[i] ?? P(i);
+};
+
 // cutout: ảnh sản phẩm đã tách nền (garmentImage.js); không có thì vẽ hình áo / quần tô màu
 export function drawGarment(ctx, points, garment, diff, color, width, height, opacity = 0.85, cutout = null) {
-  const P = (i) => (points[i] ? { x: points[i].x * width, y: points[i].y * height } : null);
+  const raw = (i) => (points[i] ? { x: points[i].x * width, y: points[i].y * height } : null);
+  const P = garment.kind === 'bottom' ? raw : withEstimatedHips(points, raw);
   const f = 1 + easeOf(diff) * 1.6; // hệ số nới rộng theo size
   if (cutout) drawPhoto(ctx, P, garment, f, cutout, opacity);
   else if (garment.kind === 'bottom') drawBottom(ctx, P, garment, f, color, opacity);
